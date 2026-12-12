@@ -1,4 +1,4 @@
-(()=>{var r=(t,e,x)=>()=>{if(x)throw x[0];try{return t&&(e=t(t=0)),e}catch(n){throw x=[n],n}};async function s(t,e){let x=null,n=()=>{x&&(x.end(),x=null)},o=async i=>{for(let f=0;f<i.length;f+=1){let u=i[f],l=u.getExecutionOrder?.();l?await o(l):u.isCompute===!0&&typeof u.recordCompute=="function"?(x||(x=t.beginComputePass()),await u.recordCompute(x)):(n(),await u.pass(t))}};await o(e),n()}var m=r(()=>{});var p,h=r(()=>{p=class{constructor({device:t,inputTextures:e,shaderWGSL:x,name:n="conv2d"}){this.isCompute=!0,this.name=n;let o=e.length;if(o===0)throw Error(`${n}: 0 input textures for conv2d.`);if(x===void 0)throw Error(`${n}: shader not defined.`);this.outputTexture=t.createTexture({label:`${n}: conv2d_texture`,size:[e[0].width,e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let i=t.createShaderModule({label:`${n}: conv2dModule`,code:x}),f=[];for(let _=0;_<o;_+=1)f.push({binding:_,visibility:GPUShaderStage.COMPUTE,texture:{}});f.push({binding:o,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}});let u=t.createBindGroupLayout({label:`${n}: ${o} to 1 convolution bind group layout`,entries:f}),l=[];for(let _=0;_<o;_+=1)l.push({binding:_,resource:e[_].createView()});l.push({binding:o,resource:this.outputTexture.createView()}),this.bindGroup=t.createBindGroup({label:`${n}: bind group`,layout:u,entries:l});let a=t.createPipelineLayout({label:`${n}: pipeline layout`,bindGroupLayouts:[u]});this.pipeline=t.createComputePipelineAsync({label:`${n}: pipeline`,layout:a,compute:{module:i,entryPoint:"computeMain"}})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var z,V=r(()=>{z=`@group(0) @binding(0) var tex_0: texture_2d<f32>;
+(()=>{var r=(t,e,o)=>()=>{if(o)throw o[0];try{return t&&(e=t(t=0)),e}catch(n){throw o=[n],n}};async function v(t,e){let o=null,n=()=>{o&&(o.end(),o=null)},_=async x=>{for(let l=0;l<x.length;l+=1){let i=x[l],u=i.getExecutionOrder?.();u?await _(u):i.isCompute===!0&&typeof i.recordCompute=="function"?(o||(o=t.beginComputePass()),await i.recordCompute(o)):(n(),await i.pass(t))}};await _(e),n()}var h=r(()=>{});var d,b=r(()=>{d=class{constructor({device:t,inputTextures:e,shaderWGSL:o,name:n="conv2d"}){this.isCompute=!0,this.name=n;let _=e.length;if(_===0)throw Error(`${n}: 0 input textures for conv2d.`);if(o===void 0)throw Error(`${n}: shader not defined.`);this.outputTexture=t.createTexture({label:`${n}: conv2d_texture`,size:[e[0].width,e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let x=t.createShaderModule({label:`${n}: conv2dModule`,code:o}),l=[];for(let f=0;f<_;f+=1)l.push({binding:f,visibility:GPUShaderStage.COMPUTE,texture:{}});l.push({binding:_,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}});let i=t.createBindGroupLayout({label:`${n}: ${_} to 1 convolution bind group layout`,entries:l}),u=[];for(let f=0;f<_;f+=1)u.push({binding:f,resource:e[f].createView()});u.push({binding:_,resource:this.outputTexture.createView()}),this.bindGroup=t.createBindGroup({label:`${n}: bind group`,layout:i,entries:u});let s=t.createPipelineLayout({label:`${n}: pipeline layout`,bindGroupLayouts:[i]});this.pipeline=t.createComputePipelineAsync({label:`${n}: pipeline`,layout:s,compute:{module:x,entryPoint:"computeMain"}})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var Q,e0=r(()=>{Q=`@group(0) @binding(0) var tex_0: texture_2d<f32>;
 @group(0) @binding(1) var tex_1: texture_2d<f32>;
 @group(0) @binding(2) var tex_2: texture_2d<f32>;
 @group(0) @binding(3) var tex_out: texture_storage_2d<rgba16float, write>;
@@ -25,7 +25,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
 
     textureStore(tex_out, pixel.xy, vec4f(c0, c1, c2, c3));
 }
-`});var O,S=r(()=>{V();O=class{constructor({device:t,inputTextures:e,name:x="depth to space"}){if(this.isCompute=!0,e.length!==3)throw Error(`expect 3 textures for depth2Space, got ${e.length}`);this.name=x,this.outputTexture=t.createTexture({label:`${x}: depth_to_space_texture`,size:[2*e[0].width,2*e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let n=t.createShaderModule({label:`${x}: depthToSpace Module`,code:z}),o=t.createBindGroupLayout({label:`${x}depth to space bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),i=t.createPipelineLayout({label:"depth to space pipeline layout",bindGroupLayouts:[o]});this.pipeline=t.createComputePipelineAsync({label:"depth to space pipeline",layout:i,compute:{module:n,entryPoint:"computeMain"}}),this.bindGroup=t.createBindGroup({layout:o,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:e[2].createView()},{binding:3,resource:this.outputTexture.createView()}]})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var R,K=r(()=>{R=`struct VertexOutput {
+`});var w,C=r(()=>{e0();w=class{constructor({device:t,inputTextures:e,name:o="depth to space"}){if(this.isCompute=!0,e.length!==3)throw Error(`expect 3 textures for depth2Space, got ${e.length}`);this.name=o,this.outputTexture=t.createTexture({label:`${o}: depth_to_space_texture`,size:[2*e[0].width,2*e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let n=t.createShaderModule({label:`${o}: depthToSpace Module`,code:Q}),_=t.createBindGroupLayout({label:`${o}depth to space bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),x=t.createPipelineLayout({label:"depth to space pipeline layout",bindGroupLayouts:[_]});this.pipeline=t.createComputePipelineAsync({label:"depth to space pipeline",layout:x,compute:{module:n,entryPoint:"computeMain"}}),this.bindGroup=t.createBindGroup({layout:_,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:e[2].createView()},{binding:3,resource:this.outputTexture.createView()}]})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var t0,n0=r(()=>{t0=`struct VertexOutput {
   @builtin(position) Position : vec4<f32>,
   @location(0) fragUV : vec2<f32>,
 }
@@ -55,7 +55,7 @@ fn vert_main(@builtin(vertex_index) VertexIndex : u32) -> VertexOutput {
   output.fragUV = uv[VertexIndex];
   return output;
 }
-`});var F,j=r(()=>{F=`@group(0) @binding(0) var mySampler: sampler;
+`});var o0,_0=r(()=>{o0=`@group(0) @binding(0) var mySampler: sampler;
 @group(0) @binding(1) var tex_diff: texture_2d<f32>;
 @group(0) @binding(2) var tex_origin: texture_2d<f32>;
 
@@ -65,7 +65,7 @@ fn main(@location(0) fragUV: vec2<f32>) -> @location(0) vec4<f32> {
     let color_addon: vec4f = textureSample(tex_diff, mySampler, fragUV);
     return clamp(color_bilinear + color_addon, vec4<f32>(0., 0., 0., 0.), vec4<f32>(1., 1., 1., 1.));
 }
-`});var W,X=r(()=>{W=`@group(0) @binding(0) var tex_diff: texture_2d<f32>;
+`});var x0,i0=r(()=>{x0=`@group(0) @binding(0) var tex_diff: texture_2d<f32>;
 @group(0) @binding(1) var tex_origin: texture_2d<f32>;
 @group(0) @binding(2) var tex_out: texture_storage_2d<rgba16float, write>;
 
@@ -80,7 +80,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   let color_addon: vec4f = textureLoad(tex_diff, pixel.xy, 0);
   textureStore(tex_out, pixel.xy, clamp(color_origin + color_addon, vec4f(0.0), vec4f(1.0)));
 }
-`});var d,b=r(()=>{K();j();X();d=class{constructor({device:t,inputTextures:e,outputTextureSize:x,fragmentWGSL:n=F,name:o="overlay"}){this.isCompute=!1,this.computePipeline=null,this.computeBindGroup=null;let i=e.length;if(this.name=o,n===void 0)throw Error(`${o}: shader not defined.`);if(this.outputTexture=t.createTexture({label:`${o}: output texture`,size:[x[0],x[1],1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.STORAGE_BINDING}),e.length===2&&e.every(f=>f.width===x[0]&&f.height===x[1])){this.isCompute=!0;let f=t.createShaderModule({label:`${o}: compute module`,code:W}),u=t.createBindGroupLayout({label:`${o}: compute bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createPipelineLayout({label:`${o}: compute pipeline layout`,bindGroupLayouts:[u]});this.computePipeline=t.createComputePipelineAsync({label:`${o}: compute pipeline`,layout:l,compute:{module:f,entryPoint:"computeMain"}}),this.computeBindGroup=t.createBindGroup({label:`${o}: compute bind group`,layout:u,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:this.outputTexture.createView()}]})}else{let f=t.createShaderModule({label:`${o}: vertex module`,code:R}),u=t.createShaderModule({label:`${o}: fragment module`,code:n}),l=[];l.push({binding:0,visibility:GPUShaderStage.FRAGMENT,sampler:{}});for(let v=1;v<=i;v+=1)l.push({binding:v,visibility:GPUShaderStage.FRAGMENT,texture:{}});let a=t.createBindGroupLayout({label:`${o}: bind group layout`,entries:l}),_=t.createPipelineLayout({label:`${o}: pipeline layout`,bindGroupLayouts:[a]});this.pipeline=t.createRenderPipelineAsync({layout:_,vertex:{module:f,entryPoint:"vert_main"},fragment:{module:u,entryPoint:"main",targets:[{format:"rgba16float"}]},primitive:{topology:"triangle-list"}});let c=t.createSampler({magFilter:"linear",minFilter:"linear"}),L=[];L.push({binding:0,resource:c});for(let v=1;v<=i;v+=1)L.push({binding:v,resource:e[v-1].createView()});this.bindGroup=t.createBindGroup({label:`${o}: bind group`,layout:a,entries:L})}}updateParam(t,e){throw new Error(`${this.constructor.name} has no param`)}async recordCompute(t){t.setPipeline(await this.computePipeline),t.setBindGroup(0,this.computeBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){if(this.isCompute){let e=t.beginComputePass();await this.recordCompute(e),e.end()}else{let e=t.beginRenderPass({colorAttachments:[{view:this.outputTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});e.setPipeline(await this.pipeline),e.setBindGroup(0,this.bindGroup),e.draw(6),e.end()}}getOutputTexture(){return this.outputTexture}}});var H,Y=r(()=>{H=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // final frame (post-enhancement)
+`});var m,M=r(()=>{n0();_0();i0();m=class{constructor({device:t,inputTextures:e,outputTextureSize:o,fragmentWGSL:n=o0,name:_="overlay"}){this.isCompute=!1,this.computePipeline=null,this.computeBindGroup=null;let x=e.length;if(this.name=_,n===void 0)throw Error(`${_}: shader not defined.`);if(this.outputTexture=t.createTexture({label:`${_}: output texture`,size:[o[0],o[1],1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.STORAGE_BINDING}),e.length===2&&e.every(l=>l.width===o[0]&&l.height===o[1])){this.isCompute=!0;let l=t.createShaderModule({label:`${_}: compute module`,code:x0}),i=t.createBindGroupLayout({label:`${_}: compute bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),u=t.createPipelineLayout({label:`${_}: compute pipeline layout`,bindGroupLayouts:[i]});this.computePipeline=t.createComputePipelineAsync({label:`${_}: compute pipeline`,layout:u,compute:{module:l,entryPoint:"computeMain"}}),this.computeBindGroup=t.createBindGroup({label:`${_}: compute bind group`,layout:i,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:this.outputTexture.createView()}]})}else{let l=t.createShaderModule({label:`${_}: vertex module`,code:t0}),i=t.createShaderModule({label:`${_}: fragment module`,code:n}),u=[];u.push({binding:0,visibility:GPUShaderStage.FRAGMENT,sampler:{}});for(let a=1;a<=x;a+=1)u.push({binding:a,visibility:GPUShaderStage.FRAGMENT,texture:{}});let s=t.createBindGroupLayout({label:`${_}: bind group layout`,entries:u}),f=t.createPipelineLayout({label:`${_}: pipeline layout`,bindGroupLayouts:[s]});this.pipeline=t.createRenderPipelineAsync({layout:f,vertex:{module:l,entryPoint:"vert_main"},fragment:{module:i,entryPoint:"main",targets:[{format:"rgba16float"}]},primitive:{topology:"triangle-list"}});let c=t.createSampler({magFilter:"linear",minFilter:"linear"}),p=[];p.push({binding:0,resource:c});for(let a=1;a<=x;a+=1)p.push({binding:a,resource:e[a-1].createView()});this.bindGroup=t.createBindGroup({label:`${_}: bind group`,layout:s,entries:p})}}updateParam(t,e){throw new Error(`${this.constructor.name} has no param`)}async recordCompute(t){t.setPipeline(await this.computePipeline),t.setBindGroup(0,this.computeBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){if(this.isCompute){let e=t.beginComputePass();await this.recordCompute(e),e.end()}else{let e=t.beginRenderPass({colorAttachments:[{view:this.outputTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});e.setPipeline(await this.pipeline),e.setBindGroup(0,this.bindGroup),e.draw(6),e.end()}}getOutputTexture(){return this.outputTexture}}});var r0,l0=r(()=>{r0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // final frame (post-enhancement)
 @group(0) @binding(1) var tex_stats: texture_2d<f32>; // 5x5 local max luma stats
 @group(0) @binding(2) var samp_stats: sampler;
 @group(0) @binding(3) var tex_out: texture_storage_2d<rgba16float, write>; // output texture
@@ -111,7 +111,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
 
   textureStore(tex_out, vec2u(pixel.x, pixel.y), new_color);
 }
-`});var q,Z=r(()=>{Y();q=class{constructor({device:t,inputTexture:e,statsTexture:x,name:n="clamp highlights apply"}){this.isCompute=!0,this.name=n,this.outputTexture=t.createTexture({label:`${n}: clamp_highlights_apply_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=t.createSampler({label:`${n}: stats sampler`,magFilter:"linear",minFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"}),i=t.createBindGroupLayout({label:`${n} clamp bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,sampler:{type:"filtering"}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),f=t.createShaderModule({label:`${n}: clamp Module`,code:H}),u=t.createPipelineLayout({label:`${n} clamp pipeline layout`,bindGroupLayouts:[i]}),l=t.createComputePipelineAsync({label:`${n} clamp pipeline`,layout:u,compute:{module:f,entryPoint:"computeMain"}});this.pipelines={clampPipeline:l};let a=t.createBindGroup({label:`${n} clamp bind group`,layout:i,entries:[{binding:0,resource:e.createView()},{binding:1,resource:x.createView()},{binding:2,resource:o},{binding:3,resource:this.outputTexture.createView()}]});this.bindGroups={clampBindGroup:a}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.clampPipeline),t.setBindGroup(0,this.bindGroups.clampBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var Q,J=r(()=>{Q=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // original frame
+`});var u0,s0=r(()=>{l0();u0=class{constructor({device:t,inputTexture:e,statsTexture:o,name:n="clamp highlights apply"}){this.isCompute=!0,this.name=n,this.outputTexture=t.createTexture({label:`${n}: clamp_highlights_apply_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let _=t.createSampler({label:`${n}: stats sampler`,magFilter:"linear",minFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"}),x=t.createBindGroupLayout({label:`${n} clamp bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,sampler:{type:"filtering"}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${n}: clamp Module`,code:r0}),i=t.createPipelineLayout({label:`${n} clamp pipeline layout`,bindGroupLayouts:[x]}),u=t.createComputePipelineAsync({label:`${n} clamp pipeline`,layout:i,compute:{module:l,entryPoint:"computeMain"}});this.pipelines={clampPipeline:u};let s=t.createBindGroup({label:`${n} clamp bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:o.createView()},{binding:2,resource:_},{binding:3,resource:this.outputTexture.createView()}]});this.bindGroups={clampBindGroup:s}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.clampPipeline),t.setBindGroup(0,this.bindGroups.clampBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var f0,a0=r(()=>{f0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // original frame
 @group(0) @binding(1) var tex_out: texture_storage_2d<rgba16float, write>; // luminationX
 
 fn colorAt(x: u32, y: u32) -> vec4f {
@@ -143,7 +143,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   }
   textureStore(tex_out, vec2u(pixel.x, pixel.y), vec4f(gmax, 0, 0, 1));
 }
-`});var e0,t0=r(()=>{e0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // lumination X
+`});var p0,c0=r(()=>{p0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // lumination X
 @group(0) @binding(1) var tex_out: texture_storage_2d<rgba16float, write>; // lumination Y
 
 fn lumaAt(x: u32, y: u32) -> vec4f {
@@ -170,7 +170,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   }
   textureStore(tex_out, vec2u(pixel.x, pixel.y), vec4f(gmax, 0, 0, 1));
 }
-`});var k,n0=r(()=>{J();t0();Z();k=class{constructor({device:t,inputTexture:e,name:x="clamp highlights"}){this.isCompute=!0,this.name=x,this.device=t,this.outputTexture=e;let n=t.createTexture({label:`${x}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});this.statsYTexture=t.createTexture({label:`${x}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=this.statsYTexture,i=t.createBindGroupLayout({label:`${x} lumination bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),f=t.createShaderModule({label:`${x}: luminationX Module`,code:Q}),u=t.createShaderModule({label:`${x}: luminationY Module`,code:e0}),l=t.createPipelineLayout({label:`${x} lumination pipeline layout`,bindGroupLayouts:[i]}),a=t.createComputePipelineAsync({label:`${x} luminationX pipeline`,layout:l,compute:{module:f,entryPoint:"computeMain"}}),_=t.createComputePipelineAsync({label:`${x} luminationY pipeline`,layout:l,compute:{module:u,entryPoint:"computeMain"}});this.pipelines={luminationXPipeline:a,luminationYPipeline:_};let c=t.createBindGroup({label:`${x} luminationX bind group`,layout:i,entries:[{binding:0,resource:e.createView()},{binding:1,resource:n.createView()}]}),L=t.createBindGroup({label:`${x} luminationY bind group`,layout:i,entries:[{binding:0,resource:n.createView()},{binding:1,resource:o.createView()}]});this.bindGroups={luminationXBindGroup:c,luminationYBindGroup:L}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.luminationXPipeline),t.setBindGroup(0,this.bindGroups.luminationXBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8)),t.setPipeline(await this.pipelines.luminationYPipeline),t.setBindGroup(0,this.bindGroups.luminationYBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}getStatsTexture(){return this.statsYTexture}getDeferredPipeline(t){return new q({device:this.device,inputTexture:t,statsTexture:this.statsYTexture,name:this.name})}}});var x0,o0=r(()=>{x0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x3
+`});var P,v0=r(()=>{a0();c0();s0();P=class{constructor({device:t,inputTexture:e,name:o="clamp highlights"}){this.isCompute=!0,this.name=o,this.device=t,this.outputTexture=e;let n=t.createTexture({label:`${o}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});this.statsYTexture=t.createTexture({label:`${o}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let _=this.statsYTexture,x=t.createBindGroupLayout({label:`${o} lumination bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${o}: luminationX Module`,code:f0}),i=t.createShaderModule({label:`${o}: luminationY Module`,code:p0}),u=t.createPipelineLayout({label:`${o} lumination pipeline layout`,bindGroupLayouts:[x]}),s=t.createComputePipelineAsync({label:`${o} luminationX pipeline`,layout:u,compute:{module:l,entryPoint:"computeMain"}}),f=t.createComputePipelineAsync({label:`${o} luminationY pipeline`,layout:u,compute:{module:i,entryPoint:"computeMain"}});this.pipelines={luminationXPipeline:s,luminationYPipeline:f};let c=t.createBindGroup({label:`${o} luminationX bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:n.createView()}]}),p=t.createBindGroup({label:`${o} luminationY bind group`,layout:x,entries:[{binding:0,resource:n.createView()},{binding:1,resource:_.createView()}]});this.bindGroups={luminationXBindGroup:c,luminationYBindGroup:p}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.luminationXPipeline),t.setBindGroup(0,this.bindGroups.luminationXBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8)),t.setPipeline(await this.pipelines.luminationYPipeline),t.setBindGroup(0,this.bindGroups.luminationYBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}getStatsTexture(){return this.statsYTexture}getDeferredPipeline(t){return new u0({device:this.device,inputTexture:t,statsTexture:this.statsYTexture,name:this.name})}}});var d0,m0=r(()=>{d0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -203,7 +203,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.061233472, 0.39222646, 0.029704979, 0.02586828);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var r0,i0=r(()=>{r0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var g0,y0=r(()=>{g0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -253,7 +253,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.018297346, -0.080951825, -0.062163066, -0.08050014);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var f0,u0=r(()=>{f0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var h0,b0=r(()=>{h0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -303,7 +303,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.008952847, -0.0058945753, -0.08097229, 0.020968592);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var _0,l0=r(()=>{_0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var M0,L0=r(()=>{M0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -353,7 +353,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.059377354, -0.02055341, 0.07234869, -0.015452986);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var a0,s0=r(()=>{a0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var w0,V0=r(()=>{w0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -403,7 +403,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.048888464, -0.0561434, 0.030690912, -0.030496685);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var p0,c0=r(()=>{p0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var O0,N0=r(()=>{O0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -453,7 +453,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.011169491, 0.032399546, 0.138099, 0.023857072);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var d0,v0=r(()=>{d0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var T0,S0=r(()=>{T0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -503,7 +503,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.013687534, -0.08185164, -0.04755438, 0.290178);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var m0,g0=r(()=>{m0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-3x1x1x56
+`});var C0,k0=r(()=>{C0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-3x1x1x56
 // Name: output
 // Inputs: ['MAIN', 'conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: output
@@ -603,7 +603,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.010478934, -0.008364784, -0.010246552, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var T,y0=r(()=>{m();h();b();o0();i0();u0();l0();s0();c0();v0();g0();T=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let x=[x0,r0,f0,_0,a0,p0,d0];this.pipelines.push(new p({device:t,inputTextures:[e],shaderWGSL:x[0],name:"conv2d_tf"}));for(let o=1;o<x.length;o+=1)this.pipelines.push(new p({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:x[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new p({device:t,inputTextures:n,shaderWGSL:m0,name:"output"})),this.pipelines.push(new d({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,x){for(let n=e;n<e+x;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await s(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var h0,b0=r(()=>{h0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x3
+`});var U,E0=r(()=>{h();b();M();m0();y0();b0();L0();V0();N0();S0();k0();U=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[d0,g0,h0,M0,w0,O0,T0];this.pipelines.push(new d({device:t,inputTextures:[e],shaderWGSL:o[0],name:"conv2d_tf"}));for(let _=1;_<o.length;_+=1)this.pipelines.push(new d({device:t,inputTextures:[this.pipelines[_-1].getOutputTexture()],shaderWGSL:o[_],name:`conv2d_${_}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new d({device:t,inputTextures:n,shaderWGSL:C0,name:"output"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var A0,I0=r(()=>{A0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -636,7 +636,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.07697861, 0.41154122, 0.042374082, -0.087270625);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var L0,w0=r(()=>{L0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var P0,U0=r(()=>{P0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -686,7 +686,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.08458621, -0.023144595, -0.057707336, -0.081382714);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var O0,N0=r(()=>{O0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var z0,D0=r(()=>{z0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -736,7 +736,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0061747693, -0.029145364, -0.026801255, 0.027419873);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var C0,M0=r(()=>{C0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var G0,B0=r(()=>{G0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -786,7 +786,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022887055, 0.01521631, 0.17967467, -0.0131908795);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var S0,k0=r(()=>{S0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var R0,F0=r(()=>{R0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -836,7 +836,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.049844168, 0.02670437, 0.050967637, -0.10779561);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var T0,P0=r(()=>{T0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var $0,H0=r(()=>{$0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -886,7 +886,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.037546165, -0.015675364, 0.13989694, 0.027605768);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var E0,A0=r(()=>{E0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var K0,W0=r(()=>{K0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -936,7 +936,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.20554838, -0.10647836, -0.02824578, 0.08658529);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var U0,I0=r(()=>{U0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-3x1x1x56
+`});var X0,j0=r(()=>{X0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-3x1x1x56
 // Name: output
 // Inputs: ['MAIN', 'conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: output
@@ -1036,7 +1036,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0039074384, -0.0085585555, -0.0132283475, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var P,B0=r(()=>{m();h();b();b0();w0();N0();M0();k0();P0();A0();I0();P=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let x=[h0,L0,O0,C0,S0,T0,E0];this.pipelines.push(new p({device:t,inputTextures:[e],shaderWGSL:x[0],name:"conv2d_tf"}));for(let o=1;o<x.length;o+=1)this.pipelines.push(new p({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:x[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new p({device:t,inputTextures:n,shaderWGSL:U0,name:"output"})),this.pipelines.push(new d({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,x){for(let n=e;n<e+x;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await s(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var G0,D0=r(()=>{G0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
+`});var z,q0=r(()=>{h();b();M();I0();U0();D0();B0();F0();H0();W0();j0();z=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[A0,P0,z0,G0,R0,$0,K0];this.pipelines.push(new d({device:t,inputTextures:[e],shaderWGSL:o[0],name:"conv2d_tf"}));for(let _=1;_<o.length;_+=1)this.pipelines.push(new d({device:t,inputTextures:[this.pipelines[_-1].getOutputTexture()],shaderWGSL:o[_],name:`conv2d_${_}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new d({device:t,inputTextures:n,shaderWGSL:X0,name:"output"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var Y0,Z0=r(()=>{Y0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -1069,7 +1069,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.046043985, 0.055581126, -0.08791638, -0.13022089);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var $0,z0=r(()=>{$0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
+`});var J0,Q0=r(()=>{J0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -1102,7 +1102,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0022791293, -0.024132347, -0.57621074, 0.028573977);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var V0,R0=r(()=>{V0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var e1,t1=r(()=>{e1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -1179,7 +1179,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.018166734, -0.11002478, -0.05554318, -0.0988193);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var K0,F0=r(()=>{K0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var n1,o1=r(()=>{n1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -1256,7 +1256,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022609137, -0.028548084, 0.024431901, 0.010504478);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var j0,W0=r(()=>{j0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var _1,x1=r(()=>{_1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -1333,7 +1333,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.022956269, 0.029688787, -0.070148066, -0.07163476);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var X0,H0=r(()=>{X0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var i1,r1=r(()=>{i1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -1410,7 +1410,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.103826486, 0.045373913, 0.11565896, -0.06568643);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var Y0,q0=r(()=>{Y0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var l1,u1=r(()=>{l1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -1487,7 +1487,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0001705175, -0.031081453, 0.010100773, -0.027214011);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var Z0,Q0=r(()=>{Z0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var s1,f1=r(()=>{s1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -1564,7 +1564,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.012053958, -4.6962363e-05, 0.0020099226, -0.033494607);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var J0,e1=r(()=>{J0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var a1,p1=r(()=>{a1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -1641,7 +1641,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.034743138, 0.012946433, -0.082333155, 0.07721756);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var t1,n1=r(()=>{t1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var c1,v1=r(()=>{c1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -1718,7 +1718,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.08895955, -0.027667087, 0.20500831, 0.00037762933);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var x1,o1=r(()=>{x1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var d1,m1=r(()=>{d1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -1795,7 +1795,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.043347504, -0.20504741, -0.037821215, -0.014486937);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var r1,i1=r(()=>{r1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var g1,y1=r(()=>{g1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -1872,7 +1872,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.011865144, 0.11717201, -0.13823777, -0.059450272);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var f1,u1=r(()=>{f1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var h1,b1=r(()=>{h1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -1949,7 +1949,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.02981662, -0.26338395, -0.011632586, 0.15063232);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var _1,l1=r(()=>{_1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var M1,L1=r(()=>{M1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -2026,7 +2026,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.18765923, -0.07697714, 0.028134674, -0.060966115);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var a1,s1=r(()=>{a1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var w1,V1=r(()=>{w1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d7tf
 // Inputs: ['conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_7_tf
@@ -2103,7 +2103,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.19233678, 0.016725872, -0.008011114, -0.1977463);
   textureStore(conv2d_7_tf_tex, pixel.xy, result);
 }
-`});var p1,c1=r(()=>{p1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var O1,N1=r(()=>{O1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d7tf1
 // Inputs: ['conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_7_tf1
@@ -2180,7 +2180,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.26886886, 0.05874665, 0.10268232, 0.05833081);
   textureStore(conv2d_7_tf1_tex, pixel.xy, result);
 }
-`});var d1,v1=r(()=>{d1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-3x1x1x112
+`});var T1,S1=r(()=>{T1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-3x1x1x112
 // Name: output
 // Inputs: ['MAIN', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1', 'conv2d_7_tf', 'conv2d_7_tf1']
 // Output: output
@@ -2357,7 +2357,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.047567394, -0.02504617, -0.028163986, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var E,m1=r(()=>{m();h();b();D0();z0();R0();F0();W0();H0();q0();Q0();e1();n1();o1();i1();u1();l1();s1();c1();v1();E=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let x=[G0,$0,V0,K0,j0,X0,Y0,Z0,J0,t1,x1,r1,f1,_1,a1,p1];this.pushPipeline(t,[e],x[0],"conv2d_tf"),this.pushPipeline(t,[e],x[1],"conv2d_tf_1");let n=[];for(let i=1;i<8;i+=1)n.length=0,this.fillOutputTextures(n,2*(i-1),2),this.pushPipeline(t,n,x[2*i],`conv2d_${i}_tf`),this.pushPipeline(t,n,x[2*i+1],`conv2d_${i}_tf_1`);let o=[];this.fillOutputTextures(o,2,14),this.pipelines.push(new p({device:t,inputTextures:o,shaderWGSL:d1,name:"output"})),this.pipelines.push(new d({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await s(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,x,n){this.pipelines.push(new p({device:t,inputTextures:e,shaderWGSL:x,name:n}))}fillOutputTextures(t,e,x){for(let n=e;n<e+x;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var g1,y1=r(()=>{g1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x3
+`});var D,C1=r(()=>{h();b();M();Z0();Q0();t1();o1();x1();r1();u1();f1();p1();v1();m1();y1();b1();L1();V1();N1();S1();D=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[Y0,J0,e1,n1,_1,i1,l1,s1,a1,c1,d1,g1,h1,M1,w1,O1];this.pushPipeline(t,[e],o[0],"conv2d_tf"),this.pushPipeline(t,[e],o[1],"conv2d_tf_1");let n=[];for(let x=1;x<8;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,o[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,o[2*x+1],`conv2d_${x}_tf_1`);let _=[];this.fillOutputTextures(_,2,14),this.pipelines.push(new d({device:t,inputTextures:_,shaderWGSL:T1,name:"output"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var k1,E1=r(()=>{k1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -2390,7 +2390,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.014463938, -0.0031906287, 0.007015422, -0.003888468);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var h1,b1=r(()=>{h1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var A1,I1=r(()=>{A1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -2440,7 +2440,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.032014452, -0.020821465, 0.0826416, -0.002838458);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var L1,w1=r(()=>{L1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var P1,U1=r(()=>{P1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -2490,7 +2490,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0766796, 0.08115133, -0.05703058, 0.14025708);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var O1,N1=r(()=>{O1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var z1,D1=r(()=>{z1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -2540,7 +2540,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.05101961, -0.060740646, -0.024465766, 0.058471628);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var C1,M1=r(()=>{C1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var G1,B1=r(()=>{G1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -2590,7 +2590,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0015292584, -0.043625206, -0.09429898, -0.06280405);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var S1,k1=r(()=>{S1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var R1,F1=r(()=>{R1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -2640,7 +2640,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.04400571, -0.04015565, 0.0140529545, 0.05474095);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var T1,P1=r(()=>{T1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var $1,H1=r(()=>{$1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -2690,7 +2690,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.02021373, 0.0014037411, 0.0012718709, 0.017278494);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var E1,A1=r(()=>{E1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x1x1x56
+`});var K1,W1=r(()=>{K1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x1x1x56
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: conv2d_last_tf
@@ -2790,7 +2790,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.016836504, 0.010161949, 0.021351453, 0.01278978);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var A,U1=r(()=>{m();h();S();b();y1();b1();w1();N1();M1();k1();P1();A1();A=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let x=[g1,h1,L1,O1,C1,S1,T1,E1];this.pushPipeline(t,[e],x[0],"conv2d_tf");for(let o=1;o<x.length-1;o+=1)this.pushPipeline(t,[this.pipelines[o-1].getOutputTexture()],x[o],`conv2d_${o}_tf`);let n=[];this.fillOutputTextures(n,0,7),this.pushPipeline(t,n,x[x.length-1],"conv2d_last_tf"),n.length=0,n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),this.pipelines.push(new O({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new d({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await s(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,x,n){this.pipelines.push(new p({device:t,inputTextures:e,shaderWGSL:x,name:n}))}fillOutputTextures(t,e,x){for(let n=e;n<e+x;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var I1,B1=r(()=>{I1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
+`});var G,X1=r(()=>{h();b();C();M();E1();I1();U1();D1();B1();F1();H1();W1();G=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[k1,A1,P1,z1,G1,R1,$1,K1];this.pushPipeline(t,[e],o[0],"conv2d_tf");for(let _=1;_<o.length-1;_+=1)this.pushPipeline(t,[this.pipelines[_-1].getOutputTexture()],o[_],`conv2d_${_}_tf`);let n=[];this.fillOutputTextures(n,0,7),this.pushPipeline(t,n,o[o.length-1],"conv2d_last_tf"),n.length=0,n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),this.pipelines.push(new w({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var j1,q1=r(()=>{j1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -2823,7 +2823,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0072128535, -0.05658625, 0.052939568, -0.1760861);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var G1,D1=r(()=>{G1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
+`});var Y1,Z1=r(()=>{Y1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -2856,7 +2856,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.007717166, -0.027800834, 0.0795002, 0.0053199283);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var $1,z1=r(()=>{$1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var J1,Q1=r(()=>{J1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -2933,7 +2933,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0216415, 0.09015036, -0.030761974, -0.26541537);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var V1,R1=r(()=>{V1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var e2,t2=r(()=>{e2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -3010,7 +3010,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.060742114, -0.037577342, 0.055704296, 0.03134311);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var K1,F1=r(()=>{K1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var n2,o2=r(()=>{n2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -3087,7 +3087,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.06427697, -0.00039365015, 0.011889719, 0.060232002);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var j1,W1=r(()=>{j1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var _2,x2=r(()=>{_2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -3164,7 +3164,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0063728676, -0.029053684, -0.052831043, 0.006475641);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var X1,H1=r(()=>{X1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var i2,r2=r(()=>{i2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -3241,7 +3241,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.056541316, 0.041788545, -0.036094554, -0.021763096);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var Y1,q1=r(()=>{Y1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var l2,u2=r(()=>{l2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -3318,7 +3318,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.07722432, -0.025165567, 0.034291282, -0.09902708);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var Z1,Q1=r(()=>{Z1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var s2,f2=r(()=>{s2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -3395,7 +3395,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.04244928, -0.014280219, 0.017129054, -0.08807801);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var J1,e2=r(()=>{J1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var a2,p2=r(()=>{a2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -3472,7 +3472,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.14375664, -0.0056876075, 0.052177623, 0.07152566);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var t2,n2=r(()=>{t2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var c2,v2=r(()=>{c2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -3549,7 +3549,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.024455175, 0.01669877, -0.066231176, 0.036848705);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var x2,o2=r(()=>{x2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var d2,m2=r(()=>{d2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -3626,7 +3626,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.023832673, 0.03702965, -0.04749135, -0.10982549);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var r2,i2=r(()=>{r2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var g2,y2=r(()=>{g2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -3703,7 +3703,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.00590038, 0.03082865, 0.002111702, -0.03330112);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var f2,u2=r(()=>{f2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var h2,b2=r(()=>{h2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -3780,7 +3780,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.03573331, 0.032919675, 0.011109369, 0.008329268);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var _2,l2=r(()=>{_2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var M2,L2=r(()=>{M2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf
@@ -3957,7 +3957,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.10795144, -0.09953324, -0.055413827, -0.03875493);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var a2,s2=r(()=>{a2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var w2,V2=r(()=>{w2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf1
@@ -4134,7 +4134,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.06026231, 0.040204916, 0.037672628, 0.023496555);
   textureStore(conv2d_last_tf1_tex, pixel.xy, result);
 }
-`});var p2,c2=r(()=>{p2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var O2,N2=r(()=>{O2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf2
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf2
@@ -4311,8 +4311,3014 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.069033325, 0.040207114, 0.027286075, 0.0065334598);
   textureStore(conv2d_last_tf2_tex, pixel.xy, result);
 }
-`});var U,d2=r(()=>{m();h();S();b();B1();D1();z1();R1();F1();W1();H1();q1();Q1();e2();n2();o2();i2();u2();l2();s2();c2();U=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let x=[I1,G1,$1,V1,K1,j1,X1,Y1,Z1,J1,t2,x2,r2,f2,_2,a2,p2];this.pushPipeline(t,[e],x[0],"conv2d_tf"),this.pushPipeline(t,[e],x[1],"conv2d_tf_1");let n=[];for(let i=1;i<7;i+=1)n.length=0,this.fillOutputTextures(n,2*(i-1),2),this.pushPipeline(t,n,x[2*i],`conv2d_${i}_tf`),this.pushPipeline(t,n,x[2*i+1],`conv2d_${i}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=x.length;for(let i=0;i<3;i+=1)this.pushPipeline(t,n,x[o-3+i],`conv2d_last_tf_${i}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new O({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new d({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await s(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,x,n){this.pipelines.push(new p({device:t,inputTextures:e,shaderWGSL:x,name:n}))}fillOutputTextures(t,e,x){for(let n=e;n<e+x;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var y=Object.freeze({soft:{title:"Anime4K \xB7 \u043C\u044F\u0433\u043A\u0438\u0439",scale:1,hint:"\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u043D\u0442\u0443\u0440\u043E\u0432 \u0432 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u043C \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0438"},fast:{title:"Anime4K \xB7 \xD72 \u0431\u044B\u0441\u0442\u0440\u044B\u0439",scale:2,hint:"\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 \xD72 \u043E\u0434\u043D\u043E\u0439 \u043C\u043E\u0434\u0435\u043B\u044C\u044E, \u0431\u0435\u0437 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E\u0433\u043E \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F"},anime:{title:"Anime4K \xB7 \xD72",scale:2,hint:"\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0438 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 \u0432\u0434\u0432\u043E\u0435"},hq:{title:"Anime4K \xB7 \xD72 HQ",scale:2,hint:"\u0411\u043E\u043B\u0435\u0435 \u043A\u0440\u0443\u043F\u043D\u044B\u0435 \u043C\u043E\u0434\u0435\u043B\u0438; \u0432\u044B\u0448\u0435 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0443"}}),g=Object.freeze({enabled:!1,mode:"anime",strength:100,compare:!1,comparison:"wipe",split:50,precision:"f32"});function G(t={}){(!t||typeof t!="object")&&(t={});let e=(x,n)=>Number.isFinite(Number(x))?Math.min(100,Math.max(0,Number(x))):n;return{enabled:typeof t.enabled=="boolean"?t.enabled:g.enabled,mode:t.mode==="sharp"?"soft":Object.hasOwn(y,t.mode)?t.mode:g.mode,strength:e(t.strength,g.strength),compare:typeof t.compare=="boolean"?t.compare:g.compare,comparison:t.comparison==="side"?"side":"wipe",split:e(t.split,g.split),precision:t.precision==="f16"?"f16":"f32"}}function D({hostname:t,topFrame:e,ancestors:x=[],referrer:n=""}){return t==="animelib.org"?!0:t!=="kodikplayer.com"&&!t.endsWith(".kodikplayer.com")||e?!1:[...x,n].some(o=>{try{return new URL(o).hostname==="animelib.org"}catch{return!1}})}function $(t,e,x,n){let o=y[x]?.scale??1,i=[t*o,e*o];if(!t||!e)throw new Error("VIDEO_NOT_READY");if(Math.max(...i)>n)throw new Error("RESOLUTION_LIMIT");return i}m();m();var M=class{constructor({device:t,inputTexture:e}){this.deferredFactories=[],this.resolvedDeferred=null,this.resolvedDeferredTail=null,this.device=t,this.pipelines=[],this.currentTexture=e}add(t,e){let x=new t({device:this.device,inputTexture:this.currentTexture,...e??{}});return this.append(x),x}append(t){if(t==null)return null;if(this.pipelines.push(t),this.currentTexture=t.getOutputTexture(),typeof t.getDeferredPipeline=="function"){let e=t.getDeferredPipeline.bind(t);this.deferredFactories.push(x=>e(x)),this.resolvedDeferred=null,this.resolvedDeferredTail=null}return t}getTailTexture(){return this.currentTexture}resolveDeferred(){if(this.deferredFactories.length===0)return Object.freeze([]);if(this.resolvedDeferred&&this.resolvedDeferredTail===this.currentTexture)return this.resolvedDeferred;let t=[],e=this.currentTexture;for(let x=0;x<this.deferredFactories.length;x+=1){let n=this.deferredFactories[x](e);n!=null&&(t.push(n),e=n.getOutputTexture())}return this.resolvedDeferred=Object.freeze(t),this.resolvedDeferredTail=this.currentTexture,this.resolvedDeferred}getOutputTexture(){let t=this.resolveDeferred();return t.length>0?t[t.length-1].getOutputTexture():this.currentTexture}get outputTexture(){return this.getOutputTexture()}getExecutionOrder(){return[...this.pipelines,...this.resolveDeferred()]}async pass(t){await s(t,this.getExecutionOrder())}updateParam(t,e){let x=this.getExecutionOrder();for(let n=0;n<x.length;n+=1)try{x[n].updateParam(t,e)}catch{}}};n0();y0();B0();m1();U1();d2();async function v2(t){let e=[],x=()=>Object.fromEntries(["setPipeline","setBindGroup","dispatchWorkgroups","draw","end"].map(n=>[n,(...o)=>e.push([n,o])]));return await s({beginComputePass:n=>(e.push(["beginComputePass",[n]]),x()),beginRenderPass:n=>(e.push(["beginRenderPass",[n]]),x())},[t]),n=>{let o;for(let[i,f]of e)i==="beginComputePass"||i==="beginRenderPass"?o=n[i](...f):o[i](...f)}}function y2(t,e,x){let n="",o=0,i=new RegExp(`\\b${e}\\(`,"g");for(let f;f=i.exec(t);){let u=i.lastIndex,l=1;for(;l&&u<t.length;)t[u]==="("&&l++,t[u]===")"&&l--,u++;n+=t.slice(o,f.index)+x(t.slice(f.index,u)),o=i.lastIndex=u}return n+t.slice(o)}function h2(t){return!t.includes("// Layer: Anime4K")||!t.includes("var result: vec4f")?t:(t=t.replace(/\bvec4f\b/g,"vec4h").replace(/mat4x4<f32>/g,"mat4x4<f16>").replace(/value: f32/g,"value: f16"),t=y2(t,"textureLoad",e=>`vec4h(${e})`),t=t.replace(/textureStore\(([^;]+), result\);/g,"textureStore($1, vec4f(result));"),`enable f16;
-${t}`)}function m2(t,e){return e?new Proxy(t,{get(x,n){if(n==="createShaderModule")return i=>x.createShaderModule({...i,code:h2(i.code)});let o=Reflect.get(x,n,x);return typeof o=="function"?o.bind(x):o}}):t}var b2=`
+`});var B,T2=r(()=>{h();b();C();M();q1();Z1();Q1();t2();o2();x2();r2();u2();f2();p2();v2();m2();y2();b2();L2();V2();N2();B=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[j1,Y1,J1,e2,n2,_2,i2,l2,s2,a2,c2,d2,g2,h2,M2,w2,O2];this.pushPipeline(t,[e],o[0],"conv2d_tf"),this.pushPipeline(t,[e],o[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,o[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,o[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let _=o.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,o[_-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new w({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var S2,C2=r(()=>{S2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
+// Name: conv2dtf
+// Inputs: ['MAIN']
+// Output: conv2d_tf
+@group(0) @binding(0) var MAIN_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf_tex: texture_storage_2d<rgba16float, write>;
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return textureLoad(MAIN_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0);
+}
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.28296316, -0.020139743, 0.1038232, 0.09352482, -0.16964972, 0.07910997, -0.049914766, -0.10661066, -0.121037185, -0.029087039, -0.02511847, -0.078911744, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.3927183, 0.01805193, -0.031168332, -0.13300525, 0.20814548, 0.118818566, 0.1655351, 0.095023684, 0.17600809, -0.03928444, -0.014350658, 0.08458312, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.079089314, -0.0421829, 0.05452305, -0.22055493, 0.013279097, -0.12875281, 0.02452735, -0.101503745, -0.085946664, 0.05539176, 0.022408713, 0.14837204, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.102643915, -0.011254746, 0.1478563, 0.1030208, 0.12396588, 0.0016621432, 0.2551224, -0.10399001, -0.01068436, 0.07155532, -0.104522154, 0.026937222, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.8789423, 0.35707328, -0.29964274, -0.064913996, 0.4962815, 0.26001287, -0.9511284, 0.49574667, 0.39539725, 0.16308042, 0.119878456, -0.30259115, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.08852938, -0.32612664, -0.006712046, 0.28693515, 0.06320871, -0.3322611, 0.04651086, -0.11020996, 0.01821082, -0.22851005, -0.07803438, 0.021527015, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.12295851, -0.011285535, 0.015859747, 0.04005441, -0.018136669, 0.03171969, -0.0406123, -0.10731229, -0.12117574, 0.005033036, 0.047838476, 0.026843475, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.4655988, 0.05519082, 0.039515793, 0.28410903, -0.36144528, 0.13039446, 0.11338478, -0.2141387, -0.10026682, -0.07903024, -0.09410254, 0.043833878, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.110124744, -0.024725702, 0.028102143, -0.09493807, -0.06455328, -0.15164614, 0.04425987, 0.15483347, -0.045039337, 0.07210396, -0.005390788, -0.03832707, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 1, 1);
+  result += vec4f(0.007907974, -0.035503313, 0.057224784, -0.19763541);
+  textureStore(conv2d_tf_tex, pixel.xy, result);
+}
+`});var k2,E2=r(()=>{k2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
+// Name: conv2dtf1
+// Inputs: ['MAIN']
+// Output: conv2d_tf1
+@group(0) @binding(0) var MAIN_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf1_tex: texture_storage_2d<rgba16float, write>;
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return textureLoad(MAIN_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0);
+}
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.012326053, 0.050769784, 0.1278702, -0.100782245, 0.14329414, -0.054558773, 0.023473471, 0.056829426, 0.048292916, 0.0046510273, -0.11478287, 0.0011030561, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.29542983, -0.55061895, -0.068554066, 0.1433222, -0.072878316, 0.30201668, -0.2223378, -0.06704077, 0.16955832, 0.3279914, 0.17619601, -0.1276919, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.09623417, 0.30559412, 0.094622105, -0.076706685, 0.07943858, -0.084815115, 0.12472551, 0.079850115, -0.13044213, -0.21300878, -0.095747225, 0.13412355, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.21291664, 0.17195296, -0.20080926, 0.1064855, 0.10228669, -0.09580175, -0.11217631, -0.09740562, -0.0033135475, -0.053094357, 0.2983595, 0.035281878, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.08955812, -0.45707774, -0.4606922, -0.5754473, -0.11395895, 0.33530128, 0.29705846, -0.18877256, -0.43502945, 0.114171304, -0.3750776, -0.081597246, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.26109028, 0.02662961, -0.10441071, 0.11199392, -0.12038989, -0.09642296, -0.061320662, -0.33058178, 0.20212512, 0.00840794, 0.14357455, -0.038080238, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.09533881, -0.13644339, 0.068756215, 0.079305276, -0.053370547, 0.19572955, 0.0682981, 0.14469264, 0.15582883, -0.057183057, -0.13919263, -0.016394936, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.041189935, 0.39878023, 0.028704925, 0.30194348, -0.04486593, -0.33899093, -0.103968106, 0.21802065, -0.077099144, -0.07389541, 0.18069103, 0.18894517, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.12399862, 0.19246885, 0.034825478, -0.0044787163, 0.13121822, -0.13573012, -0.030162754, 0.1899518, 0.102326415, -0.061512686, -0.005647928, -0.0937634, 0.0, 0.0, 0.0, 0.0) * go_0(pixel.xy, 1, 1);
+  result += vec4f(0.019286277, -0.033644073, 0.08196311, 0.0054393094);
+  textureStore(conv2d_tf1_tex, pixel.xy, result);
+}
+`});var A2,I2=r(()=>{A2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d1tf
+// Inputs: ['conv2d_tf', 'conv2d_tf1']
+// Output: conv2d_1_tf
+@group(0) @binding(0) var conv2d_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_1_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_1_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.04088509, -0.06585775, -0.3094732, 0.12059048, 0.041417453, -0.06144871, -0.06655134, 0.03308842, 0.09287731, 0.010969216, 0.10343026, -0.11185897, 0.05685865, -0.09490512, 0.040908635, 0.03501189) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.04854754, -0.098667145, 0.67147833, -0.11299351, -0.022114437, -0.029202767, 0.014179382, 0.26027945, 0.22076549, -0.16490546, -0.0010764733, 0.08405975, 0.11849154, -0.19072372, -0.35719597, -0.059621073) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.079224996, 0.0669873, -0.1718969, -0.05002573, 0.044926763, -0.02904369, 0.017489236, 0.01144465, 0.059109706, 0.064998455, 0.14725484, -0.23879208, 0.039234288, -0.027365638, 0.26172164, -0.094598554) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.07159218, -0.03181544, 0.113837324, -0.053089984, -0.098298974, -0.29500297, 0.1608509, -0.044355504, 0.050882854, -0.19417204, -0.080487266, -0.00879743, 0.0007914453, 0.16640955, 0.21786706, 0.16398212) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.16324541, 0.19753313, -0.46597233, -0.2593132, -0.2781038, -0.21973547, -0.024623038, -0.16348499, 0.3628299, 0.044888914, 0.04054647, -0.63605887, 0.02099492, 0.060544077, -0.49359834, 0.36336297) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.16885692, 0.31907207, 0.020906802, 0.13290039, -0.037330728, -0.022859452, -0.020451576, -0.113437995, -0.085683934, 0.054102756, -0.044824492, 0.061346747, -0.038684413, 0.098444365, -0.06734984, -0.17084897) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.015821548, -0.119599186, 0.1614827, 0.08383641, -0.07933593, 0.12528986, -0.06300182, 0.09286327, -0.10199266, 0.02419403, 0.0028411683, -0.09028338, 0.07962534, -0.08676035, -0.19237737, -0.115502626) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.09471972, 0.21153462, -0.14393018, 0.055180002, 0.1817461, 0.016607309, -0.0771979, 0.11181317, -0.5491086, -0.102757886, -0.20952754, 0.022466583, -0.075119644, -0.14725658, 0.38451517, 0.12920731) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.0867803, 0.114654355, 0.21199988, -0.15367955, -0.01803536, 0.056378633, 0.0018388306, 0.024613786, -0.13306658, 0.017211098, 0.073351346, -0.12064064, -0.10484361, -0.067748636, 0.033206712, -0.13061953) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.002236411, -0.022144757, -0.04586377, 0.101181075, -0.03511624, 0.08440529, 0.18544284, -0.22786349, -0.042184375, 0.015734851, -0.038622506, 0.038529944, -0.09170703, 0.034527462, -0.07817406, 0.10547265) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.12135524, -0.07412039, -0.04979351, -0.082267545, 0.13343571, 0.29196215, -0.4364121, -0.10226428, 0.060835477, -0.23307934, -0.018231759, 0.15550235, 0.09095689, 0.18164484, 0.1322021, -0.022567045) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.0054531163, -0.039762255, -0.030490747, 0.04779882, -0.15290286, 0.056712102, -0.0776974, 0.04114215, 0.15946816, -0.03882117, 0.16770308, -0.026126247, -0.027203865, -0.064107865, -0.13670811, 0.1556276) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.092548385, -0.027285473, 0.084179096, 0.014961629, 0.2564254, 0.07626849, 0.28534448, 0.2588713, -0.018600503, -0.2433456, 0.041392803, -0.045712482, 0.26388907, -0.053502295, 0.14522223, 0.032808404) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.0013780193, 0.3482449, 0.071003586, -0.30707207, -0.05122194, -0.2833618, 0.07910779, 0.051078696, 0.021535402, 0.13021478, 0.022049015, -0.533547, 0.57265025, -0.12843914, -0.14913581, -0.1433724) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.07382619, -0.12152924, 0.13364957, 0.181974, 0.15804219, -0.10126773, 0.3029618, -0.12874149, 0.13743348, -0.23245592, -0.20119278, 0.029547188, 0.042436857, 0.04213892, -0.07975374, 0.023821082) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.022782229, -0.08359311, -0.060623147, 0.06565042, 0.09828792, 0.044808697, -0.28872305, -0.00092168007, 0.021737702, -0.08698349, 0.1950025, 0.07931995, 0.040952396, -0.07443172, -0.021157127, 0.0056698937) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.09995892, -0.2047294, 0.1414849, 0.062335726, -0.22492298, 0.05269799, -0.029233055, -0.050517935, -0.12534393, -0.12194023, -0.07035469, -0.070764475, 0.18903446, 0.07691209, 0.06153371, 0.011280912) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.036189888, -0.07586571, -0.05888163, 0.010425367, -0.028375402, -0.18870986, -0.19146784, 0.19274063, -0.18856238, 0.0064240266, -0.14537223, -0.06971656, 0.0852742, -0.04866623, -0.031686075, 0.031702038) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.0618941, 0.100858234, 0.2628019, -0.048507668, -0.051001363, -0.03195978, 0.035452217, -0.001991919, -0.09649028, -0.047445696, -0.09221298, 0.07602656, -0.02382384, -0.119645916, 0.085616075, -0.07076033) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.019222878, -0.0491929, -0.4902266, 0.18501294, 0.014529614, -0.077125326, 0.011563931, -0.20236616, -0.101982154, -0.021150962, -0.07537948, -0.1540349, 0.028949164, -0.06827332, 0.0067634755, 0.09582376) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.05995539, -0.031138182, 0.01334257, 0.06827176, -0.030762246, 0.006615233, -0.03562788, 0.016249394, -0.14797118, 0.014671043, -0.09325859, 0.25653747, -0.11474991, 0.05436232, 0.031051394, 0.04179694) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.032279838, -0.030521005, 0.0029688699, 0.005165139, 0.15907808, -0.20421815, -0.07713175, 0.067530625, -0.08619395, 0.026114263, 0.08821273, 0.011591694, 0.018677557, 0.057708874, -0.25859246, -0.18693781) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.10823143, -0.31875235, -0.24394153, -0.0025489891, 0.016761065, -0.19857498, -0.07858479, -0.07811158, -0.38551694, -0.049090322, -0.050053325, 0.23398961, 0.014974165, 0.17498055, 0.29105362, -0.353647) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.05621677, -0.19492444, 0.460332, 0.055917628, -0.06404381, -0.06684098, 0.053624872, 0.057300456, -0.019248677, -0.15110065, 0.032379635, -0.12673225, 0.0068658157, -0.13001235, -0.017716292, 0.064182095) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.06764552, 0.004707433, -0.13827331, -0.21957871, -0.03789028, -0.04962028, 0.022955444, -0.058468018, 0.13735814, -0.031270552, -0.018490225, 0.0063876202, -0.052979283, -0.030049473, -0.004811771, -0.0044099926) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.028652798, -0.027029367, 0.62600744, 0.0900562, 0.03869923, -0.20111556, 0.095930666, -0.13164565, 0.5562579, 0.011937122, 0.22882107, 0.030288015, 0.09856272, 0.04736032, -0.077492185, -0.10207275) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.10581002, -0.16504957, -0.5688921, 0.0414545, 0.04749444, -0.052849945, -0.011017121, -0.025284614, 0.14316759, -0.08547362, -0.09654446, 0.08682504, 0.050776027, 0.0678741, -0.04913651, 0.07527552) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.04126091, 0.0048704315, 0.041699376, -0.05820725, -0.09664279, 0.07648305, -0.17979898, 0.11698985, -0.025436765, 0.023232851, 0.010656572, 0.08157569, 0.19584864, -0.022928072, 0.053339157, 0.0039929505) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.040733483, 0.12260473, 0.08071146, 0.07257762, -0.016945919, -0.31637576, -0.24281953, -0.0038469466, -0.10203634, 0.13631973, 0.06505259, -0.13119389, -0.09723076, -0.139551, -0.07504509, 0.08645985) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.017005404, 0.049066268, -0.007544932, -0.04884536, 0.09984347, -0.04447364, 0.4902235, -0.062780835, -0.18389583, 0.07305648, -0.22014385, 0.08004685, 0.0992568, -0.08569604, 0.093966395, -0.07047139) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.0017705248, 0.020553982, -0.09167042, 0.0036356782, -0.11867446, -0.07055574, 0.40252638, 0.09657129, 0.0888632, 0.1031708, -0.022127641, -0.023769693, -0.0861388, 0.13420185, -0.11774454, 0.038774434) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.15173717, -0.13590458, -0.0891863, 0.12289548, 0.13942605, 0.22152588, -0.19292432, 0.14169839, 0.010543665, 0.07648361, -0.057333756, 0.09535759, -0.053601623, -0.026824495, 0.09365424, 0.17476946) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.070416056, -0.061970036, -0.039723337, -0.18874651, -0.07098426, -0.019835865, -0.5612458, 0.060437083, -0.03774378, 0.18536821, 0.28587544, 0.035555754, 0.15771326, -0.13527197, 0.13342534, -0.06564073) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.10967661, 0.025388904, 0.09003177, -0.04087592, 0.09531671, -0.11809294, -0.41613623, 0.038198076, 0.01019813, -0.018864965, -0.18400626, -0.038704176, 0.0105671035, 0.024449013, -0.008989595, -0.027171193) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.16193569, -0.21445285, -0.20130903, -0.13498883, -0.008031679, 0.050757203, 0.78938776, -0.03749514, 0.11998137, 0.19368882, 0.12328945, 0.0058578993, -0.13852382, -0.033867255, -0.018267661, 0.036348555) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.06254118, 0.087295115, 0.031116437, 0.0416281, 0.061828617, 0.34479564, -0.15537797, -0.17144552, 0.13989387, -0.13792284, 0.056215156, 0.12714528, -0.0198865, 0.04927947, 0.013614583, -0.041810013) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.044073943, 0.12072677, -0.0022342638, -0.24414532);
+  textureStore(conv2d_1_tf_tex, pixel.xy, result);
+}
+`});var P2,U2=r(()=>{P2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d1tf1
+// Inputs: ['conv2d_tf', 'conv2d_tf1']
+// Output: conv2d_1_tf1
+@group(0) @binding(0) var conv2d_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_1_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_1_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.07115729, 0.01065505, 0.19167988, -0.02504489, -0.15064801, 0.079008736, 0.05437936, 0.027479589, -0.021383656, 0.032731537, -0.06657876, 0.022649521, -0.06501893, -0.02335689, 0.010445489, -0.05430297) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.1178601, 0.07425715, 0.063272275, -0.18308601, -0.13955134, 0.005166404, -0.022591779, -0.016827974, -0.024990188, -0.13372071, -0.056342285, 0.12489847, 0.081861794, -0.07083351, 0.021897513, 0.0629395) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.051357627, -0.13874975, -0.09887168, -0.011908862, 0.03639772, -0.13195883, -0.05321156, 0.03913229, -0.08160194, -0.07128151, 0.043625016, 0.11966009, 0.03162217, 0.018834392, -0.0625129, 0.10726711) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.15922394, -0.043482754, -0.22571066, 0.009280428, -0.3882705, 0.08418719, 0.15329506, -0.028419001, -0.011272379, 0.15897545, 0.041217074, -0.0143014155, 0.09451862, -0.056342427, -0.14568482, 0.05556279) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.13879324, -0.23339099, -0.24573983, -0.09575104, 0.03823306, 0.4752516, -0.1696623, -0.18472373, -0.1510259, 0.23040254, 0.4196143, 0.3462817, 0.035172507, 0.18228662, 0.22475636, -0.19945027) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.08876766, 0.19567333, 0.25174314, -0.09637879, -0.007957943, 0.13510521, 0.030193076, -0.0018362573, -0.006884444, -0.41804117, -0.1026309, -0.053339038, -0.1283198, -0.03033918, 0.055674326, 0.094377995) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.06780768, -0.07774435, -0.0616546, -0.046531744, -0.11723141, 0.10792474, 0.013314576, -0.031451598, -0.009870351, 0.10215877, -0.13101454, -0.19878799, -0.09712651, 0.10423937, 0.14170039, -0.03359521) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.020114673, -0.015194169, 0.03657608, 0.17162928, 0.070458665, -0.08041664, 0.14067306, 0.19699603, -0.28763783, -0.033556152, -0.6588468, -0.48221052, -0.123711474, -0.080758795, -0.3187303, 0.121004865) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.074900605, 0.09297913, -0.08621144, 0.116730206, -0.034766622, -0.10381484, 0.060793545, -0.014790814, -0.123858415, -0.0010626495, 0.20547503, -0.07206306, -0.17324795, 0.023932874, 0.017495958, -0.09924652) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.015568068, 0.005394868, 0.15463537, 0.06416607, -0.045670815, -0.013540727, -0.12960619, 0.0006581649, 0.09432853, 0.05575682, -0.022219105, 0.022416297, 0.0148129435, -0.067619696, 0.022989385, -0.09695771) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.107209, 0.07072438, -0.10235772, -0.12078849, -0.02751833, -0.043195058, -0.17197154, 0.120612316, -0.17310137, -0.09429793, 0.06511165, 0.18072544, -0.21168593, 0.16383737, 0.25012484, -0.089589044) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.005439779, 0.0028433986, -0.09885586, -0.06572956, -0.0061691296, 0.15485546, -0.23724958, 0.004232802, 0.07794742, -0.012552598, 0.07554404, 0.10843201, -0.013223918, -0.08705092, -0.23228747, 0.03599732) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.043396916, -0.10680695, -0.019935586, -0.06703658, -0.30075943, -0.010179525, 0.30197874, 0.04888297, 0.00779067, 0.22583807, 0.2039884, -0.0074303118, -0.19240093, -0.024718538, 0.057117213, 0.19431825) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.37633005, 0.043971814, -0.21423087, 0.118503235, -0.15058799, 0.115756795, -0.13719647, 0.020510519, 0.1123193, 0.14797291, 0.05467349, 0.2039607, -0.31973588, 0.1667847, -0.017739004, -0.11280262) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.0084394775, -0.1281101, -0.20841378, 0.01986435, -0.04122467, -0.21089631, -0.08062371, 0.11315133, 0.05693114, -0.23773515, 0.03792205, -0.008872407, 0.04554895, -0.10683658, 0.10683206, 0.06875721) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.103948504, -0.007483217, -0.12571928, 0.054868475, -0.030646881, -0.010098222, 0.019018777, -0.07072212, -0.10689893, 0.16498323, 0.048089568, -0.10912806, -0.027318537, -0.025491163, 0.012588013, 0.072701246) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.14094622, -0.028118243, 0.016804086, -0.18000692, 0.33351874, 0.14980756, -0.07135749, -0.16573106, -0.17243773, 0.054617904, -0.2933543, -0.12602285, 0.08480712, -0.05704333, 0.22336398, 0.026583148) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.046759557, -0.03100408, 0.40000245, -0.08521555, 0.19592628, -0.15150753, 0.25288078, -0.061794683, -0.047818147, -0.12249124, 0.020410215, -0.11503924, 0.046108168, 0.030459814, -0.14096366, 0.09120256) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.087491795, -0.024289595, -0.09060237, 0.020922959, 0.09557061, -0.08556962, -0.0503455, -0.010846053, 0.0030694185, -0.008256591, 0.08290225, -0.034981687, 0.07342003, -0.021816112, -0.13905519, -0.06265962) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.08126147, -0.05866924, -0.015698025, 0.093630895, -0.02379264, 0.115918085, 0.19431724, 0.041815966, -0.051647816, 0.15277039, -0.03721037, -0.085520886, 0.041766718, 0.104392216, 0.0559556, 0.0049254233) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.11176419, 0.112272635, 0.1367475, -0.010482275, -0.06719008, 0.064003386, -0.08132314, 0.015465676, 0.052741583, 0.06779717, 0.038533892, -0.16428822, 0.040990274, 0.002559234, 0.097567044, -0.058192518) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.17228632, 0.008296625, 0.009418271, 0.037103783, -0.0601486, 0.04531715, 0.19613501, 0.112170085, -0.02256726, -0.093685195, -0.1341531, -0.038480807, 0.109840475, 0.062418167, 0.15140085, 0.050787117) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.15433665, 0.2104034, 0.12395812, 0.13799714, 0.14945604, 0.67457545, 0.27575177, -0.047493283, 0.24992993, -0.5305435, 0.0131732905, -0.36911693, 0.14442082, -0.18583177, -0.2861722, 0.19419897) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.040242445, -0.13234852, 0.10056324, 0.055854917, 0.07447713, -0.023067042, 0.00021051937, -0.0495407, -0.22037992, 0.68047297, 0.05774606, -0.012461005, 0.104557075, 0.04832623, 0.010292581, -0.050617047) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.060079176, 0.086553656, 0.0060872175, -0.012576339, 0.025149338, -0.07379716, -0.18048704, -0.007130346, 0.007826557, -0.095655076, -0.0032888134, 0.21027069, -0.09868755, -0.1180311, 0.0081250835, -0.05078016) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.19124818, -0.05949092, -0.36762074, -0.08203597, -0.10276991, 0.111005515, -0.2845309, 0.113985784, 0.07206471, -0.026585411, 0.20032002, 0.5691625, -0.0460136, 0.03874166, 0.09858682, -0.15913802) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.00397842, -0.014763085, 0.080231026, -0.09142265, 0.03637215, 0.064106315, -0.030963007, 0.0557953, 0.04173885, -0.024534896, -0.2092259, 0.06913638, 0.08103145, -0.0033994897, -0.10903093, 0.062850125) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.01206918, 0.024855271, -0.051995132, 0.013999821, -0.021517826, 0.06216198, -0.050853133, -0.064136736, -0.047408275, -0.07858566, 0.074464396, -0.038218755, -0.13216262, 0.008905726, 0.10333, 0.03049554) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.027152343, -0.069046065, -0.013017797, 0.0763, -0.08611993, -0.020867927, 0.012807627, -0.11971997, 0.025972975, 0.095127404, -0.070044935, -0.21399231, -0.22536097, -0.028828809, 0.123399965, -0.15967365) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.038314234, -0.014114242, 0.012115026, 0.05505015, 0.11785298, -0.08772618, 0.034408223, 0.09134674, -0.04727011, 0.020709611, -0.01780165, -0.14374214, -0.30412516, -0.011123043, -0.024216317, -0.007538433) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.17673545, 0.077738725, 0.056153737, 0.028693894, 0.05688375, 0.021928595, 0.014585902, 0.019364892, 0.029056642, -0.2072201, -0.17548367, 0.085471265, 0.16439342, -0.0052957633, 0.22321554, -0.19246858) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.1914782, -0.15620962, -0.16686897, -0.04141303, 0.07696967, -0.013115313, -0.057627093, -0.13849305, 0.08699377, -0.07339016, -0.053074118, -0.059418138, 0.19988623, -0.23852244, -0.12574267, -0.29139704) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.017691063, 0.18901291, 0.16250716, -0.11039392, 0.056900974, 0.036662772, -0.13399602, -0.11378214, -0.10924602, 0.2130181, -0.042094063, -0.012445028, 0.013168919, 0.119448364, -0.014406005, 0.0054324497) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.11552786, 0.090796515, -0.11559005, -0.035706047, -0.044022456, -0.027642358, 0.08824298, 0.035067793, 0.18125483, -0.15502097, 0.094219126, 0.07493505, 0.022493582, 0.038250685, -0.076567575, -0.059311453) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.08612596, 0.016376335, -0.0023271537, 0.32511148, 0.03789289, 0.13106889, 0.22370385, 0.21145949, 0.1844514, -0.0766592, 0.093758754, 0.13821359, -0.062405586, 0.0028724174, -0.13588348, 0.00024406122) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.08991004, 0.074423954, -0.020964831, -0.070288494, -0.1192369, -0.015506713, -0.28136373, 0.042911243, 0.08215164, 0.11065419, -0.006201638, 0.057742044, 0.0014476188, -0.01443158, 0.22631277, -0.06787264) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.07235962, -0.019149294, 0.05072898, 0.03962245);
+  textureStore(conv2d_1_tf1_tex, pixel.xy, result);
+}
+`});var z2,D2=r(()=>{z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d2tf
+// Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
+// Output: conv2d_2_tf
+@group(0) @binding(0) var conv2d_1_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_1_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_2_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_2_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.14315613, -0.031299837, -0.011195234, 0.0073360316, 0.07264984, -0.110979274, 0.06560588, -0.040463638, 0.28964168, -0.05644335, -0.060729366, -0.15811591, 0.028339373, 0.027486937, 0.0360574, 0.05856459) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.16211128, 0.20672597, -0.30374205, -0.056202736, -0.10893948, 0.053066984, -0.18297112, 0.028844962, 0.22754766, -0.07141921, 0.07142953, -0.1357581, 0.008053467, 0.04668908, 0.17258649, 0.22506891) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.07014762, 0.032112304, 0.028849715, 0.09427007, 0.008323501, -0.085777245, 0.083501115, -0.16150802, 0.24127382, -0.1305689, -0.027557204, -0.15057805, 0.09748757, 0.08182083, -0.107643455, 0.020552907) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.04630706, -0.056070503, 0.058440026, -0.005662525, 0.08736355, 0.08821088, -0.049539115, 0.08171937, 0.28466523, -0.025859421, -0.0026971614, -0.15181617, -0.022231927, 0.3566104, -0.024887348, 0.12051598) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.20976813, -0.23778942, 0.28854275, -0.27583683, -0.27604774, -0.15861328, 0.09581984, 0.06572128, 0.092306405, -0.06962751, -0.042226445, 0.035234913, 0.084891975, -0.03846841, -0.1473667, 0.2810354) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.028011162, 0.08945262, 0.15859836, 0.18426442, 0.10649845, -0.0918649, -0.12257575, -0.00914911, 0.23701023, -0.030067213, -0.01938559, -0.11026175, -0.5953985, 0.28875506, -0.035278864, -0.05043055) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.14445779, -0.06907616, 0.13078876, -0.0089114, -0.110637166, -0.123719245, -0.094949, 0.046267383, 0.4727523, 0.0073195575, -0.014788787, -0.14922102, -0.021974785, -0.10706751, 0.00049029186, 0.09215345) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.20936993, -0.22377276, -0.07697398, 0.039161056, 0.044213686, 0.037542075, -0.06600642, 0.017124292, 0.3406197, 0.011907687, 0.019732054, -0.22745137, -0.22178015, 0.49051985, -0.03707166, 0.14849792) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.07833466, 0.10888627, 0.16015877, -0.049263358, 0.29002127, -0.010949114, 0.013081097, -0.071674205, 0.3532135, 0.013165473, -0.05282189, -0.16688257, 0.009552089, -0.2740816, 0.04927233, -0.37047002) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.23682123, -0.027914839, 0.02372468, -0.07127212, 0.053436097, 0.057737537, -0.008556659, -0.025973454, 0.06468388, 0.18805866, -0.08180048, 0.058999106, -0.3058321, -0.06642967, -0.092997625, 0.10527466) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.1353085, -0.016593851, 0.21518163, -0.10272456, 0.14382689, 0.05056661, -0.27799338, 0.11351653, 0.05838342, 0.28104934, -0.03777824, 0.003435516, 0.057915565, -0.17574134, -0.24437475, 0.13420977) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.13400255, -0.056437124, 0.11310834, 0.040429913, 0.098928474, -0.020769242, -0.079605736, 0.0494632, 0.0660877, 0.098982334, -0.055884495, -0.046533633, 0.17815505, 0.027310565, -0.24176653, -0.025550256) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.03637618, -0.012618673, 0.11865397, 0.19804053, -0.03522831, 0.24310908, -0.056454524, -0.44885796, 0.02212509, -0.20253624, 0.038810212, -0.17396528, 0.08970355, 0.005103078, 0.061075203, 0.44292897) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.25074747, -0.0015575301, -0.685015, 0.07345307, -0.08419402, 0.06640714, 0.43799296, -0.17571151, 0.0049855476, 0.09024738, 0.055744022, 0.018739637, 0.34734032, 0.114896655, 0.0404696, -0.11327049) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.12284062, -0.31131, -0.14712588, -0.18645866, 0.17581487, 0.1357234, 0.09913364, 0.005298711, -0.056155153, 0.042429443, 0.039454732, -0.04111384, 0.2623163, 0.09701166, 0.022825675, 0.050480727) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.058734808, 0.038528245, -0.042670116, -0.15190329, -0.028179986, -0.05362995, 0.017090468, -0.24449602, -0.08240927, -0.033122182, 0.009938243, -0.0052937623, 0.2171439, 0.06879817, -0.10361997, 0.018995138) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.027555468, 0.016337285, 0.19074728, 0.26690376, -0.088713005, -0.0021182299, -0.23062791, -0.32101163, -0.0040022335, 0.16835448, 0.05424022, -0.02156396, 0.24163729, 0.10243619, -0.04331782, -0.014350939) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.13836963, 0.053369813, 0.036432605, 0.062288612, -0.06264361, -0.049093347, -0.0315955, -0.11237456, -0.064744405, -0.0151798045, 0.044210885, 0.010166375, -0.038355727, -0.05203739, -0.075036794, 0.1664177) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.08583114, 0.08268218, -0.05771351, 0.10195048, -0.10128163, 0.10874855, -0.02580701, 0.028834302, 0.1950179, -0.0130183315, 0.0092119705, -0.060479227, 0.117747106, 0.061403573, -0.0028475628, -0.032362986) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.05310153, -0.061091065, 0.19438389, -0.10475873, 0.00045120303, -0.24876194, 0.017168125, -0.050173752, 0.012073283, 0.035660096, -0.017562328, -0.110271364, -0.015546384, 0.17965329, 0.10068208, -0.014481325) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.085558474, -0.0007109211, 0.20868625, 0.150163, -0.19283043, 0.025976779, 0.08384698, 0.031011146, 0.17268184, 0.008871077, -0.04097794, -0.12868725, 0.01336166, -0.038823843, 0.1703644, -0.067780636) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.06480841, -0.44256654, -0.19949587, -0.030677497, -0.27930573, -0.041867044, -0.15648738, 0.11573067, 0.28664824, 0.009770385, -0.058617204, -0.06607673, -0.038160402, 0.009497089, 0.03303058, -0.079379834) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.17752203, 0.10979527, -0.058749028, -0.30194217, 0.30484176, -0.20980492, -0.05234784, -0.2590473, 0.23003183, 0.21903595, -0.024891363, -0.14337292, -0.02971356, -0.29613075, -0.045642294, 0.23826689) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.018211683, -0.005840598, -0.19021381, -0.096696235, 0.39998052, -0.34746838, -0.039627917, 0.087701194, 0.15526368, -0.008095372, -0.044220537, -0.08634815, -0.121496454, -0.06792033, -0.14959472, 0.078917444) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.33109078, 0.012287281, -0.034155898, -0.04840956, 0.068748444, 0.006142039, 0.06598935, 0.024775596, 0.22379673, 0.056089353, -0.006119644, -0.018509025, 0.10084137, 0.15556572, -0.041211523, -0.21550669) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.058160853, 0.08899222, -0.17401625, -0.1449813, -0.015872562, -0.03780256, 0.15702572, 0.34013954, 0.1580772, 0.074823864, 0.035488904, -0.01627819, -0.15551315, -0.3638866, -0.09833458, 0.15037175) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.12707977, -0.19947061, -0.11524648, 0.09216174, -0.07161296, 0.05675567, 0.06843247, 0.2803306, 0.25222927, -0.044076066, 0.053775772, -0.09939824, 0.16903089, 0.11475717, -0.07015584, -0.036021322) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.12290332, -0.05469477, 0.02696626, 0.051133692, -0.05541504, -0.2811521, -0.13008943, 0.031793896, -0.32529324, -0.01663752, -0.0658181, 0.17300756, 0.22281154, -0.11001508, 0.09578194, -0.055437982) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.083753526, -0.048933715, -0.13912897, 0.10929772, -0.1789828, -0.1586524, -0.10964165, -0.08210391, -0.11568187, -0.04813496, -0.2417861, 0.24446528, 0.13570863, -0.26869404, 0.3013413, 0.11678686) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.21105368, 0.15749952, -0.18983693, -0.023642758, -0.1633653, 0.10107988, 0.052329395, -0.080253236, 0.15375629, -0.045091413, 0.05070866, 0.12416106, 0.16600485, -0.10412354, 0.061849747, -0.084013924) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.03863923, 0.03690167, -0.053106382, -0.07523278, -0.04214836, 0.53898096, 0.15308584, 0.22835171, -0.24771535, 0.1402687, 0.1000896, -0.08719167, 0.0886567, 0.15255097, 0.14695966, -0.06659865) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.110334344, -0.12696493, 0.24256139, 0.02536166, 0.08322421, 0.022147777, -0.35030407, 0.13734557, 0.053133942, 0.43650532, -0.30170345, 0.08751837, 0.012917502, 0.27496436, 0.11422729, 0.15508565) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.16684863, 0.26743406, 0.15951683, 0.033597723, -0.044719726, 0.1127182, 0.007923161, 0.06415458, -0.07269362, -0.07828715, 0.09216738, 0.11528897, -0.13371283, -0.124177165, 0.14804523, 0.14156726) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.041141883, 0.023617791, 0.11484465, 0.13131519, -0.14753738, 0.17067687, -0.017538434, 0.24042644, -0.058103643, 0.3143255, 0.02476919, -0.0024666793, -0.26759955, -0.06099211, 0.006415725, 0.10394301) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.04198037, 0.03277123, -0.25069895, -0.21043587, -0.27417016, 0.08047665, 0.29731026, 0.07629813, -0.15695353, -0.14299184, 0.026618432, 0.13265325, 0.07727133, 0.12872085, 0.13887435, 0.1347057) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.039232086, 0.117847264, -0.071643315, -0.040677182, -0.029160816, -0.06968689, 0.12880929, 0.037579957, -0.036671028, -0.022678757, -0.069731854, 0.10590314, 0.028034678, -0.015759282, 0.047180142, -0.16366881) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.079253934, 0.001511763, 0.100159355, 0.01585197);
+  textureStore(conv2d_2_tf_tex, pixel.xy, result);
+}
+`});var G2,B2=r(()=>{G2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d2tf1
+// Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
+// Output: conv2d_2_tf1
+@group(0) @binding(0) var conv2d_1_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_1_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_2_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_2_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.024126908, 0.01737047, 0.04563732, 0.08303721, -0.21339902, 0.00025652428, -0.09666459, -0.07654246, -0.01201168, 0.14373912, 0.22268519, 0.049181588, -0.0751725, 0.006847365, -0.025867194, 0.19233267) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.25251204, -0.34213448, -0.0022676045, 0.29270738, 0.08876456, 0.067294724, 0.2865476, -0.009144941, -0.074606106, 0.14566834, 0.14162645, 0.10980335, -0.7958991, -0.15410729, 0.038512416, -0.17033637) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.115404196, -0.11004134, 0.13174473, -0.0006875606, 0.0051814034, 0.058522645, -0.0795437, 0.0011465811, -0.019500278, 0.12752724, 0.16985136, -0.054932587, 0.16734739, -0.04686017, -0.072241016, 0.054562975) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.07528159, -0.113516726, 0.2081102, 0.009942251, 0.08256535, 0.050133914, 0.012745932, 0.13902397, 0.009369715, 0.083261885, 0.17366019, 0.069754004, 0.030654406, -0.045856245, -0.055254143, 0.16265897) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.14366727, 0.24948351, 0.12160293, 0.10929859, -0.116071545, -0.11725494, -0.13926856, -0.026759636, 0.12723772, 0.1938045, -0.02745115, -0.0644584, -0.23854719, 0.059308372, -0.446269, -0.06978486) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.21108554, -0.1717225, 0.066633105, 0.15418948, -0.08902029, 0.047925282, 0.15817304, -0.080941506, 0.007364865, 0.10506626, 0.20205018, -0.078695655, 0.14004812, -0.3195092, 0.19157887, -0.12697977) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.08145032, -0.14292753, 0.066565305, -0.061348185, -0.08738346, 0.011608093, -0.0024047727, -0.024741996, -0.11547277, 0.10013328, 0.21730538, 0.05598899, -0.17741105, 0.075944185, 0.027434295, -0.2550598) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.026223006, 0.11214396, -0.133987, 0.1303522, 9.32011e-05, -0.14755996, -0.14002979, -0.039624512, 0.045111652, 0.17618611, 0.17764348, 0.104528464, 0.20592515, 0.07240335, -0.27604735, 0.038880046) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.17734227, -0.002935363, 0.07505682, -0.029969893, -0.024536638, 0.11236127, 0.119374484, 0.08002781, -0.003541722, 0.1428466, 0.1729824, 0.055412393, -0.04790376, 0.18020035, 0.05376964, -0.1520942) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.11352182, -0.019249126, 0.10782615, 0.03079928, 0.020381734, -0.08998433, -0.09211494, -0.054406203, 0.1828849, -0.07692097, 0.004733955, -0.026685018, -0.08044814, -0.071961075, 0.029184176, -0.22562811) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.34489468, -0.07447471, 0.026422959, 0.33550653, 0.22130035, 0.059709545, -0.07646962, -0.18386386, 0.33911958, -0.07534871, 0.040870134, 0.051136248, 0.32681262, 0.20612194, -0.1609581, -0.70460784) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.27617922, 0.09758603, 0.05103887, -0.09281693, -0.007143339, 0.006635712, -0.055270564, -0.022629099, -0.13023081, -0.013819027, -0.038695697, 0.047280338, -0.13964762, 0.09852924, -0.10056262, -0.084967695) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.1370323, 0.030904075, -0.033860117, 0.08926374, -0.14616281, -0.29926816, -0.23738252, -0.21374625, -0.14039646, 0.11503669, 0.082101606, -0.061717354, 0.021357644, -0.10676707, 0.03214661, 0.029967157) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.29881296, -0.22195289, -0.3512607, -0.2277441, 0.033705913, -0.23267402, -0.119738854, -0.18925253, 0.068823405, -0.15160555, 0.2585695, 0.10484223, -0.012574211, 0.38808516, 0.2599094, -0.4991424) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.07474731, 0.22742131, 0.014462262, 0.08409484, 0.09579643, -0.0519534, 0.0007793075, -0.044820115, -0.010144471, -0.040506937, 0.0056340825, 0.057767954, -0.14988829, -0.05099549, 0.007204364, -0.07094934) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.05736621, 0.12072876, -0.02037183, 0.05012334, -0.1173538, -0.10062993, -0.0033958228, 0.0142556345, -0.011005385, -0.0066177617, -0.058390465, 0.048240293, 0.09835053, 0.17917523, -0.06466951, 0.017518612) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.1413101, -0.30268928, -0.17851736, -0.10797371, -0.01964573, 0.14356858, -0.06759965, 0.17416531, 0.13905385, -0.017476829, 0.06541924, -0.044690568, -0.080723755, -0.08610206, 0.095347285, -0.09233214) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.07254187, -0.091158785, 0.018472971, 0.03514051, 0.018888336, 0.107934274, -0.018830854, 0.10007211, -0.053966418, -0.035646267, -0.031214178, -0.05980228, -0.13045661, -0.011743741, -0.03325275, 0.071065165) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.037697386, 0.054388218, -0.010934479, 0.2266702, 0.049999133, 0.017648092, -0.044225454, 0.21611899, -0.03805845, 0.054236397, -0.018563407, -0.060588073, -0.031215845, 0.075081706, 0.07333242, -0.09651128) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.32236508, -0.0026381002, -0.30787975, 0.2963127, -0.13276175, 0.1058753, -0.12744896, 0.09749292, -0.02683677, -0.0041124597, 0.006103888, -0.09997201, 0.092101686, -0.08375288, 0.09641652, 0.053333007) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.027999232, -0.060004722, -0.009207874, -0.0952888, -0.038418446, -0.13316345, 0.099323496, 0.048450433, 0.0443969, 0.056023613, 0.1156147, 0.018980766, 0.040020484, 0.07555044, 0.0039174426, -0.044098593) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.101029314, 0.33333415, -0.22052327, -0.035329416, 0.17229559, 0.12564908, -0.07879576, -0.09248896, -0.03239869, 0.022611454, 0.05610472, -0.02181683, -0.06347532, -0.077292696, 0.02005389, -0.078899406) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.028139396, -0.04349171, -0.019393284, 0.42110333, 0.37065667, 0.5282552, 0.43816927, 0.19155908, 0.051832534, 0.02050813, 0.030795977, 0.023960136, -0.27617985, 0.19165507, -0.005492024, -0.13349663) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(5.0700226e-05, 0.21293098, -0.39902148, -0.058406413, -0.06766975, 0.1129277, -0.012398328, 0.025031524, 0.03519656, 0.06486415, 0.15710293, 0.014098051, 0.057754945, 0.116186336, -0.14429826, 0.051864166) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.012280755, 0.043744788, -0.06420968, 0.012739398, 0.043073926, 0.031230433, 0.00036492705, -0.039208546, -0.09329152, 0.06928111, 0.11622664, -0.009106846, 0.111528054, -0.020315262, 0.036427997, 0.15881014) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.066635534, 0.13901882, 0.0885122, 0.1030835, 0.08539728, -0.015466482, 0.0706688, -0.1611047, 0.02179479, -0.00048529037, 0.08708685, -0.00894464, -0.13046473, -0.21456988, -0.20666413, 0.049039323) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.100800075, -0.03772198, -0.095183305, -0.15150243, -0.08743059, -0.24299338, -0.019315414, -0.1574107, -0.013610722, 0.064871654, 0.058439128, 0.008972897, 0.10339555, -0.027356634, 0.07666196, 0.048524544) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.046309173, -0.03858991, -0.13260359, 0.0017626585, 0.1453724, 0.1402359, -0.079240486, 0.13017912, 0.0629575, -0.15448172, -0.1856442, -0.044694453, -0.17226808, -0.08065212, -0.008038736, -0.15994963) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.18369722, 0.03849556, -0.035185467, -0.20205377, 0.03879293, 0.02712859, -0.051278092, 0.14862835, 0.10261192, 0.18085574, -0.025982017, -0.029160796, 0.5301373, 0.09614058, 0.35518438, -0.014906588) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.31154996, -0.06868871, -0.012681131, 0.028093819, -0.37321633, -0.14738804, 0.06060776, 0.050054748, 0.013779029, -0.020390315, -0.12487434, -0.0029474346, -0.274524, -0.09142805, 0.0132142445, 0.1577639) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.02177336, -0.020817943, -0.0111796055, -0.0046033757, 0.45033064, 0.3573757, 0.55279994, 0.602122, -0.05536106, -0.33642644, -0.1851379, -0.052192084, 0.03683446, 0.13613251, 0.20098919, -0.090587094) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.1520822, 0.37173554, -0.061298244, 0.0019386727, 0.44656134, 0.13406622, 0.39018136, 0.5722051, -0.13074401, 0.012778576, -0.2837446, 0.16098566, 0.100189455, -0.40386122, 0.17464107, -0.17862785) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.01217905, -0.24295084, 0.08192982, -0.14160301, -0.05936872, -0.003312342, -0.07542139, 0.13488367, -0.21560493, -0.14342502, -0.19195864, -0.09448305, -0.1038431, -0.075766176, 0.03226791, 0.06455397) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.076916575, -0.10891301, 0.032635316, 0.03848802, 0.15750243, 0.48169684, 0.5410635, 0.017279895, 0.012730932, -0.0059071835, 0.030766146, -0.0225503, -0.030178519, -0.05866621, 0.033593398, -0.00033098995) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.10757409, 0.2644168, -0.025696747, -0.0077012815, 0.31728277, 0.29771668, 0.2443613, -0.047722775, -0.083712585, -0.12742844, -0.3138776, -0.059888497, 0.12291351, -0.14435866, 0.051414594, -0.11889901) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.063888945, 0.002844068, -0.06129518, 0.03381495, 0.10176077, -0.11625004, -0.10745763, -0.20636752, -0.03820934, 0.01926402, -0.20310643, 0.09767577, -0.00776684, 0.13453315, -0.036967937, 0.09780335) * go_3(pixel.xy, 1, 1);
+  result += vec4f(0.019374544, -0.050425697, -0.005817216, -0.0059976326);
+  textureStore(conv2d_2_tf1_tex, pixel.xy, result);
+}
+`});var R2,F2=r(()=>{R2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d3tf
+// Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
+// Output: conv2d_3_tf
+@group(0) @binding(0) var conv2d_2_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_2_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_3_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_3_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.028328063, 0.038015317, 0.14893384, 0.10103896, 0.028176744, -0.02067147, -0.10970998, 0.015726602, -0.07402682, -0.075281784, -0.012586929, 0.053476278, 0.14823362, 0.20312984, 0.24213, 0.039118115) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.009731573, -0.019011121, 0.016360838, -0.0073153526, 0.14594506, -0.0427664, -0.094225354, -0.013891855, -0.037061375, 0.024959227, -0.12289382, -0.21792257, -0.33579424, 0.052678566, 0.04346115, 0.07943186) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.0022269129, 0.013298362, -0.045071404, -0.007918287, 0.010860651, -0.073057, -0.0042394064, 0.03340809, 0.04938919, -0.024218693, -0.008147567, 0.08848061, -0.06840333, 0.10077341, -0.272586, -0.06542769) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.15929016, -0.1415167, 0.057084452, 0.06830724, 0.0046992986, 0.068573505, 0.22142749, -0.18493174, -0.1006019, -0.11373546, 0.17520057, -0.12888812, 0.05176946, -0.14703397, -0.20610721, 0.16611591) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.0069309813, 0.22358349, -0.18569049, 0.13456121, -0.21528137, 0.04618922, -0.47261322, -0.09682613, 0.5402922, 0.15818685, 0.05288464, -0.09949312, 0.21833964, 0.06652228, -0.2694682, 0.58216536) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.040808782, 0.023110595, 0.12678777, -0.09057271, 0.03159572, 0.044006016, -0.10090222, 0.09940838, -0.08454473, -0.118349984, -0.053009644, 0.24352531, -0.103818566, 0.12536442, -0.17832974, 0.25161982) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.026323501, -0.14911288, -0.0073903934, 0.06902844, 0.07188603, -0.05006621, 0.06539817, -0.048083752, -0.08032579, -0.07449341, -0.015944218, 0.032426495, 0.069349505, -0.07441237, 0.055614363, 0.065174624) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.046432327, -0.051616143, 0.017791865, -0.047294978, 0.025944458, -0.0020909954, 0.083794415, -0.055740435, -0.3720184, 0.06654654, 0.1944378, 0.07806658, 0.00870193, 0.005404396, -0.059417505, -0.06270168) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.011699918, -0.03260685, 0.016413182, -0.02199741, -0.042898953, -0.018734168, -0.12387174, 0.06405199, -0.050764065, 0.07050078, 0.006969675, 0.05508108, -0.079687595, 0.12154926, 0.071177684, 0.046873443) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.2158498, 0.03612371, -0.05268691, -0.065594874, 0.06997431, -0.07327132, -0.03323361, -0.23306306, -0.00011140713, -0.1891967, -0.017328357, 0.15796778, -0.061359044, 0.008202449, -0.031317197, -0.020873578) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.022816254, -0.014594548, 0.0064240466, 0.07976367, -0.0070318123, -0.07651652, -0.111756384, -0.2788498, 0.16634429, -0.1583179, -0.10245271, 0.10480152, 0.345051, -0.07809675, 0.046080578, -0.32139245) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.020630263, 0.032152038, 0.0019161701, 0.05435833, 0.078139454, -0.10090956, 0.14244889, 0.017286595, 0.0039871824, -0.026395446, 0.14158171, 0.0010112645, 0.17055373, -0.08093189, -0.049234428, -0.33473247) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.10982378, 0.029386539, -0.15483, -0.04345961, -0.16869037, -0.30862433, 0.060743757, -0.032285906, 0.017884266, -0.09846199, -0.090971105, -0.1693697, -0.063690096, -0.08489718, 0.18247683, -0.19921213) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.1898742, 0.22187345, -0.28495324, -0.42578775, 0.12833633, -0.2251503, -0.025917793, 0.6011678, -0.36586264, 0.23302059, -0.072634645, 0.0064221635, 0.56792957, -0.4684677, 0.05015159, 0.30121225) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.10837159, 0.14743729, -0.03639783, -0.34797576, -0.18306817, -0.07957882, -0.111433275, 0.30104128, -0.102763996, -0.01020151, 0.016333267, -0.012390819, 0.11835027, -0.12597388, -0.006298998, 0.0513052) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.23662986, 0.23325302, -0.046104953, 0.36488137, 0.06990537, -0.06887873, -0.012611426, -0.02618366, -0.05296669, 0.195254, 0.016366778, 0.01693462, -0.08488424, -0.24656284, -0.035283253, -0.15318634) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.061704446, -0.26930714, -0.24598889, 0.27657726, 0.05046488, -0.341884, 0.10704377, -0.15971762, 0.072999336, -0.2005826, -0.05874223, -0.053938035, -0.08284583, -0.22792995, 0.1027033, -0.012932447) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.029079054, 0.14774945, 0.026151389, 0.12380946, 0.08926635, -0.08387116, -0.17018612, -0.09304499, 0.086990625, -0.27579373, 0.003823722, -0.024723161, 0.08762848, -0.10080674, -0.012214886, -0.30239874) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.25756493, 0.2537789, 0.21723714, 0.0017929028, -0.014724892, 0.086692676, 0.11934202, -0.025869334, 0.008618976, -0.0046638376, -0.06863114, -0.07598151, -0.17309345, 0.009138105, -0.099874064, 0.07377463) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.39971545, 0.16774859, 0.13102596, 0.30735064, -0.060374007, -0.036933452, 0.14408773, 0.06479284, 0.03806265, 0.045560133, 0.043136165, -0.019244662, 0.17573427, -0.11398941, -0.0751098, 0.041702736) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.074492976, 0.18349282, -0.009050458, 0.0869807, -0.23123743, -0.015426683, -0.14346392, 0.005445149, -0.05322614, 0.10287576, 0.16083732, -0.09557319, -0.13891783, -0.13752605, -0.023572346, 0.13608918) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.31140685, 0.40130782, 0.07704675, 0.27509958, 0.09711739, -0.18293281, -0.14500841, -0.15334702, 0.098314695, 0.22749798, 0.006017282, -0.013669673, 0.07147038, 0.022289474, -0.036797456, -0.0013958871) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.0547557, -0.03036202, 0.65113044, 0.10668893, 0.304707, -0.1456157, 0.27668485, 0.2279428, -0.42439902, -0.0073047588, 0.045635667, 0.271637, -0.19595222, -0.28107607, 0.3905438, -0.29898256) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.076843366, 0.037181348, 0.08652873, 0.1756985, 0.03728033, -0.22783624, 0.16810594, -0.022009399, 0.16058537, 0.24559903, 0.05266939, -0.13929726, 0.15964857, 0.0013167082, 0.015017631, 0.101646364) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.3022452, 0.20052882, 0.13433233, 0.04250016, -0.15248592, 0.014216527, -0.23489903, 0.13919333, 0.22891816, -0.0053335144, -0.05567782, -0.12769286, -0.05337762, -0.11429989, -0.00882089, -0.030790573) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.11763547, 0.1073185, 0.15810886, 0.013149736, -0.028268294, -0.24712053, 0.08592036, 0.075742744, 0.19626461, -0.10880887, -0.22599675, -0.37207767, -0.032548983, -0.011045266, -0.035218395, 0.099996395) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.05631665, 0.029538663, 0.043909863, 0.13720988, 0.10980592, -0.047748722, 0.080308706, -0.06828442, 0.1144396, -0.12510885, -0.067976676, 0.030742755, 0.07134681, -0.06652312, -0.0642328, -0.034490924) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.019588284, -0.15197967, -0.16797094, -0.026324488, 0.014429439, -0.028491383, 0.059453625, 0.23443304, 0.02504347, 0.08872467, 0.032782357, -0.085310735, 0.013040259, -0.09837991, 0.073533125, -0.03544458) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.02198588, -0.09614766, 0.024655875, 0.025384603, 0.012162857, 0.065071434, 0.018112874, 0.19828922, -0.33289856, 0.011323505, 0.13696423, 0.31772846, -0.06587399, -0.05569957, -0.16469179, -0.22545892) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.009093827, 0.086783886, 0.060070645, 0.049957857, 0.041628215, 0.082412794, 0.117729135, -0.178277, 0.08326062, -0.07120824, 0.1788718, 0.050748438, -0.08952197, -0.14609487, 0.05515471, 0.14784457) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.10823147, -0.05108019, 0.092807196, -0.13899301, 0.19123949, -0.044189975, 0.0030145745, 0.08935499, -0.10338727, 0.01996205, 0.15671325, -0.08229972, 0.05603653, 0.043324884, 0.13562247, -0.11487494) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.18872134, -0.07302765, 0.030137405, 0.30928415, -0.07689583, 0.045998566, 0.45554903, -0.1653404, 0.14705873, -0.10649596, 0.46833125, 0.17608039, -0.43967086, 0.056812476, -0.17908083, -0.40455228) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.08093384, 0.032636635, 0.124594346, 0.13655491, 0.16780408, -1.4671803e-05, 0.13044862, -0.397665, -0.013273644, 0.08253894, 0.16302188, -0.052874118, 0.04073075, -0.18063635, -0.00838661, -0.31084144) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.06804371, -0.14755388, -0.12055216, -0.00437858, -0.044694718, 0.22744909, 0.012434794, 0.06245207, 0.00560859, -0.15815294, -0.19711316, 0.07711764, 0.03078979, -0.09560189, 0.10509056, 0.010651465) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.026342146, 0.13919179, -0.0030414977, 0.06607403, 0.071292974, 0.065464914, -0.027091878, 0.10620255, -0.052090824, 0.06840278, -0.08457357, 0.08867469, 0.2976581, -0.6702739, -0.15472057, -0.3066263) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.00072869845, 0.046573937, -0.08363707, 0.07867379, 0.038065, 0.01228845, 0.031746328, -0.024448024, -0.065555945, 0.1220454, 0.032151606, -0.022336006, -0.0010816467, -0.026455112, 0.112422734, -0.10285581) * go_3(pixel.xy, 1, 1);
+  result += vec4f(0.052450567, 0.10404023, -0.059578225, 0.009724121);
+  textureStore(conv2d_3_tf_tex, pixel.xy, result);
+}
+`});var $2,H2=r(()=>{$2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d3tf1
+// Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
+// Output: conv2d_3_tf1
+@group(0) @binding(0) var conv2d_2_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_2_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_3_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_3_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.037506457, -0.06573841, -0.087879084, -0.06359248, -0.0017873603, -0.009097742, 0.010108622, 0.026364084, 0.012306545, 0.12607974, -0.088268295, 0.14034338, 0.24951904, 0.0983314, 0.03635719, -0.047059253) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.05570699, 0.11044774, 0.04827364, -0.03185735, -0.032498132, -0.062959515, 0.2933071, 0.22244357, 0.061075654, 0.0064111133, 0.011452209, 0.11576761, 0.13969804, 0.20502032, 0.1114938, 0.022496287) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.054194342, 0.000389916, -0.039589155, -0.018707246, -0.036095835, -0.06873059, -0.077109694, 0.028726012, -0.08820959, -0.109247595, -0.05745309, 0.043230128, 0.033671502, 0.16398554, 0.030398889, -0.17000203) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.09218165, -0.12813722, -0.040984686, -0.016605416, 0.054269493, 0.12971285, -0.013961638, -0.17803082, -0.014683587, 0.2502267, -0.14249405, -0.025687713, -0.097426265, -0.30111355, -0.21776466, 0.008809217) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.21033873, 0.15221386, 0.18138756, -0.08248389, -0.10091519, -0.06940753, -0.014009188, -0.3009861, -0.02452202, -0.08800422, -0.36376888, 0.18485394, 0.35076657, -0.13293292, 0.24624826, 0.39373755) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.014170062, -0.029623963, 0.057001226, 0.09269898, -0.14630881, -0.16557585, 0.06735037, -0.015008042, -0.27238864, 0.081130914, -0.07869508, 0.098087415, 0.11217335, 0.48223323, 0.18613088, -0.035602476) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.21623239, -0.1125095, -0.09964635, 0.101452544, 0.11877652, 0.13471957, -0.10402355, 0.0077938605, 0.030518647, 0.22309083, -0.2115206, 0.017967062, -0.042780407, 0.099759325, -0.10465051, -0.033807248) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.059608232, 0.06684556, 0.00039066386, 0.08542961, 0.097183906, -0.1868667, 0.07778909, -0.06172202, 0.0021662437, -0.05387577, -0.4077133, -0.028940776, 0.110816136, -0.04154161, 0.030078325, 0.072834246) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.01881586, -0.06384429, -0.054874837, -0.016731417, -0.06570834, -0.13579571, 0.0033891131, -0.059161015, -0.11559389, 0.02149361, -0.08791608, -0.008113861, 0.08313892, -0.07327947, -0.013473171, 0.13254371) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.11458958, -0.08827364, -0.025030116, 0.12626298, 0.0070429775, 0.0337767, 0.051719055, -0.09654129, -0.04867615, -0.03609001, -0.06522421, -0.044131942, -0.048825134, 0.10652733, -0.015310965, -0.07341175) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.05782829, 0.014247012, 0.12126171, 0.100055166, 0.24079333, -0.20155986, 0.1640186, -0.12158374, -0.153708, -0.24445893, -0.10536192, 0.12758626, -0.19430119, -0.019024884, -0.080120996, -0.29866305) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.017357074, 0.04390695, 0.12889594, 0.11451521, 0.03333342, -0.16417275, 0.10196121, 0.13059081, 0.09948873, 0.15007107, 0.22664218, 0.35449567, -0.089776486, 0.025239054, 0.12463201, -0.13109131) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.064875744, 0.40551752, 0.11903257, 0.14822967, 0.14993542, -0.12758526, 0.23159283, -0.06080246, -0.084577255, 0.14307548, -0.02186462, 0.05793564, -0.050965074, 0.23895216, -0.07796932, -0.1624384) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.15942748, 0.07191155, 0.42204422, 0.35219797, 0.23286703, -0.283381, -0.2749432, 0.25922084, 0.10494953, 0.14575887, -0.19649154, -0.14563714, -0.03709703, 0.023375817, -0.05610175, -0.32548484) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.04872624, -0.3592348, -0.027413938, 0.0836858, 0.046842758, -0.35193914, 0.06154142, 0.05559191, -0.22538327, -0.097689696, -0.21317257, -0.033945527, -0.23628096, -0.016477302, 0.027297588, -0.04105733) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.11543502, -0.043297376, 0.118703, 0.15013209, 0.03191795, 0.014122794, 0.05156918, 0.023102578, 0.0808462, -0.06445798, 0.15860644, -0.062393136, -0.018691704, -0.00032888897, 0.01196705, -0.025045555) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.08301664, 0.12298539, 0.20151077, 0.2993159, 0.16968682, -0.18196446, -0.13322797, -0.13693243, -0.0048389523, -0.057406515, 0.21409932, -0.060822334, -0.08554752, -0.19363636, -0.35241908, -0.32256603) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.0523748, 0.17082025, 0.08556144, 0.19181536, -0.2445756, -0.3616732, -0.01641404, -0.078599006, 0.23907976, 0.025989126, 0.07574993, -0.06859337, -0.06667767, -0.022847861, -0.037942342, -0.21112117) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.15098672, 0.024212115, -0.19068481, -0.22606348, -0.15221487, -0.032165635, -0.06244531, -0.043535717, -0.07398802, -0.06088507, -0.013834592, -0.10145823, 0.06901983, -0.0862135, -0.05545454, 0.15514566) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.044767097, -0.07583697, -0.17739761, -0.25538698, 0.0966659, -0.0013492911, -0.23315248, -0.21652249, -0.14381947, 0.017784966, -0.15960035, -0.13297895, 0.009810349, -0.041348267, 0.05443229, 0.17781278) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.0052824756, 0.087268956, -0.022167318, -0.09450279, 0.1254372, 0.075806946, 0.028893303, -0.09019378, 0.03488572, 0.046265777, 0.026162563, 0.003914548, -0.0632334, -0.19494742, -0.03602023, 0.113897055) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.11311528, 0.2616239, 0.12303548, 0.13427438, -0.26537886, 0.015112677, -0.03641703, -0.014114427, -0.023280613, 0.03626403, 0.12833157, 0.19168468, 0.2119137, -0.02374797, 0.117919676, 0.07794395) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.13746078, 0.25739196, 0.008431936, -0.053867325, -0.13228695, -0.20661803, 0.026474724, 0.3205188, -0.41819036, 0.42812085, 0.17249924, -0.15810613, 0.39602605, -0.10873597, 0.1457145, -0.060503867) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.03706167, -0.036211733, 0.06519942, -0.2123978, 0.019934088, 0.17494182, -0.017252771, -0.067341134, -0.15416612, -0.114118524, -0.00028491023, -0.08172238, -0.11722721, -0.2647645, 0.13316637, 0.13562322) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.11832847, 0.22822993, 0.020318847, 0.0734738, -0.025950216, -0.072782144, 0.11133989, 0.18845533, -0.004584898, -0.10486471, 0.054522812, -0.14136603, 0.01940983, -0.039433163, 0.008390286, 0.013686628) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.042335663, 0.0035399816, -0.1813205, -0.25639042, 0.1042524, 0.07707001, -0.04922454, 0.18140413, -0.22322963, 0.030809738, -0.11041754, -0.040288754, 0.09431559, -0.08017892, -0.18317147, -0.019331435) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.061776266, 0.0069793356, 0.019964112, -0.14504445, -0.00070097746, -0.027107855, 0.030182542, -0.05625612, -0.04958449, 0.123165295, 0.0013953283, 0.017912487, 0.031161329, -0.31798717, 0.018331604, 0.030411277) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.0530594, -0.07933117, 0.024755973, 0.004785411, 0.045512546, 0.12833083, 0.023195961, -0.018028054, 0.014223835, 0.102213494, 0.052169293, -0.020509718, 0.017905682, 0.021354724, -0.0410789, -0.066523656) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.017061293, -0.08770806, -0.04889939, 0.01825556, -0.03228951, -0.06838898, -0.09249373, 0.18103507, 0.087000825, 0.04175679, -0.09305919, -0.2792485, 0.03405797, 0.062147446, -0.04757652, -0.021603985) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.04115162, 0.02547615, 0.07033616, 0.09814065, 0.2597489, -0.0335038, 0.14097647, 0.047022782, 0.1374654, -0.27390274, 0.02080897, -0.15251215, -0.025431091, 0.08871465, -0.22243279, -0.07792812) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.061674852, -0.051326606, -0.04885301, 0.08548189, -0.07100394, 0.044875987, -0.19810183, -0.09841128, -0.06628199, -0.041564234, 0.1111919, -0.044448826, 0.06980301, 0.00046094303, -0.045978926, -0.20736355) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.18405268, -0.28115878, -0.33536536, 0.0753763, 0.028309148, 0.0014874876, 0.28369543, -0.2133985, 0.16520546, 0.29562506, 0.109781906, 0.028433772, -0.02691105, -0.39038795, -0.12942268, -0.080103286) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.05387814, -0.04672615, 0.046064686, 0.2791977, 0.11359623, -0.204098, -0.018091407, 0.13550591, 0.04216003, -0.1631328, -0.043013666, -0.045698896, 0.032403514, 0.010206319, -0.25789943, -0.36328712) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.11280466, 0.11671405, -0.02122692, 0.021664057, -0.07836575, 0.014747725, 0.030007286, -0.10128616, -0.13695373, -0.10353946, -0.043571353, 0.05922437, -0.11293257, 0.0828006, -0.07322761, -0.08197273) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.0010509897, -0.1674067, 0.08191839, 0.056608744, 0.061343428, 0.19574693, 0.05302967, -0.006813754, -0.016064182, 0.22949885, -0.06631832, 0.034382205, 0.12674272, 0.06583508, 0.19319807, 0.011400221) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.032175347, -0.021227444, -0.027698517, 0.067299634, 0.23929007, 0.20669897, 0.004856941, 0.0009404045, 0.04919408, 0.020296812, 0.012571405, -0.16185577, -0.012276781, 0.16609742, -0.15718406, -0.20344186) * go_3(pixel.xy, 1, 1);
+  result += vec4f(0.022815697, 0.012251767, 0.045309987, -0.0879881);
+  textureStore(conv2d_3_tf1_tex, pixel.xy, result);
+}
+`});var K2,W2=r(()=>{K2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d4tf
+// Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
+// Output: conv2d_4_tf
+@group(0) @binding(0) var conv2d_3_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_3_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_4_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_4_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.010501252, -0.046741538, -0.0017120431, -0.04840009, 0.20547974, 0.3366821, -0.10182207, 0.17451541, -0.03404171, -0.15138055, 0.16771653, -0.07168161, 0.102572344, 0.08266354, 0.20205829, 0.13429944) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.05584234, 0.06844309, 0.025430907, 0.124140054, 0.36385667, 0.12099467, -0.41671994, 0.085477844, 0.19748127, -0.21473993, 0.005037813, -0.3973761, 0.04669592, -0.100342326, -0.09403772, -0.034248166) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.17654696, 0.009085064, 0.028360577, 0.033909567, 0.09377573, 0.27896938, 0.103994116, 0.0008595595, 0.064523555, 0.040994007, -0.06337235, 0.05662917, 0.0037455747, 0.017608117, -0.14610702, 1.2175746e-05) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.04631749, -0.14251712, -0.16420849, -0.16259338, 0.46187812, 0.17576592, 0.00049142196, 0.029193122, -0.003925961, -0.11218227, 0.007026237, -0.20583045, -0.0010964901, 0.19355829, 0.2221649, 0.1187224) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.041567978, -0.31510913, 0.01618704, 0.04979329, 0.101294376, 0.16356954, 0.21361789, 0.20735294, 0.1900854, -0.4151726, -0.30471593, -0.59483325, 0.033624128, 0.11495109, -0.15194787, 0.4920959) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.18910064, -0.06516878, -0.20508374, -0.063928686, 0.7289614, 0.26674315, 0.2929481, 0.4026098, -0.033123735, -0.090371035, -0.029094126, -0.15197921, -0.08723726, -0.060160585, -0.07908409, -0.08826931) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.08321312, -0.09749648, -0.08783197, -0.23072585, 0.24343425, 0.10888949, 0.17419606, 0.04136083, 0.0066000987, -0.06112787, -0.12176007, -0.20907228, -0.0008522778, -0.054704696, -0.07197735, -0.0877179) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.40559706, -0.3801705, 0.05970925, -0.6157092, 0.28944594, 0.1252121, 0.403247, -0.122819394, -0.096336536, -0.2324694, 0.05980106, -0.19970767, -0.16646989, -0.10164633, -0.09282806, -0.08897996) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.14336498, -0.12967408, -0.016268672, -0.021431219, -0.0850116, 0.37105832, -0.04093888, 0.08540873, 0.035717323, -0.07282701, -0.009123291, -0.0036565473, -0.02508944, -0.087611906, 0.03604423, -0.00089080486) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.1373875, 0.05283984, -0.11992707, 0.102294855, 0.3305128, 0.044920854, 0.31622922, -0.04711731, 0.001336024, 0.022799017, -0.062343203, 0.017140022, -0.07556853, -0.12864219, -0.25721326, -0.20741239) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.22062224, 0.09266222, 0.22466063, 0.18527372, -0.06940306, 0.1317168, 0.019784274, -0.07422301, 0.04061616, 0.0022494853, 0.21723995, 0.24732308, 0.14088804, 0.0116154915, 0.102064446, 0.020701224) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.025154127, 0.045180723, -0.05877639, -0.099235624, 0.13630918, 0.24653725, -0.05723323, -0.022995364, -0.10826078, 0.049667366, 0.12618053, 0.1557369, 0.037487056, -0.22215757, 0.005912914, -0.20549043) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.09641055, 0.098845296, -0.08192096, -0.03691394, -0.18450394, 0.29955688, -0.082493715, -0.06268039, -0.0754319, 0.21018648, -0.016580105, -0.1810546, 0.13857666, -0.0327626, 0.03161804, -0.32589525) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.18272439, -0.17595461, 0.047229152, 0.14596708, 0.40453747, 0.5658558, -0.17969102, 0.21557859, -0.34232348, 0.40355968, 0.53874254, 0.0012561383, 0.28154096, -0.06745097, -0.13049632, 0.42997465) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.081179485, -0.0041369614, -0.12001932, -0.102107175, -0.050293338, 0.29165673, 0.08062538, 0.22925815, 0.19389379, 0.28463286, -0.057207666, 0.23133168, -0.07545728, 0.06729763, -0.103593476, 0.014468794) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.069821335, -0.010299579, 0.069458775, 0.03894593, -0.054688405, 0.32758355, 0.13935772, 0.37506017, 0.24083133, -0.06105339, 0.25636867, 0.09627044, 0.08939188, 0.006728639, 0.10629504, 0.07887502) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.10563019, 0.077379815, 0.045456886, 0.09303406, 0.11326298, 0.28762257, -0.35142374, 0.10285745, 0.28762287, 0.3592446, 0.23816557, 0.22676824, 0.030372012, -0.028023086, -0.30956736, -0.27588373) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.110499, 0.009828844, 0.086689755, 0.1839749, 0.16656482, 0.083707325, 0.19506347, -0.01547141, 0.13804145, 0.2206598, -0.16484791, -0.0021595939, -0.06844408, -0.07861768, 0.040771082, -0.13347322) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.02667995, 0.019265587, -0.18211095, -0.102116466, -0.042541366, -0.07700912, -0.020587347, -0.03532171, 0.14816427, -0.1672272, -0.17522137, -0.04657808, 0.013430233, -0.0021270285, 0.109880306, 0.004838907) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.14285165, -0.1364756, 0.017568532, -0.27690783, -0.015461915, 0.045437083, 0.018187419, 0.12473493, 0.17991658, -0.15642665, 0.10009151, -0.19040193, 0.1734127, -0.13817501, 0.0710856, -0.12921426) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.14114712, -0.18893671, 0.16121174, 0.035988737, 0.17872387, -0.106395856, -0.23183517, 0.012380416, 0.043066982, -0.28539032, -0.049011275, -0.21125022, -0.11976977, -0.015564958, 0.18880925, -0.0034812456) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.05894521, 0.17266215, -0.0458901, 0.08049924, 0.0156061025, -0.0047465423, 0.09714626, 0.045990974, -0.08786066, -0.37803304, -0.19629405, -0.08546443, 0.014874948, 0.16931784, 0.24799919, 0.06316819) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.28352743, 0.29973608, -0.014540065, 0.2865005, 0.048086923, 0.18976144, 0.22969759, 0.1643124, -0.11259408, -0.107592925, 0.184308, 0.30998367, -1.0860825, -0.29118305, -0.51242536, -0.38492215) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.17199941, -0.14274743, -0.14213641, -0.1691383, -0.17294803, -0.013992068, -0.12135059, 0.082377024, -0.11255549, -0.124990575, -0.32526177, -0.08199375, -0.25591666, 0.1882329, 0.07895415, 0.22012262) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.026025832, -0.07267515, 0.09738688, 0.074536435, -0.060470507, -0.037861936, 0.0507819, -0.054857653, 0.0043173633, -0.18107842, -0.02996759, 0.04072402, -0.012617744, 0.061665237, 0.0013981885, 0.08679919) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.27913737, 0.39656082, 0.1579819, 0.2774727, -0.007996453, 0.08704765, -0.016933938, 0.07066135, 0.12361742, -0.20802726, -0.13705719, -0.18794124, 0.037409827, -0.03351758, -0.2970392, -0.11001984) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.027419567, 0.043236237, -0.19843115, -0.056489736, -0.017010912, 0.070949584, -0.14881176, -0.0780235, 0.0039477753, -0.16772608, -0.009547604, -0.14060417, 0.0103197545, 0.07129672, 0.034949142, 0.014112084) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.06467971, 0.084101565, 0.26296136, 0.08878442, -0.11232121, -0.054373942, -0.17263442, 0.046408508, 0.032239515, 0.042490713, 0.036938053, -0.034339923, -0.07139367, 0.032505415, 0.0045828503, 0.24428385) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.053585388, -0.08175568, -0.04787236, 0.06061965, -0.0740297, 0.11113596, -0.12467945, 0.08229154, -0.01941305, 0.12903687, 0.09095716, -0.13062255, -0.0102068605, 0.107291475, 0.030279635, 0.07464777) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.11041978, -0.0123585425, 0.11147018, 0.07380536, 0.06632908, 0.011784447, 0.029638765, -0.01566135, 0.009105331, 0.05252663, -0.17972581, 0.01210126, -0.10749957, -0.028144639, -0.105761215, 0.083784826) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.058018316, 0.15083058, 0.2725673, 0.024263225, -0.067711554, 0.051117413, -0.31144425, -0.15761986, 0.017503206, -0.14361219, -0.38261738, -0.20354146, -0.04211545, 0.12921454, -0.01319619, 0.35809723) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.107978396, 0.3230084, -0.13806303, 0.12903036, 0.039864987, -0.006241628, 0.18701774, -0.10785807, 0.30056882, -0.3092082, -0.4273322, 0.3784662, -0.026107281, 0.23165871, 0.35258314, -0.06654702) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.15840323, 0.15210885, 0.04086692, 0.19169305, 0.11847602, 0.0009038581, 0.095951624, 0.043941673, 0.1512248, 0.0749449, -0.027045414, -0.19729601, 0.08265063, -0.045218006, -0.10732461, 0.05197371) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.13637526, 0.28841978, 0.10298119, -0.005948496, 0.020897362, -0.02186902, -0.16207378, -0.021084815, 0.029192554, 0.07076991, -0.07210881, -0.06752328, 0.0006557475, 0.08986717, -0.29430988, 0.21411087) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.18667863, 0.3117322, -0.0859705, -0.038189936, 0.10214859, -0.11244034, 0.2680223, -0.072901204, -0.07434324, -0.17855306, 0.23134363, -0.055360887, -0.020968167, 0.0858459, 0.078975916, 0.13254759) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.15676941, 0.03476677, -0.09922334, -0.15847856, -0.0033982224, 0.020932984, 0.12874377, 0.048792202, 0.06521213, 0.12456798, 0.15958112, 0.15981804, 0.07657683, 0.1759313, 0.012727211, 0.120304115) * go_3(pixel.xy, 1, 1);
+  result += vec4f(0.08911729, -0.027969634, -0.010653148, -0.08001697);
+  textureStore(conv2d_4_tf_tex, pixel.xy, result);
+}
+`});var X2,j2=r(()=>{X2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d4tf1
+// Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
+// Output: conv2d_4_tf1
+@group(0) @binding(0) var conv2d_3_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_3_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_4_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_4_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.003206617, 0.04896987, 0.049652386, 0.10869342, 0.36313584, -0.070666805, 0.93581825, -0.52484274, -0.14278883, 0.064016834, -0.05534331, 0.02961736, -0.1319316, 0.05740655, 0.2405951, -0.12313382) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.014092832, 0.07058761, -0.07887866, -0.27478936, -0.31456405, -0.31036922, -0.18380909, -0.11277979, -0.034889866, -0.37914017, -0.056245584, 0.24008954, -0.03414483, -0.023189066, -0.010568316, -0.004604883) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.15443979, -0.050161768, -0.012300917, -0.08834887, 0.082193285, 0.06878423, 0.1478042, -0.3774468, -0.18659878, 0.14238152, 0.033605397, 0.13560006, -0.032682173, -0.024561955, 0.05656941, -0.034246165) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.04691462, 0.064624496, -0.15950382, 0.16081297, -0.1417951, -0.109690994, -0.021205869, 0.19361454, -0.006306647, 0.3401972, -0.00014070333, 0.11619607, -0.13437814, 0.05464789, 0.37712076, -0.12470751) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.40016884, 0.010666597, -0.005395378, 0.51084363, -0.009875391, 0.3969395, 0.47768033, -0.3392299, -0.1509509, -0.057620626, -0.1834601, -0.09998148, 0.10095897, -0.2213528, 0.02546703, -0.28506726) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.26652217, -0.106772706, -0.12609608, -0.0949661, -0.10869194, -0.55331933, -0.011515521, -0.27978876, -0.2124893, 0.03954004, 0.1691768, 0.05590268, 0.1539662, 0.10703386, -0.027286088, 0.2168544) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.04862511, 0.06919758, -0.12962708, 0.016036907, -0.030030789, -0.20159967, 0.0013158675, -0.07799172, -0.032236706, -0.0035921712, -0.085437834, -0.025374755, -0.06251374, -0.009269627, -0.07519051, -0.01884611) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.23940067, -0.19496065, -0.05494683, 0.11601073, -0.074225076, 0.24976431, 0.41665986, 0.12029472, 0.16815041, -0.115868434, 0.06333614, 0.032145746, 0.15990137, -0.14886795, 0.034102913, -0.07727595) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.14702639, -0.013711502, 0.011437429, -0.11201445, -0.2582659, 0.34539905, 0.058082145, -0.18346462, 0.0027891365, 0.072565466, 0.12716974, 0.050636146, 0.092657596, 0.08541754, -0.1266164, 0.027881607) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.043362036, 0.020758621, 0.09906072, -0.22401148, -0.19104514, -0.25774476, 0.074128486, 0.08558291, -0.075419895, 0.20380639, 0.06398196, 0.015925938, 0.089786015, -0.100721814, -0.1374862, 0.26110905) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.12547149, 0.08151811, -0.15953775, -0.33995447, -0.50784314, 0.46155545, 0.24986996, 0.03404644, -0.047789436, -0.12438347, -0.14143273, -0.17951359, -0.08057819, 0.023863006, -0.008539273, -0.06775414) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.1430169, 0.056971863, -0.021576611, -0.045342956, -0.22356391, -0.15344621, -0.0467977, -0.22970036, -0.0125351725, 0.16957329, -0.0069183917, -0.013949834, -0.048609708, 0.05261722, 0.023262242, 0.2123519) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.019523792, 0.008228363, -0.04616012, -0.14341992, -0.19307113, 0.005937241, 0.24048887, -0.04279845, 0.022574252, 0.15558265, -0.035000063, 0.18318397, -0.05392528, -0.26044658, -0.13493988, 0.056433514) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.28926027, -0.17381874, 0.07685766, -0.0061521684, -0.47455552, -0.49213487, 0.36924496, 0.29042044, 0.201094, -0.14280887, -0.4531411, -0.52902204, -0.28123, 0.1401882, 0.32054895, -0.11357518) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.14173324, -0.12069898, -0.07242415, 0.105665006, 0.017373435, -0.056042343, 0.07270201, 0.022111928, -0.01106541, 0.01666006, 0.013564169, -0.36628693, -0.25450787, -0.28179473, -0.04721874, -0.21912882) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.09464695, -0.027919646, 0.13088459, 0.17504032, -0.101641014, 0.29687008, 0.08832321, 0.020538324, -0.15108941, -0.21930224, -0.026915176, -0.07078217, 0.10723033, 0.034364715, 0.18183397, -0.119012214) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.21713468, -0.0846604, 0.046551514, -0.14989382, 0.08672032, -0.07933831, 0.08093595, -0.064147756, -0.15980323, 0.50000644, -0.091568656, 0.03201994, -0.1848647, -0.0646309, 0.03288009, 0.046442386) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.053532355, -0.054523747, -0.040242642, -0.31438905, 0.06452703, -0.18785381, -0.14987698, -0.067642935, -0.19892459, -0.057256676, 0.05943023, -0.17331842, 0.02588534, 0.13134238, -0.07121775, 0.23446162) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.20633182, 0.01686198, 0.17934167, -0.02063493, 0.042606052, -0.05289458, 0.031508356, 0.00082803797, 0.0756423, -0.047548845, 0.01456339, 0.15910533, -0.20119642, 0.029213727, 0.111036316, -0.047010012) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.09258436, -0.27904224, -0.086695746, 0.33095327, -0.20126075, -0.050745636, -0.048944805, -0.10536587, -0.012995092, 0.07926994, 0.15071853, -0.13644052, -0.05188447, -0.06750699, -0.14227037, 0.028751127) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.18562223, 0.10250865, -0.17573993, 0.20434102, -0.05187468, -0.06441594, -0.052127104, -0.01925564, 0.02927959, -0.12711872, 0.059629507, 0.15696885, -0.010168965, 0.09971862, -0.03177664, -0.022744441) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.21474063, -0.15679085, 0.09609374, 0.109079376, -0.049934637, -0.07393633, 0.16688468, -0.018888129, 0.04240162, -0.31895876, -0.106516436, 0.20008606, -0.054410245, 0.028970616, -0.18008347, -0.013362003) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.37891293, 0.042730846, -0.24735828, -0.5234527, -0.3681344, -0.06609157, -0.14993733, -0.020316398, 0.123008475, 0.29632482, 0.32149333, 0.35999274, -0.18967044, 0.46154186, -0.016041815, 0.097378336) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.14873263, 0.07600569, -0.051758345, 0.1803135, -0.23121934, 0.13574593, 0.043973465, -0.13992754, -0.061972607, -0.124083005, -0.049196843, -0.07700431, 0.21572952, -0.25241727, 0.1218322, -0.07773728) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.040287063, 0.024240922, 0.021917762, -0.050616946, -0.023174169, 0.05977014, 0.018892275, 0.04014965, 0.11715485, 0.062129, 0.024620812, 0.013617107, 0.075699426, 0.1858111, -0.11769179, -0.08085602) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.3194255, 0.08695645, -0.09453595, 0.2564516, 0.02192303, 0.08167247, -0.06257352, 0.043801844, 0.04392246, 0.2020571, 0.045180902, 0.18857521, 0.1835961, -0.043788187, -0.08768916, -0.14755538) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.22074097, 0.13768476, -0.16183749, 0.059949517, -0.011375954, 0.08581876, 0.004800447, 0.019403988, 0.014646056, 0.07363176, -0.058036458, 0.0706421, 0.08082624, 0.17740329, -0.05484784, 0.050796065) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.032330472, -0.067666024, 0.18980837, -0.19077848, 0.1111905, 0.03855666, -0.11272314, -0.00577739, 0.17697452, -0.053044144, -0.07510145, 0.061853852, -0.024240626, 0.14846492, 0.14804313, -0.20275854) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.17133904, -0.16356844, 0.1978664, 0.13877816, 0.28208038, 0.031539194, 0.11313891, -0.0014802719, 0.0033749861, 0.046372313, 0.054808807, -0.0024151779, 0.0068782056, -0.16414621, -0.07545907, -0.2521294) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.1746992, -0.037628956, -0.0044012754, -0.004390821, 0.0050341445, -0.112742625, 0.051241755, 0.01984483, 0.0003531837, 0.043500375, 0.030881992, 0.003503799, 0.13611782, -0.02509031, -0.007503557, -0.009321301) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.087250136, 0.12374122, 0.2959519, 0.11314702, 0.22080182, 0.106726184, -0.29768205, 0.14931595, 0.23356548, -0.008709153, -0.0797829, 0.046940215, -0.07027616, 0.20533602, 0.0723021, -0.1963585) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.00609982, 0.35277408, -0.22781096, -0.28912535, 0.42393112, -0.07654207, 0.12636793, 0.049337976, -0.0967726, -0.19349189, 0.36800626, 0.09745645, 0.47663373, 0.03876107, -0.042987954, 0.016161885) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.047490966, -0.05823166, 0.036158644, 0.025337253, -0.046618905, 0.108276576, -0.024148034, 0.0026794411, 0.1497962, -0.09328474, -0.03160641, 0.24351281, -0.05198027, 0.030720685, 0.00014528916, -0.2224931) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.007338369, 0.18710312, 0.14617369, -0.0070655346, 0.10464997, -0.029674934, -0.11842202, -0.09114357, 0.08524458, -0.08082762, 0.06479597, -0.023760766, 0.07523641, 0.0067315935, 0.101266846, -0.2780903) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.14181875, -0.19523518, 0.1068169, -0.10284853, 0.11634046, -0.117397435, 0.09113022, 0.009371062, -0.022120507, -0.1127032, 0.092574745, -0.021989716, -0.088107705, -0.13541982, 0.08130504, -0.0678927) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.09948295, 0.23699793, -0.042369924, 0.16744529, -0.10045506, -0.045623623, 0.04871897, -0.0023967526, 0.02602692, -0.089873284, -0.050681606, -0.09332558, -0.09596149, -0.06988313, 0.0007193808, -0.11936899) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.04928105, -0.003357327, -0.03886671, 0.076106146);
+  textureStore(conv2d_4_tf1_tex, pixel.xy, result);
+}
+`});var q2,Y2=r(()=>{q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d5tf
+// Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
+// Output: conv2d_5_tf
+@group(0) @binding(0) var conv2d_4_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_4_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_5_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_5_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.13425097, -0.23487093, 0.2480183, -0.2806276, -0.041303713, 0.100773126, -0.110890545, 0.036205858, -0.331331, -0.12929262, 0.16300063, 0.3776673, -0.20316373, -0.011239426, 0.10650887, -0.027857736) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.09517376, -0.3004956, 0.05033304, -0.07464521, 0.009204248, -0.23034886, 0.30492118, -0.1215848, 0.15728685, -0.10430078, 0.04038878, 0.08034804, 0.04320418, -0.2929594, -0.018968396, 0.02542387) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.10651935, -0.2736715, 0.19267319, -0.033337504, -0.06697293, 0.028424729, 0.047814637, 0.44929537, 0.02565344, -0.253426, -0.040931404, -0.05018104, 0.032979824, -0.035349697, -0.039578713, -0.3116414) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.09176126, 0.031713437, 0.24861507, 0.31351718, 0.36284143, 0.3622709, 0.16165464, 0.07319267, -0.6303202, -0.21209712, -0.02169929, 0.037275597, -0.1295319, 0.033090707, -0.029330662, 0.054679472) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.15021572, -0.15177831, 0.1318225, 0.46864823, 0.059443284, 0.07404233, 0.22612074, 0.21105285, 0.319694, 0.09397257, 0.14277866, -0.0235649, -0.037205156, -0.40715128, -0.18572816, 0.058741573) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.122751735, -0.20926422, 0.2099333, -0.11627138, 0.04171681, 0.0669586, -0.03831368, 0.27334675, 0.0492008, 0.12854317, 0.03308622, 0.45236585, 0.03122829, 0.13853219, 0.05084764, -0.3965012) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.0019293908, -0.15562099, 0.12418126, 0.0045440597, 0.05442391, -0.15613738, 0.14828286, -0.17687118, -0.053517755, -0.33350968, -0.062314924, -0.31358472, -0.09670371, 0.043190923, 0.008150662, 0.09928506) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.06698031, -0.099411525, 0.24259582, -0.1073659, 0.06762824, 0.059605874, -0.20944163, -0.1598055, 0.32746908, -0.17759447, 0.2859796, -0.1274256, 0.30796206, -0.00791448, 0.114059694, 0.14775705) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.16291203, -0.14958477, 0.14716864, 0.2056065, -0.019337546, 0.032286238, 0.0030445335, -0.08208513, -0.14208078, 0.13601872, -0.23367858, -0.19092909, -0.20207883, -0.016950991, 0.009309007, 0.1376546) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.11093091, -0.32362202, -0.041845415, 0.029758021, -0.07261404, -0.048653398, 0.19167832, 0.09343212, 0.030472826, -0.15078579, -0.0056376588, 0.0045257527, -0.24521805, -0.10473077, 0.11163019, -0.1724187) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.08601668, 0.16612485, -0.07751539, 0.07261594, -0.19028407, 0.23896623, -0.10416726, 0.23500614, 0.1955228, 0.08699591, -0.049277775, 0.13447775, 0.19434914, -0.11481196, 0.088043146, 0.13352895) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.013221233, 0.07521129, 0.042819552, -0.11163175, 0.066080205, -0.25043094, -0.010348969, -0.013258202, 0.09444396, 0.29623637, 0.025016114, 0.050744686, -0.12219596, -0.0735393, -0.024817836, -0.06897588) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.25720942, 0.19861753, -0.18535058, 0.12190362, -0.33756095, -0.0038898317, 0.09739055, 0.41227046, -0.10030796, 0.025445882, -0.23542109, 0.08677691, 0.08140194, -0.22716106, 0.14016968, -0.0927231) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.58745646, -0.12533307, 0.30129984, 0.08898194, -0.07972344, -0.37581098, 0.06863413, -0.13185541, 0.21801205, 0.31779078, -0.3804784, -0.3200699, 0.14534226, 0.05912262, 0.07938948, -0.34869507) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.024675166, -0.067802526, 0.030065436, 0.06509131, 0.14367498, 0.022554757, 0.014991865, -0.029914752, 0.5123549, -0.012557206, -0.13014166, -0.34184244, -0.09080884, 0.13782553, -0.018931886, -0.35642785) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.37336427, -0.02705006, 0.14392053, 0.024049882, -0.024705589, 0.14556128, -0.12120506, -0.06275598, -0.1284325, 0.11409197, -0.08397436, -0.075944416, 0.056465942, 0.04016099, 0.096723564, -0.08359723) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.20243345, -0.09287934, -0.11676041, 0.005206654, -0.2879361, 0.41677123, -0.16924824, 0.22429213, 0.082279116, -0.1780833, 0.20209241, 0.12970525, -0.030272234, -0.19200714, 0.0015769673, -0.1389732) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.04211243, 0.07331798, -0.055724114, 0.04086206, -0.04635456, 0.027212424, 0.021861525, 0.12424812, 0.43009162, 0.021664696, 0.20828371, 0.11859106, 0.07390811, -0.1861182, 0.034559406, 0.18561925) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.22596797, 0.025346763, -0.056839246, 0.09137385, 0.07363095, -0.12382036, 0.08911783, -0.012355983, -0.07869761, 0.051298574, 0.00816572, -0.044984274, 0.07962154, -0.2254524, -0.007821531, -0.04936664) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.06265961, -0.17783198, 0.11678783, -0.12965304, 0.014506855, -0.17513473, -0.23593299, 0.14054537, 0.1580306, 0.31872272, -0.0042505316, -0.070422255, -0.01316396, 0.0058355615, 0.062464185, -0.06086727) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.079526044, 0.23932967, -0.1139716, 0.15888569, 0.06526993, -0.06958436, -0.04070066, -0.12081254, 0.026716579, 0.014887845, 0.0061467467, 0.127956, 0.040913627, -0.0032820841, 0.086145625, 0.22520025) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.25577608, 0.02553098, -0.14822578, -0.11907723, -0.09787419, -0.03544863, -0.08098151, -0.01305555, 0.20404844, 0.11294246, 0.10096346, 0.15795162, 0.2554626, 0.09361069, 0.001985862, -0.0051444587) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.24454486, -0.014714279, -0.2954907, -0.39995646, -0.15907967, 0.30107877, -0.34781745, 0.095281735, -0.12492393, -0.28375402, -0.16872306, 0.2531788, -0.52085644, 0.35986066, 0.07716912, 0.09565738) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.2493129, 0.06395661, -0.09491958, 0.19702488, 0.109871864, -0.051376317, 0.15404263, -0.21282886, 0.1188967, 0.07824094, -0.016752928, -0.14027214, 0.10949832, -0.27629098, 0.081909016, 0.1354018) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.18950915, -0.034574565, -0.10378051, -0.15800652, -0.06835184, -0.06987467, 0.035007782, 0.04686656, 0.054061133, 0.014833506, -0.0035361175, 0.016156103, 0.120767444, -0.10196722, 0.10668838, -0.09058739) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.032248627, 0.056413256, 0.042716432, 0.06681831, 0.047605485, -0.07629479, 0.14311917, -0.06909803, 0.10640394, 0.10701861, -0.0051839007, -0.15133362, -0.32146424, -0.039978918, -0.12280021, 0.0048507582) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.1954503, -0.09257865, 0.11023244, -0.01817947, -0.0035485283, -0.015536726, 0.0071826433, 0.042538714, -0.015454641, 0.079593316, -0.07242554, 0.031178504, 0.2319168, -0.10519467, 0.013837495, -0.040088437) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.12625901, 0.04531166, 0.038758352, -0.05790713, -0.10029771, -0.118265375, -0.23944628, 0.11955388, 0.070732996, 0.19404806, -0.019913414, 0.04609079, 0.06262817, 0.022330387, -0.029681094, 0.03719176) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.07737922, 0.0024623116, -0.037666153, -0.19271135, -0.015002153, -0.0059966356, 0.0024538909, -0.0401021, -0.18540399, -0.11140236, -0.11102473, -0.06390247, 0.016754225, 0.35000673, -0.19139731, 0.07363001) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.02150171, -0.2311761, -0.025124706, 0.16819553, -0.0013348719, 0.32091036, -0.061826598, 0.12579474, -0.036611024, -0.018266583, -0.11280143, 0.11073158, 0.050171874, -0.14706045, 0.029553955, 0.0052631944) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.19249865, -0.22854832, 0.09472751, 0.014705341, 0.059496958, 0.13427268, -0.06309558, -0.07153743, -0.31890163, -0.0657967, -0.040345218, 0.09544393, 0.07359761, 0.11245483, 0.00033233972, 0.031550154) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.24668917, -0.37181908, -0.50614715, -0.101197146, -0.1569055, 0.27734125, 0.17144768, -0.04336267, 0.03658949, 0.06747124, 0.30720958, 0.56301194, -0.11314631, -0.29258573, 0.16256689, 0.5221001) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.022761503, 0.13063031, 0.002526217, -0.03466151, -0.15225072, 0.40217137, -0.089131154, 0.19195192, -0.1379853, -0.04640692, 0.104670234, 0.12268618, -0.012009209, -0.20534724, 0.028777445, 0.22195113) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.23697586, 0.08793654, -0.10565018, 0.013993297, -0.025932996, -0.13859354, 0.14333159, -0.099132575, -0.049601994, -0.0917448, -0.0021633878, -0.009032609, -0.034750953, -0.30761167, 0.058994945, -0.19427797) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.26944515, 0.30523893, -0.17787015, 0.10827742, 0.06457236, -0.12202401, 0.15371302, 0.011699893, -0.06253491, -0.10976804, -0.37283847, -0.23996784, -0.2750512, -0.024101513, -0.094127975, -0.17462716) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.026286924, 0.06250577, 0.095423855, -0.02849258, -0.12916361, -0.10954709, -0.05825132, -0.102924265, -0.19550376, -0.11730307, 0.032346163, -0.17682706, 0.16651174, 0.031927045, -0.004800601, -0.06323844) * go_3(pixel.xy, 1, 1);
+  result += vec4f(0.0095873345, 0.04959374, -0.15246227, 0.0044831373);
+  textureStore(conv2d_5_tf_tex, pixel.xy, result);
+}
+`});var Z2,J2=r(()=>{Z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d5tf1
+// Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
+// Output: conv2d_5_tf1
+@group(0) @binding(0) var conv2d_4_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_4_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_5_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_5_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.021453971, -0.108874515, 0.0005208881, -0.09774453, -0.0053757126, 0.20114918, 0.24454592, 0.04932251, -0.0037210248, -0.0240578, -0.07736935, 0.27604944, -0.12430849, -0.13093218, -0.014840212, 0.13450128) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.19143668, -0.23023333, -0.10232715, 0.24396868, 0.056112397, 0.14535592, -0.25882182, -0.26274678, -0.23119931, 0.07735849, -0.14785223, -0.21026523, -0.2064457, -0.34512606, -0.17808662, 0.30146623) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.0072161015, -0.013303738, 0.07591899, 0.027883789, 0.210858, 0.1422139, -0.027882019, 0.2618474, -0.048504543, 0.07377317, -0.05427271, -0.10014041, -0.12974857, -0.13140713, -0.02249253, 0.08203184) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.07855138, -0.13984342, 0.10037151, -0.056781758, 0.24686107, -0.0048190085, -0.2693424, 0.31722167, -0.28716075, -0.06422215, -0.06738793, -0.06723655, -0.08194382, -0.007975044, 0.20108353, -0.13338897) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.35129568, 0.27930936, 0.024239251, -0.10712293, 0.48684034, -0.04380574, -0.0064479653, 0.03754327, -0.13139078, -0.44939983, -1.0460628, -0.016004754, -0.14476573, -0.07113434, 0.515311, -0.400374) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.13104302, -0.23410062, 0.091530964, -0.003652217, 0.16696814, 0.16406855, -0.08138474, 0.047526445, 0.25358474, 0.37850454, 0.0362802, -0.046476766, -0.093869686, -0.4143772, 0.08641024, 0.115896136) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.04416574, -0.052188106, 0.05141859, -0.008132604, -0.013658864, 0.1021097, 0.19391364, -0.09257973, 0.15225394, -0.16920799, -0.16172324, 0.41466942, -0.07087308, 0.08632938, -0.07496043, -0.023530172) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.09337352, 0.062108494, -0.219173, -0.046151914, 0.22507025, -0.08966131, -0.123690315, 0.08666376, -0.10731867, -0.08518657, 0.024199447, 0.17898631, 0.120247275, 0.089923285, -0.08756211, 0.1775775) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.20326594, -0.060535498, -0.061659336, 0.113954924, -0.073462196, 0.15917051, 0.11728326, -0.072256014, -0.0752342, 0.06265616, -0.19494365, -0.25413772, -0.06641352, -0.015642308, 0.16825356, 0.0027654327) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.17029639, -0.05388927, -0.13159063, 0.0795609, 0.00501164, -0.0703107, -0.08229201, 0.07546247, 0.092942156, 0.059050936, -0.07987315, 0.010874322, 0.037708692, -0.0017377702, -0.030414931, 0.28946167) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.2692667, 0.2258295, 0.062060453, 0.1934921, -0.023051793, -0.038611185, 0.21473692, 0.33520013, 0.029885106, 0.103782356, 0.05217351, -0.13349791, -0.034186684, -0.3015818, 0.033423528, 0.21218027) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.013587494, 0.021273775, -0.022650799, -0.011939531, -0.11202949, 0.09365859, -0.042938907, -0.009910716, 0.27254924, 0.07752608, 0.029586637, 0.024899973, 0.04375618, 0.31453863, -0.006775175, 0.008228053) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.49562672, -0.12472124, -0.13618441, 0.09660054, -0.2275429, -0.0902811, 0.18311924, 0.11677185, -0.13325182, -0.061613016, -0.011462703, -0.12538978, 0.054934092, 0.06742866, 0.25515345, 0.35692096) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.5266911, -0.09655596, -0.41069564, -0.3174325, 0.1431904, -0.17732115, -0.36320353, 0.37975433, -0.5158582, -0.21019879, 0.06852925, -0.06648648, -0.18956456, -0.018139647, 0.35707653, 0.07378416) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.04151976, -0.037361674, 0.06936584, -0.10462262, -0.22264048, -0.043842267, -0.12742832, -0.21778631, 0.0715335, -0.17921853, -0.3856251, -0.16335362, 0.21045755, -0.5026229, 0.14405337, 0.23096423) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.32437655, 0.07860345, -0.0021187086, 0.123870686, -0.16616751, 0.11004699, 0.04754715, -0.0075211064, -0.08026408, 0.04284957, -0.018143758, 0.032623176, 0.06614686, -0.035856936, 0.13667971, -0.15696613) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.11260625, 0.03274457, -0.033769324, -0.11558525, -0.35377702, 0.0019119612, 0.24906515, -0.06853208, 0.0009843144, -0.0050376705, 0.063123666, 0.009872904, 0.19592324, 0.0028321196, -0.114693984, 0.16404222) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.03699667, 0.011842293, -0.12273219, 0.04081692, 0.008484447, -0.052331816, 0.07151068, 0.018538639, 0.077749036, 0.07189092, 0.22443593, -0.2436085, 0.023654116, -0.05127411, 0.27350748, 0.12180999) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.16090482, 0.059198547, 0.04856637, -0.19173436, 0.12747662, -0.079715036, -0.20203276, -0.13818277, -0.123076215, -0.07168488, 0.0644838, 0.03524764, 0.0005124138, -0.06789178, 0.048645556, -0.098922126) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.29220074, 0.25197285, 0.09825887, 0.030363245, -0.033246458, -0.08370418, -0.12231589, -0.023000835, 0.082732, -0.16907515, -0.052518822, 0.07991363, 0.06222654, -0.06747275, -0.18931144, -0.42009747) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.02667354, 0.03842717, -0.012755562, 0.061840586, 0.01060547, -0.29081437, 0.010907111, 0.07930905, 0.12273201, 0.017574295, 0.051024225, 0.019036688, 0.07671181, 0.049130872, -0.09734168, -0.070569195) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.08517651, 0.0767222, -0.15657257, 0.18501835, -0.13749431, -0.2833894, 0.109219365, 0.033763003, 0.18988928, 0.13461404, -0.036578514, -0.13256857, -0.097819485, -0.17316358, -0.06512401, 0.1937444) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.32173568, -0.072075866, 0.13004705, -0.15507852, -0.23741087, -0.29364398, 0.10723945, -0.11976219, 0.20620506, 0.17970093, 0.24463713, -0.12555319, -0.021192182, -0.1374317, 0.5359718, 0.59974134) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.01101575, 0.040466793, -0.009630791, 0.13422947, -0.13290837, -0.24789505, -0.061713737, -0.07838521, 0.05379315, -0.14643523, -0.09155805, -0.049997047, 0.06696885, 0.20043123, -0.07542329, -0.08041673) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.022160506, 0.01611432, -0.10189221, -0.022767285, -0.06682965, 0.047138248, 0.06860934, -0.012574086, 0.04010214, -0.041280016, -0.034621384, -0.018262599, 0.09731754, -0.059062295, 0.14786182, -0.15185094) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.052484483, 0.06899427, 0.18380043, -0.058414727, 0.07685985, -0.07206598, -0.101362616, -0.012002652, 0.008517392, 0.079471916, -0.30394664, 0.028600946, -0.03270232, -0.23564856, 0.045065008, -0.0034684737) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.049757, 0.07614825, 0.16394803, 0.027053174, 0.0451278, -0.09351286, -0.0042182617, 0.12332257, -0.025281021, -0.03843008, 0.12857373, -0.07611989, -0.0062898803, 0.022618141, -0.13122174, -0.03328411) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.12251631, 0.047008447, 0.027589995, -0.12207328, -0.1510795, 0.06724553, 0.17066906, 0.16992114, -0.0026905634, -0.035480864, 0.033738773, 0.018674552, 0.028614907, -0.019945908, -0.0156899, -0.09562145) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.116588935, 0.14205505, 0.099545434, -0.045527786, -0.049273346, 0.20760757, 0.053965498, -0.12198069, -0.14654607, 0.041820496, 0.038068503, 0.24565905, 0.09786504, 0.18309233, 0.23802327, -0.085740186) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.1262052, -0.011846116, -0.058820397, -0.019373653, -0.09569547, -0.08265971, -0.05178388, -0.020502446, -0.17525336, -0.22874829, 0.0075891856, -0.189923, 0.09809122, 0.109637566, -0.0005973885, -0.06477921) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.28209856, 0.11276813, 0.054377034, -0.00891202, -0.095922634, 0.071109876, -0.039932176, -0.047409832, -0.06504704, 0.11923986, 0.0013364811, -0.122095086, -0.20282102, -0.022717483, -0.115474045, 0.020858249) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.16130303, 0.072821185, -0.021358958, -0.11687897, -0.15543966, 0.05783285, 0.10317231, -0.12240756, 0.053357504, -0.090291016, -0.21943556, 0.46947235, 0.19072579, 0.017349033, -0.55443907, -0.10510661) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.4155687, 0.019206723, -0.20055711, 0.028732464, -0.1981807, 0.20637372, 0.03305817, -0.17949893, -0.21051097, 0.21483344, 0.0061496794, -0.48980987, -0.26750582, 0.09230394, -0.117223755, -0.07636286) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.20611528, -0.00095511036, -0.21555157, -0.07065484, 0.06880411, 0.068082534, -0.10104979, 0.16050354, -0.07437897, -0.13145325, -0.017651044, 0.055096775, -0.05443345, -0.018634815, -0.011232755, -0.10835) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.2637829, 0.07681072, 0.015995527, 0.004554211, 0.07495561, 0.18873464, -0.14303622, 0.25786543, -0.14117226, -0.008715274, -0.17176823, -0.0006595096, -0.06566383, -0.19184378, -0.18945406, 0.20968987) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.03293623, 0.003399063, 0.08051177, -0.0072856937, -0.07375858, 0.075319655, -0.10791501, -0.002204552, -0.093564905, -0.122712255, -0.10658267, -0.015067637, -0.033247817, 0.09952069, -0.13724248, 0.068189256) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.001935585, 0.05018077, -0.0154469935, -0.034524206);
+  textureStore(conv2d_5_tf1_tex, pixel.xy, result);
+}
+`});var Q2,e4=r(()=>{Q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d6tf
+// Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
+// Output: conv2d_6_tf
+@group(0) @binding(0) var conv2d_5_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_5_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_6_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_6_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.0053346683, 0.010174534, -0.050979972, -0.06134544, -0.007238652, -0.012790015, 0.036398683, -0.09181499, 0.11328388, -0.14236617, -0.17519625, -0.34661606, 0.008069393, -0.028871074, -0.02980949, -0.0853359) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.05187267, -0.09381704, 0.035209883, 0.29482442, -0.0018002815, -0.029504262, 0.2609028, -0.09480671, -0.0737553, -0.070559524, 0.081991084, 0.1513024, 0.048344653, -0.09336617, 0.0034569732, 0.10530542) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.06749591, 0.0065624053, 0.013237342, 0.14225115, 0.27183163, -0.15656447, 0.031672053, 0.009592649, -0.0202286, 0.26220062, 0.19387855, -0.18505628, 0.040554795, 0.07295961, -0.13291295, -0.12600344) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.039192002, 0.0846215, -0.06593224, 0.28147796, 0.06301313, 0.26323164, -0.16742979, 0.22004774, -0.17470881, 0.060716614, 0.15430811, 0.18970133, 0.08858931, -0.027321626, -0.037833836, 0.07344837) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.0633813, 0.35046157, -0.101075254, 0.015974075, 0.19010352, -0.7135035, -0.24324696, -0.42072615, 0.06825536, -0.052808974, 0.28965715, -0.0015640302, -0.27062586, 0.4279925, 0.035623744, 0.46321228) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.02639867, 0.26469797, -0.09086266, 0.07440796, -0.192054, 0.1010368, -0.04398074, 0.056824226, -0.27057743, -0.20455118, 0.19338831, -0.21843775, 0.20736177, -0.26259273, -0.07667085, -0.19504389) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.007056104, 0.04284205, 0.01933733, 0.07267832, 0.0012616975, -0.30140647, -0.019223223, -0.046687007, -0.037844718, -0.014929125, 0.022630794, 0.046716493, 0.057279173, -0.08055539, -0.027891241, 0.019557232) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.035518404, -0.10087327, 0.0011048123, -0.123707846, 0.37190285, 0.43751532, -0.022599256, -0.041709043, 0.11357196, -0.029839104, -0.056960747, -0.17228557, 0.08558022, 0.046361133, 0.021548864, 0.24297418) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.043598346, -0.09812348, 0.056599542, -0.09833163, -0.07193007, 0.015760094, -0.053177495, -0.015448543, 0.035163186, -0.03889347, 0.121799015, 0.15738566, -0.115644835, 0.043310717, 0.060173217, -0.059635755) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.111604795, 0.1678389, 0.049967546, 0.045353863, -0.013896185, 0.035128903, 0.040686198, -0.16442506, 0.1149577, -0.14343217, -0.08858, 0.02656137, 0.059526477, -0.13914491, 0.12757027, 0.034920372) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.15849945, 0.12067003, -0.1579611, 0.30790725, -0.041249942, 0.03948043, -0.12535375, -0.02566875, 0.3150059, 0.027081972, -0.026308673, -0.25326517, 0.016824603, -0.13551097, 0.1412756, 0.037750524) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.1562541, -0.041948073, -0.14951487, 0.119380556, -0.21773878, -0.019281754, 0.08185942, 0.09982689, 0.017187534, -0.18181366, -0.09270861, 0.08527679, 0.051988564, 0.08686172, -0.12665209, -0.07205808) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.08860466, -0.17931758, 0.10191625, -0.47623265, 0.1562338, -0.2960855, 0.013664795, 0.29452285, 0.1463958, 0.17562817, -0.41623253, -0.196999, -0.049113005, 0.0556021, 0.054452494, 0.14073615) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.5345973, -0.069205046, 0.37001884, 0.6955835, 0.22635284, -0.09021557, -0.04693607, -0.4458824, 0.25049326, -0.06503396, 0.07584689, 0.5394811, 0.33387923, -0.010540017, 0.038980547, -0.13371105) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.04414677, -0.22056313, 0.05580458, 0.11914465, 0.19864987, -0.1025625, -0.010050287, 0.15919746, -0.40589634, 0.4966349, -0.47632688, -0.022637444, 0.17247641, -0.51093113, 0.21157944, -0.2890017) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.034673482, -0.0075900992, -0.061077584, -0.03859898, 0.32444152, -0.14619137, -0.1375446, -0.030322462, 0.029679669, 0.079344586, -0.03862258, -0.05766807, 0.104488336, 0.006179548, -0.1168102, 0.069729604) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.08504003, 0.042162962, -0.17509954, -0.06258286, -0.45796555, -0.061748773, 0.25438437, -0.02988987, -0.06897794, 0.105180845, -0.08879189, -0.120605074, -0.1478659, -0.13201937, -0.01755498, 0.020606143) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.08932581, 0.1453785, -0.12802933, 0.049442187, 0.045360584, 0.16079827, -0.14142223, 0.10168491, 0.20244479, -0.17981426, 0.19759466, 0.05217847, 0.04889828, 0.06941533, -0.111836776, -0.08046399) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(-0.011953735, 0.11362504, -0.122588776, -0.10408559, 0.051712614, -0.05161036, -0.068698496, -0.015663281, -0.06346889, 0.06561636, 0.03783044, 0.02756004, -0.036310352, -0.16962235, -0.062494226, 0.0069608325) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.16857432, -0.17322211, 0.15971284, 0.19980437, -0.007965961, -0.015480705, 0.036090557, 0.07414387, -0.2941106, -0.24430539, 0.01070864, 0.22401866, -0.34321144, 0.09537491, -0.08020218, 0.45404655) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.021609096, -0.11348408, -0.01450652, -0.063170746, 0.06990935, -0.035983834, -0.038010992, -0.10578655, 0.29232737, 0.048835874, 0.054028947, -0.12924139, -0.03058583, 0.028469706, 0.09563202, 0.085674495) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.01894022, 0.037628658, -0.102314636, -0.28041583, 0.07495663, -0.058895253, 0.16422969, -0.07163792, 0.039416216, -0.13800906, -0.039811566, -0.10612402, -0.047593113, -0.28491783, 0.41632858, 0.15253194) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.26240867, -0.05335849, -0.014135048, 0.055749495, -0.020126658, 0.2952794, -0.015241771, 0.36143306, 0.43075684, 0.1921996, -0.4329065, 0.5114495, 0.7326109, -0.054901246, -0.076693356, -0.26104695) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.14548428, 0.14578429, 0.17193514, -0.07973242, 0.011952286, -0.047767498, 0.025101405, 0.0016503566, -0.26948047, -0.16503395, -0.061791085, 0.030557185, 0.15400517, -0.054951698, -0.14611247, 0.3550633) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.05926111, -0.083442695, 0.046579204, -0.017723244, 0.12846185, 0.018434443, -0.17914511, -0.077696435, 0.060048338, 0.02956987, -0.11914462, 0.057770032, -0.054673657, -0.005353606, -0.39014184, 0.08306877) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(0.07357362, 0.23051825, -0.22640751, 0.080715515, -0.14467078, 0.009734264, 0.054320686, 0.24534328, -0.16038458, 0.06575425, 0.058553413, 0.17755087, 0.08184439, 0.17078212, 0.148369, -0.09309279) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.11160211, -0.07590204, -0.01676188, -0.062253337, 0.016433533, 0.0146132, -0.040350936, 0.06749202, -0.031521842, 0.1441664, -0.09916073, 0.050578352, -0.06560962, -0.31174552, 0.056873083, -0.077912) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.09344025, 0.075936995, -0.1627903, -0.04781558, -0.01878236, 0.045879602, -0.11507387, -0.025356822, -0.09113391, 0.07263937, 0.08232447, 0.08727616, -0.024921807, 0.051639438, 0.006532631, -0.018751068) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.022455849, -0.12924309, 0.26318657, -0.32464805, -0.09627585, 0.04496843, -0.09630052, -0.025761643, -0.090804085, 0.24410398, -0.03162944, -0.1961483, 0.14065808, -0.064709485, -0.0040163463, 0.05445074) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.020935195, -0.1028065, 0.0012804621, 0.02302866, -0.00924972, -0.0041193594, 0.0060590385, -0.003394384, -0.23241943, -0.023235107, 0.08077456, 0.15720141, 0.06568382, -0.09971436, 0.09056065, 0.04271102) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.20997737, -0.12892777, 0.4658528, 0.13622813, -0.2867294, -0.09359254, 0.18821026, 0.25550604, -0.18562363, 0.080713026, 0.13463654, 0.045504905, -0.013133853, -0.1316404, 0.08379897, -0.00047142128) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.3276134, 0.21952826, -0.80777377, -0.69810224, 0.34190908, -0.09293263, 0.33313555, -0.27255502, -0.24287084, -0.07741488, 0.06090265, -0.10161252, -0.37684909, 0.4678029, 0.13506591, 0.42470258) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.080790855, -0.09707547, -0.05506975, 0.027011644, -0.1434346, 0.01363872, 0.12616752, 0.16789167, 0.1656414, -0.11586835, 0.059612263, -0.074029386, -0.19813071, 0.46032718, -0.03935981, 0.0067143585) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.10322512, 0.0822636, -0.16766444, 0.041008063, -0.027768405, 0.23103505, 0.06737122, 0.15258405, 0.04557388, -0.18179403, 0.12489025, -0.09759324, -0.05925805, 0.04869987, 0.07329833, -0.09738542) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.10823879, -0.403376, 0.3264802, -0.16503738, -0.057512645, -0.20902547, -0.14862378, -0.3192005, -0.046263676, 0.12744917, -0.019174274, -0.02318789, -0.085088454, -0.05723332, 0.0039772973, 0.07991316) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.10313916, 0.04410904, 0.03286652, 0.059946325, 0.019948404, 0.070217304, -0.017572487, 0.20332281, 0.06776308, 0.029285522, -0.14116238, -0.05864782, -0.18382367, -0.06568212, 0.11855615, 0.101256005) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.036374483, 0.029420665, 0.04437756, -0.04474691);
+  textureStore(conv2d_6_tf_tex, pixel.xy, result);
+}
+`});var t4,n4=r(()=>{t4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+// Name: conv2d6tf1
+// Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
+// Output: conv2d_6_tf1
+@group(0) @binding(0) var conv2d_5_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_5_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_6_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn go_0(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_1(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_2(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+fn go_3(pos: vec2u, x_off: i32, y_off: i32) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf1_tex, vec2i(i32(pos.x) + x_off, i32(pos.y) + y_off), 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_6_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.059325468, 0.10884231, 0.018158086, 0.031802185, 0.10368743, -0.06776637, 0.048326045, -0.06312353, -0.0025675546, 0.09309577, -0.025533969, 0.029684044, 0.017237723, 0.062099144, 0.047039766, 0.050348036) * go_0(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.04767078, -0.06409279, 0.112965874, 0.04621161, -0.28172916, -0.13897015, -0.022806352, 0.26966885, 0.02019569, -0.10707113, -0.43058416, -0.14103983, -0.13225646, -0.020053176, -0.17319782, -0.009653082) * go_0(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.0031349238, -0.060933832, 0.107986666, -0.019791966, -0.23946726, -0.18045186, 0.18286318, -0.05431065, 0.11742379, -0.019123906, 0.33327517, 0.07455424, -0.035427105, 0.18659347, -0.050884776, 0.019193258) * go_0(pixel.xy, -1, 1);
+  result += mat4x4<f32>(-0.22954239, 0.011265787, -0.026520751, -0.12629737, -0.07009803, 0.44925988, -0.15938939, 0.11956771, 0.11535644, -0.1302371, 0.1235775, 0.16483483, 0.022965495, 0.110546246, 0.00064579415, -0.12753843) * go_0(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.047553673, 0.16213869, 0.7510964, 0.21228868, 0.40994287, 0.61919236, 0.3982374, -0.016163021, 0.3291035, 0.1134356, 0.12384387, -0.31114763, 0.21338554, -0.04721641, 0.122114286, 0.2717476) * go_0(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.06529201, -0.08936482, 0.031857736, -0.02372691, 0.0416097, 0.28484538, -0.38181338, -0.05129518, 0.40150553, -0.01970737, 0.1043854, 0.11986372, -0.2267319, 0.0014845231, -0.035269983, 0.11712099) * go_0(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.079867415, -0.09982735, 0.10313241, 0.055490237, -0.42685422, -0.3431141, -0.06037366, 0.17539841, -0.010511819, -0.09743252, 0.050748866, 0.11064108, -0.09785722, -0.10230299, -0.04106169, -0.016831731) * go_0(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.06847075, -0.026447225, -0.123430386, 0.063637204, -0.37617612, -0.09615662, -0.26226708, -0.008175561, -0.08101131, 0.11093525, -0.13149206, -0.06363292, -0.0482858, -0.2771799, 0.10528571, 0.119109035) * go_0(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.09151277, 0.029019276, 0.041349206, -0.011239478, 0.035083957, 0.05281079, -0.0742173, -0.018509442, -0.17175299, -0.4226507, -0.118186444, -0.0771296, 0.107038856, 0.0819975, 0.12445646, 0.07091557) * go_0(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.1275357, -0.097659886, -0.0114354445, 0.023900568, -0.02511702, 0.005830569, -0.010882143, -0.04046068, -0.08638482, 0.08664022, -0.15654318, 0.03333846, -0.12521335, -0.11987078, 0.028556254, -0.020760164) * go_1(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.38474286, -0.15288061, 0.04925842, 0.050009686, 0.23555282, 0.054784663, -0.0971203, 0.017791113, -0.35539824, -0.08806168, 0.08992579, 0.22714761, -0.047685623, -0.17510797, 0.1137738, -0.069451034) * go_1(pixel.xy, -1, 0);
+  result += mat4x4<f32>(-0.16623408, -0.08202571, -0.03291826, 0.0016267949, 0.20682698, 0.08788948, 0.10241089, 0.019209227, -0.14802241, 0.091788374, -0.238735, -0.06633396, 0.02360112, 0.1521805, -0.022510838, -0.08931379) * go_1(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.034280665, -0.12431295, 0.092791, 0.15279225, -0.43373865, 0.20077267, -0.15919733, -0.27969292, -0.26948065, 0.19652127, -0.27456176, 0.04137772, 0.006545539, 0.0031402514, 0.03849979, -0.10978278) * go_1(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.62025917, -0.32462567, 0.2817292, -0.18380783, -0.3338593, -0.49056754, 0.32645953, 0.4146035, 0.3773462, 0.54346967, -0.032203436, -0.14506778, -0.30044907, 0.40134314, 0.24155408, 0.24397472) * go_1(pixel.xy, 0, 0);
+  result += mat4x4<f32>(0.089335114, -0.05529855, -0.18364899, -0.153323, -0.18347202, -0.060125064, -0.29216367, -0.2717291, 0.10592963, 0.38889876, 0.25363386, 0.33723134, -0.103703365, 0.14922962, -0.21206948, -0.20289616) * go_1(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.035760924, 0.18820894, -0.12723185, -0.018780319, 0.124459654, 0.28909087, -0.2763883, -0.45110545, 0.098143585, 0.16052029, -0.055098705, -0.14840914, -0.0019514654, 0.07090622, -0.055036955, -0.0035953245) * go_1(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.124669634, 0.23131305, -0.05750295, -0.056296032, 0.35691026, 0.2640789, 0.49912274, 0.26795143, -0.26460487, -0.026896512, -0.07179325, 0.17373477, -0.13186656, 0.0021319336, -0.016407885, 0.3014283) * go_1(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.09491939, 0.11503968, -0.14077829, -0.043197304, -0.061866064, -0.1574549, 0.0054375776, 0.066160634, -0.17686372, -0.26767558, -0.038844116, 0.122724466, -0.05043839, 0.063884266, 0.0064002997, -0.13583377) * go_1(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.031301867, -0.02947819, -0.0016769855, 0.12952408, -0.025022922, 0.065425046, -0.072289295, -0.071249105, 0.14579567, -0.09058119, 0.12663712, 0.1515388, 0.44767743, 0.02971349, 0.015892735, -0.08058422) * go_2(pixel.xy, -1, -1);
+  result += mat4x4<f32>(-0.2868111, -0.10812653, -0.29182926, -0.38444322, -0.0875354, -0.07220258, 0.05978065, 0.093328245, 0.058548283, -0.013913258, -0.20954674, -0.16400063, 0.3185215, 0.068897314, 0.15869021, 0.022877626) * go_2(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.116845705, -0.12729645, 0.056697316, -0.21263942, -0.07000074, 0.073977455, -0.09006404, -0.029770354, -0.20823102, -0.20088868, 0.15658094, 0.24306639, -0.0453592, -0.16011035, 0.08521533, -0.032264974) * go_2(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.1114789, -0.1083731, 0.10465276, -0.08903837, -0.06455987, 0.040030345, -0.07937248, -0.20654759, -0.26873547, -0.19390975, -0.039021965, -0.025602374, -0.5575801, -0.08876011, -0.19116728, -0.2401055) * go_2(pixel.xy, 0, -1);
+  result += mat4x4<f32>(0.37626424, -0.0912155, -0.6153361, -0.71465075, 0.018208932, -0.14997734, 0.23627761, 0.20832567, 0.07427123, -0.37869486, -0.26574427, 0.187582, -0.37201726, 0.17809474, -0.02568795, 0.23900814) * go_2(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.085337594, -0.50634587, 0.30636734, -0.2760558, 0.01893911, -0.08425695, -0.023656169, 0.021421626, 0.16813251, -0.039550815, 0.21165498, -0.027628547, -0.123874225, 0.013802332, -0.2732087, -0.09419671) * go_2(pixel.xy, 0, 1);
+  result += mat4x4<f32>(-0.07190724, -0.019237598, 0.020249542, 0.07541295, -0.03817686, 0.09266451, -0.12214172, -0.01344174, 0.03281797, 0.057655178, -0.059896503, 0.014948791, -0.13952477, 0.18810949, -0.19016883, 0.06842416) * go_2(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.13111524, 0.14539744, -0.10212538, -0.2169032, 0.13810973, -0.12576458, 0.124372825, 0.04992259, 0.21758182, -0.22160134, 0.24321079, 0.017698256, 0.39995426, 0.074034885, 0.120019354, -0.15522505) * go_2(pixel.xy, 1, 0);
+  result += mat4x4<f32>(0.023914235, 0.1424257, 0.010302871, 0.15150794, -0.040021677, 0.015862139, 0.14459212, 0.08632827, 0.04257336, 0.055059638, 0.0030461506, 0.011985334, -0.049230937, 0.07851301, -0.05119983, -0.111701734) * go_2(pixel.xy, 1, 1);
+  result += mat4x4<f32>(0.04485158, 0.116597414, 0.00014909732, -0.012128512, 0.15801767, 0.18273115, -0.033926453, 0.05170487, -0.040683754, -0.18606974, 0.08324687, 0.069539666, 0.07098698, -0.014132968, 0.029499048, -0.07263477) * go_3(pixel.xy, -1, -1);
+  result += mat4x4<f32>(0.04309544, 0.089722805, -0.018306322, 0.29061043, 0.15191254, 0.15917647, 0.0073858183, 0.039199475, 0.42514518, -0.053955313, 0.10820046, -0.09134685, -0.3087313, -0.16339037, -0.05226669, 0.044995327) * go_3(pixel.xy, -1, 0);
+  result += mat4x4<f32>(0.008636428, 0.029086163, -0.09151674, -0.36466715, -0.0128008155, 0.018820466, -0.02700147, -0.0064047636, 0.28287655, 0.02709404, -0.05233492, -0.08967187, -0.042183813, -0.13990502, -0.005085154, -0.028511493) * go_3(pixel.xy, -1, 1);
+  result += mat4x4<f32>(0.00022532263, -0.09108507, 0.0089569865, 0.052016005, -0.19314727, -0.355347, 0.08082937, 0.2134498, 0.21036889, -0.10165983, 0.20334485, 0.14575538, 0.017676214, -0.13149881, -0.018741794, -0.019599862) * go_3(pixel.xy, 0, -1);
+  result += mat4x4<f32>(-0.20513605, 0.47578803, -0.18631598, 0.2535432, -0.049522053, -0.37224755, 0.11227206, -0.37000927, 0.19969453, -0.47287735, -0.07506754, -0.0957071, 0.82927394, -0.54057014, 0.5800732, 0.08937558) * go_3(pixel.xy, 0, 0);
+  result += mat4x4<f32>(-0.022189412, 0.14622113, -0.4772564, -0.31178755, 0.10667427, -0.07335338, 0.06144331, 0.00056827103, -0.08263861, -0.009126272, -0.22802618, -0.20760304, 0.12688845, -0.061324466, 0.33361357, 0.38350767) * go_3(pixel.xy, 0, 1);
+  result += mat4x4<f32>(0.021188622, 0.1151918, -0.10654739, -0.03341855, 0.24870358, -0.06689332, 0.11881217, -0.0045951125, -0.039464932, -0.030190004, 0.014174111, -0.025356272, 0.07469406, -0.0059695644, 0.008267219, -0.0991054) * go_3(pixel.xy, 1, -1);
+  result += mat4x4<f32>(-0.009981438, -0.36484948, 0.04801225, 0.22368562, -0.055985868, 0.229039, -0.10823553, 0.1477355, -0.0091677625, 0.06279847, 0.034393013, 0.031901076, 0.28783056, 0.086422645, 0.20860936, 0.054018307) * go_3(pixel.xy, 1, 0);
+  result += mat4x4<f32>(-0.08720452, -0.07756267, 0.018853918, -0.014108689, -0.019337144, 0.021249043, -0.05633926, -0.109904505, -0.088990815, 0.16876367, -0.13149975, -0.054357648, 0.08588134, -0.10262266, 0.12052009, 0.05154292) * go_3(pixel.xy, 1, 1);
+  result += vec4f(-0.010602045, 0.053976092, 0.008913503, 0.0011945717);
+  textureStore(conv2d_6_tf1_tex, pixel.xy, result);
+}
+`});var o4,_4=r(()=>{o4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+// Name: conv2dlasttf
+// Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
+// Output: conv2d_last_tf
+@group(0) @binding(0) var conv2d_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_1_tf_tex: texture_2d<f32>;
+@group(0) @binding(3) var conv2d_1_tf1_tex: texture_2d<f32>;
+@group(0) @binding(4) var conv2d_2_tf_tex: texture_2d<f32>;
+@group(0) @binding(5) var conv2d_2_tf1_tex: texture_2d<f32>;
+@group(0) @binding(6) var conv2d_3_tf_tex: texture_2d<f32>;
+@group(0) @binding(7) var conv2d_3_tf1_tex: texture_2d<f32>;
+@group(0) @binding(8) var conv2d_4_tf_tex: texture_2d<f32>;
+@group(0) @binding(9) var conv2d_4_tf1_tex: texture_2d<f32>;
+@group(0) @binding(10) var conv2d_5_tf_tex: texture_2d<f32>;
+@group(0) @binding(11) var conv2d_5_tf1_tex: texture_2d<f32>;
+@group(0) @binding(12) var conv2d_6_tf_tex: texture_2d<f32>;
+@group(0) @binding(13) var conv2d_6_tf1_tex: texture_2d<f32>;
+@group(0) @binding(14) var conv2d_last_tf_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn g_0(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_tf_tex, pos, 0), 0.0);
+}
+
+fn g_1(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_2(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_tf_tex, pos, 0), 0.0);
+}
+
+fn g_3(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_4(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf_tex, pos, 0), 0.0);
+}
+
+fn g_5(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_6(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf_tex, pos, 0), 0.0);
+}
+
+fn g_7(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_8(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf_tex, pos, 0), 0.0);
+}
+
+fn g_9(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_10(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf_tex, pos, 0), 0.0);
+}
+
+fn g_11(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_12(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf_tex, pos, 0), 0.0);
+}
+
+fn g_13(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_14(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf_tex, pos, 0), 0.0);
+}
+
+fn g_15(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_16(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf_tex, pos, 0), 0.0);
+}
+
+fn g_17(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_18(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf_tex, pos, 0), 0.0);
+}
+
+fn g_19(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_20(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf_tex, pos, 0), 0.0);
+}
+
+fn g_21(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_22(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf_tex, pos, 0), 0.0);
+}
+
+fn g_23(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_24(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_6_tf_tex, pos, 0), 0.0);
+}
+
+fn g_25(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_6_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_26(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_6_tf_tex, pos, 0), 0.0);
+}
+
+fn g_27(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_6_tf1_tex, pos, 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_last_tf_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.105475314, -0.07022547, -0.16326137, -0.12503424, -0.004623021, -0.0143323885, 0.042996034, 0.03422294, -0.38310882, -0.4431925, -0.28772846, -0.3213578, -0.018014904, 0.02429277, -0.07177951, -0.04458822) * g_0(pixel.xy);
+  result += mat4x4<f32>(-0.0973233, -0.032439478, -0.08420249, -0.054693196, 0.012960555, 0.06929602, 0.004247494, 0.061315402, -0.09607745, -0.16862066, 0.01537482, -0.038459156, 0.019662246, 0.059920583, -0.1071646, -0.06478967) * g_1(pixel.xy);
+  result += mat4x4<f32>(0.15711947, 0.0754732, 0.17891979, 0.098270796, 0.14122486, 0.14893766, 0.12408279, 0.14845194, 0.16199848, 0.14090912, 0.13496809, 0.1119815, 0.03974558, -0.057513904, 0.09213575, -0.0012252429) * g_2(pixel.xy);
+  result += mat4x4<f32>(-0.011343602, -0.02488338, 0.07799659, 0.06503721, 0.06380687, 0.048929837, -0.05555838, -0.050519127, 0.14673206, 0.18085165, 0.07261422, 0.09738158, 0.07395791, 0.005573146, -0.05454926, -0.13565786) * g_3(pixel.xy);
+  result += mat4x4<f32>(-0.08591514, -0.05664865, 0.23980616, 0.24876402, 0.19052829, 0.011938714, 0.21487322, 0.058656186, 0.036630988, 0.14918756, 0.013127693, 0.13092093, -0.37889576, -0.4068804, -0.27258882, -0.30605716) * g_4(pixel.xy);
+  result += mat4x4<f32>(-0.25149816, -0.21979512, -0.24949454, -0.20483162, -0.10972783, -0.17315808, -0.08562763, -0.16086778, 0.044681527, 0.050807394, -0.019424994, -0.022418005, 0.10039492, -0.013666552, -0.22373566, -0.34493732) * g_5(pixel.xy);
+  result += mat4x4<f32>(0.1419155, 0.081392206, -0.18103191, -0.2122926, -0.1445937, -0.015969204, -0.12368782, -0.0044421684, -0.09534078, -0.14815839, -0.1052107, -0.16341865, 0.3050403, 0.34488317, 0.16171226, 0.18700944) * g_6(pixel.xy);
+  result += mat4x4<f32>(0.12444696, 0.08712589, 0.06266247, 0.031022022, 0.17707655, 0.24904409, 0.20961654, 0.2610619, -0.099262595, -0.06900819, -0.034567446, -0.020191457, -0.1468561, -0.04683958, 0.14910224, 0.244686) * g_7(pixel.xy);
+  result += mat4x4<f32>(-0.002428158, -0.012889509, 0.0006541127, -0.0058380975, 0.096147396, 0.07791617, 0.119144954, 0.11699654, -0.024602454, -0.07894611, -0.00021709128, -0.03979557, 0.0028512406, -0.015790012, 0.0082511455, 0.029357092) * g_8(pixel.xy);
+  result += mat4x4<f32>(-0.01410329, -0.004162405, -0.09005045, -0.07753674, 0.004509965, -0.024188736, 0.13799691, 0.10589621, -0.023018798, 0.0064198375, -0.103344224, -0.07463909, -0.060048997, -0.071094714, -0.13042289, -0.14482167) * g_9(pixel.xy);
+  result += mat4x4<f32>(-0.009015246, 0.01581748, -0.035448726, -0.012348933, -0.101627484, -0.05530413, -0.14063041, -0.121775225, 0.074719116, 0.033839386, 0.045573987, -0.006698053, 0.0015141299, 0.003634417, 0.017102007, 0.0074890694) * g_10(pixel.xy);
+  result += mat4x4<f32>(0.0042357175, 0.018735386, 0.058959343, 0.057424515, -0.021633089, -0.037194982, -0.14109972, -0.1506368, 0.004357002, -0.006871023, 0.05337361, 0.039684236, 0.087463334, 0.07772685, 0.12278512, 0.1224218) * g_11(pixel.xy);
+  result += mat4x4<f32>(0.018359886, 0.046934873, -0.008225237, 0.020650858, -0.03961538, -0.014779162, -0.04161338, -0.00953579, 0.0017313146, 0.0068857935, -0.0024282748, 0.0047545764, 0.02635904, 0.027336216, 0.02701322, 0.029939381) * g_12(pixel.xy);
+  result += mat4x4<f32>(-0.00067966996, 0.024480496, -0.015218739, -0.010472019, -0.03994461, -0.052318517, -0.04450191, -0.043226667, -0.03166469, -0.03799331, 0.015428865, -0.018422252, 0.00040845043, 0.03558268, -0.0099401595, -0.00054432114) * g_13(pixel.xy);
+  result += mat4x4<f32>(-0.0032104475, 0.019604867, -0.02486679, 0.002134673, 0.014368818, -0.0013395248, 0.017318068, 0.0021403218, -0.02198377, 0.010297547, -0.041619625, -0.02740482, -0.067249276, -0.03040953, -0.021304253, -0.009557115) * g_14(pixel.xy);
+  result += mat4x4<f32>(-0.019099236, -0.037010793, 0.013720462, 0.023708181, 0.016356282, -0.00028589502, -0.010570909, -0.009186907, 0.03493662, 0.055599142, -0.017043956, 0.004204044, -0.013573257, -0.013537684, 0.008151195, 0.0074913655) * g_15(pixel.xy);
+  result += mat4x4<f32>(0.009309031, -0.0014795153, 0.025114728, -0.0066442797, -0.012085473, -0.0030560147, 0.002144206, 0.0009732741, 0.022301642, -0.0091133695, 0.0011837826, -0.020275833, -0.021349607, -0.011693419, -0.018912962, -0.022418445) * g_16(pixel.xy);
+  result += mat4x4<f32>(-0.0045772395, 0.031085191, 0.01215795, 0.023887333, 0.023408212, 0.0005998807, 0.011254428, -0.004634461, 0.016601006, 0.046663348, 0.031117432, 0.04910873, -0.113230005, -0.035702843, -0.058746565, -0.053893737) * g_17(pixel.xy);
+  result += mat4x4<f32>(-0.020218112, 0.056803435, -0.0037077996, 0.05123925, -0.016713811, -0.05551032, -0.005916611, -0.037839632, -0.007671626, -0.009099201, -0.0010055836, 0.003332688, 0.020744357, 0.01957675, 0.057906736, 0.041446246) * g_18(pixel.xy);
+  result += mat4x4<f32>(0.022438819, 0.04616756, 0.035925094, 0.0639705, 0.0009332198, 0.020964272, -0.010805394, 0.031757344, 0.051255573, 0.032838948, 0.00055445684, -0.03195623, 0.04753827, 0.016436901, 0.04788274, 0.022093765) * g_19(pixel.xy);
+  result += mat4x4<f32>(0.03479086, 0.035946105, 0.04343359, 0.04015664, 0.06081792, 0.061758887, 0.10128842, 0.007471392, -0.027261607, -0.01290544, -0.029938918, -0.050834358, -0.015550162, 0.0072828676, -0.04580556, -0.029642029) * g_20(pixel.xy);
+  result += mat4x4<f32>(0.011150116, 0.029789668, -0.00354488, 0.045047592, -0.018265083, -0.020843878, 0.015457328, 0.0053232997, 0.0791804, -0.028661052, 0.079342775, -0.039631505, 0.14613943, 0.08323415, 0.049641483, 0.047863442) * g_21(pixel.xy);
+  result += mat4x4<f32>(-0.103034586, -0.107580125, 0.00044325445, 0.007830247, -0.017059505, 0.010152936, -0.02845979, -0.01841766, -0.10722863, -0.025262646, -0.07402096, -0.025055556, 0.0013303137, 0.12574737, -0.0161103, 0.06077798) * g_22(pixel.xy);
+  result += mat4x4<f32>(-0.0420636, -0.062703885, -0.06476972, -0.10516001, 0.018120673, 0.024305122, -0.013997766, 0.015815413, -0.06317691, -0.03968166, -0.054052643, -0.016300509, -0.08255892, -0.01612941, -0.04194852, -0.012637189) * g_23(pixel.xy);
+  result += mat4x4<f32>(0.042659573, -0.10762496, -0.077143244, 0.12583935, -0.022020226, -0.0042312425, -0.016734738, 0.027007964, -0.06609771, -0.056038737, -0.0058528963, 0.035508137, -0.019722374, -0.055094264, 0.010977759, -0.009833099) * g_24(pixel.xy);
+  result += mat4x4<f32>(0.063830875, -0.019885639, 0.055574782, 0.039456647, 0.01576898, -0.1389799, 0.063411795, -0.11600623, -0.013968303, -0.03318867, -0.06806915, -0.09373464, -0.022723546, -0.03329239, 0.014282872, 0.027576538) * g_25(pixel.xy);
+  result += mat4x4<f32>(-0.018100513, 0.06204485, 0.010761461, -0.045085587, 0.009286288, 0.02310671, 0.10633246, -0.090849996, 0.13112675, -0.01639808, 0.0022725316, -0.076779045, 0.11831251, 0.1460306, -0.10849466, -0.07749171) * g_26(pixel.xy);
+  result += mat4x4<f32>(-0.15850247, 0.118011266, -0.10121594, -0.007109052, 0.071873754, 0.06954878, 0.0377852, 0.044174008, -0.062925555, -0.01758927, 0.1416964, 0.17206357, -0.035632525, -0.04652215, 0.061932907, 0.034339) * g_27(pixel.xy);
+  result += vec4f(-0.11952045, -0.10779418, -0.0626279, -0.042614873);
+  textureStore(conv2d_last_tf_tex, pixel.xy, result);
+}
+`});var x4,i4=r(()=>{x4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+// Name: conv2dlasttf1
+// Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
+// Output: conv2d_last_tf1
+@group(0) @binding(0) var conv2d_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_1_tf_tex: texture_2d<f32>;
+@group(0) @binding(3) var conv2d_1_tf1_tex: texture_2d<f32>;
+@group(0) @binding(4) var conv2d_2_tf_tex: texture_2d<f32>;
+@group(0) @binding(5) var conv2d_2_tf1_tex: texture_2d<f32>;
+@group(0) @binding(6) var conv2d_3_tf_tex: texture_2d<f32>;
+@group(0) @binding(7) var conv2d_3_tf1_tex: texture_2d<f32>;
+@group(0) @binding(8) var conv2d_4_tf_tex: texture_2d<f32>;
+@group(0) @binding(9) var conv2d_4_tf1_tex: texture_2d<f32>;
+@group(0) @binding(10) var conv2d_5_tf_tex: texture_2d<f32>;
+@group(0) @binding(11) var conv2d_5_tf1_tex: texture_2d<f32>;
+@group(0) @binding(12) var conv2d_6_tf_tex: texture_2d<f32>;
+@group(0) @binding(13) var conv2d_6_tf1_tex: texture_2d<f32>;
+@group(0) @binding(14) var conv2d_last_tf1_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn g_0(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_tf_tex, pos, 0), 0.0);
+}
+
+fn g_1(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_2(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_tf_tex, pos, 0), 0.0);
+}
+
+fn g_3(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_4(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf_tex, pos, 0), 0.0);
+}
+
+fn g_5(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_6(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf_tex, pos, 0), 0.0);
+}
+
+fn g_7(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_8(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf_tex, pos, 0), 0.0);
+}
+
+fn g_9(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_10(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf_tex, pos, 0), 0.0);
+}
+
+fn g_11(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_12(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf_tex, pos, 0), 0.0);
+}
+
+fn g_13(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_14(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf_tex, pos, 0), 0.0);
+}
+
+fn g_15(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_16(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf_tex, pos, 0), 0.0);
+}
+
+fn g_17(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_18(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf_tex, pos, 0), 0.0);
+}
+
+fn g_19(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_20(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf_tex, pos, 0), 0.0);
+}
+
+fn g_21(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_22(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf_tex, pos, 0), 0.0);
+}
+
+fn g_23(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_24(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_6_tf_tex, pos, 0), 0.0);
+}
+
+fn g_25(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_6_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_26(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_6_tf_tex, pos, 0), 0.0);
+}
+
+fn g_27(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_6_tf1_tex, pos, 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_last_tf1_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(-0.009000901, -0.018048609, 0.013095594, 0.002321373, 0.0004716619, 0.00504148, -0.016826658, -0.014922383, 0.15059204, 0.16593806, 0.115392484, 0.12520894, 0.05049829, 0.060210057, 0.086421266, 0.07242362) * g_0(pixel.xy);
+  result += mat4x4<f32>(0.06268658, 0.030466434, 0.07876877, 0.04129863, 0.04142328, 0.009963961, 0.051785357, 0.012811113, 0.1295883, 0.139931, 0.07733839, 0.08014211, 0.07156476, 0.0342396, 0.051614303, 0.043559864) * g_1(pixel.xy);
+  result += mat4x4<f32>(0.00041542648, 0.016051646, -0.011512418, 0.013076814, 0.03734479, 0.02791584, 0.012426691, 0.022044811, -0.034128398, -0.027107332, -0.021998279, -0.012139807, -0.033177473, -0.016310865, -0.078221664, -0.041203145) * g_2(pixel.xy);
+  result += mat4x4<f32>(-0.008398536, -0.010332053, -0.050231732, -0.039691273, -0.042082537, -0.030281143, -0.014039778, -0.0020190612, -0.11956351, -0.13638765, -0.09794402, -0.10228069, -0.08344795, -0.07944541, -0.004189214, -0.028206991) * g_3(pixel.xy);
+  result += mat4x4<f32>(0.0002908945, -0.00831185, -0.06870294, -0.083311856, -0.024992501, 0.0038247898, -0.049389005, -0.020098582, -0.0135326125, -0.040408995, -0.012083491, -0.042174604, 0.16112538, 0.13720983, 0.13937058, 0.10870099) * g_4(pixel.xy);
+  result += mat4x4<f32>(0.078961425, 0.082619205, 0.06910667, 0.06579004, -0.0077012256, -0.00038692637, 0.00015553503, -0.012561662, 0.00053048285, -0.01461681, 0.02600344, 0.024862211, -0.06958201, -0.048246548, 0.058762506, 0.036662634) * g_5(pixel.xy);
+  result += mat4x4<f32>(-0.023527982, -0.0028001352, 0.047800142, 0.09616409, 0.049143843, 0.030836122, 0.057244994, 0.025672587, 0.027565151, 0.039868724, 0.045296676, 0.04623187, -0.124759234, -0.14106254, -0.06337279, -0.076839216) * g_6(pixel.xy);
+  result += mat4x4<f32>(-0.0911771, -0.064436875, -0.05308137, -0.022082496, -0.0040269364, 0.0014464161, -0.0029555515, 0.016098293, -0.026650434, -0.014081368, -0.06747348, -0.05481826, 0.097423114, 0.08620988, -0.01607732, -0.015440677) * g_7(pixel.xy);
+  result += mat4x4<f32>(-0.014001735, -0.015001655, -0.013250577, -0.009930805, 0.04885879, 0.07092224, 0.025783395, 0.03792237, -0.04332465, -0.06244993, -0.046748653, -0.07132349, -0.0053951666, -0.016514057, 0.023807624, 0.044013456) * g_8(pixel.xy);
+  result += mat4x4<f32>(-0.009097996, -0.016898679, -0.05043909, -0.063178614, -0.016210863, -0.02157998, -0.02654472, -0.042961173, 0.012103852, 0.019015301, 0.02492281, 0.03389976, 0.015276502, 0.009577683, 0.04132527, -0.00070621347) * g_9(pixel.xy);
+  result += mat4x4<f32>(-0.0057500796, 0.00728164, -0.003422421, 0.0038979584, -0.03127353, -0.019125199, -0.012988815, -0.031890683, 0.09352588, 0.019210607, 0.09824038, 0.016637104, 0.010692808, 0.022393884, 0.008312123, 0.014120716) * g_10(pixel.xy);
+  result += mat4x4<f32>(0.013895599, 0.023097904, 0.009370535, 0.014099512, 0.0124661345, -0.015076684, 0.03287286, 0.005912471, -0.03944815, -0.020340785, -0.06822037, -0.059383288, 0.03634978, 0.007832939, -0.007142306, -0.0061968984) * g_11(pixel.xy);
+  result += mat4x4<f32>(0.033002097, 0.0516016, -0.021056438, 0.005715988, -0.02223013, -0.007962324, -0.024417123, -0.0014790733, 0.002167189, 0.00043749413, -0.007284963, -0.0027283782, 0.026238248, 0.01756047, 0.008969755, 0.014201024) * g_12(pixel.xy);
+  result += mat4x4<f32>(0.011576685, 0.02087598, 0.0026766327, -0.0041780816, -0.05277701, -0.05412841, -0.05958835, -0.050426245, -0.00662945, -0.021645393, 0.03423904, -0.0064581474, -0.030403355, 0.018391011, -0.026089542, -0.0051510665) * g_13(pixel.xy);
+  result += mat4x4<f32>(-0.046202097, -0.0066081425, -0.03698851, 0.0034165455, -0.011859245, -0.020945566, -0.0028196946, -0.010053285, -0.011400397, 0.030595876, -0.018915813, 0.006780077, -0.060040582, -0.009586898, -0.004477886, 0.011279908) * g_14(pixel.xy);
+  result += mat4x4<f32>(-0.028692413, -0.032535568, 0.0017473884, 0.02207169, 0.0192618, 0.008956797, -0.0033381556, 0.006326402, 0.0169569, 0.041449737, -0.02611751, 0.0006410355, 0.006233776, 0.0008467914, 0.011884985, 0.009222136) * g_15(pixel.xy);
+  result += mat4x4<f32>(0.017076496, -0.0045380928, 0.03444613, -0.009804047, -0.004829834, -0.004889702, 0.0057807956, 0.0015014127, 0.03458368, -0.0035773432, -0.007769679, -0.032449644, -0.021396799, -0.017612215, -0.012764735, -0.025224172) * g_16(pixel.xy);
+  result += mat4x4<f32>(-0.011824532, 0.02335273, 0.00764845, 0.019215155, 0.022186808, 0.0066053392, 0.0071694753, -0.0036117272, 0.032144524, 0.05025988, 0.03982363, 0.052400436, -0.10555114, -0.03809396, -0.05334183, -0.05524487) * g_17(pixel.xy);
+  result += mat4x4<f32>(-0.024599254, 0.058805298, 0.00069874676, 0.06263439, -0.018460508, -0.053566024, -0.0022889362, -0.035818785, -0.0135854995, -0.015712813, 0.0012080368, 0.005957637, 0.009450094, 0.03186346, 0.059969924, 0.057706963) * g_18(pixel.xy);
+  result += mat4x4<f32>(0.026783831, 0.05475865, 0.027565574, 0.06032707, -0.0015639095, 0.024381682, -0.010199071, 0.037544634, 0.039889377, 0.03318851, -0.016529158, -0.0343188, 0.045666486, 0.021665907, 0.042189375, 0.02444145) * g_19(pixel.xy);
+  result += mat4x4<f32>(0.03791853, 0.043746054, 0.056224477, 0.05098111, 0.075256795, 0.074653305, 0.116220035, 0.01853866, -0.04133627, -0.009134169, -0.0420953, -0.05210053, -0.021748418, 0.004422131, -0.05422814, -0.035721727) * g_20(pixel.xy);
+  result += mat4x4<f32>(0.013814317, 0.03149986, -0.004971173, 0.04782029, -0.01693027, -0.017984565, 0.019328078, 0.008521426, 0.0845641, -0.027555496, 0.08150416, -0.04623306, 0.16494128, 0.09300831, 0.074097835, 0.0627848) * g_21(pixel.xy);
+  result += mat4x4<f32>(-0.10307174, -0.112654425, -0.005589254, -0.0062108496, -0.012491583, 0.011512013, -0.03142282, -0.023683488, -0.099848576, -0.031290524, -0.07236223, -0.037460987, 0.008760208, 0.1473594, -0.009216949, 0.07251379) * g_22(pixel.xy);
+  result += mat4x4<f32>(-0.04915367, -0.07121096, -0.06572174, -0.10967046, 0.019548079, 0.023992533, -0.019842865, 0.012366459, -0.07207817, -0.04237792, -0.054463565, -0.015374731, -0.092071235, -0.020860313, -0.054475963, -0.02303954) * g_23(pixel.xy);
+  result += mat4x4<f32>(0.04160816, -0.118427366, -0.08661791, 0.12787233, -0.01990174, 0.0012960634, -0.016121056, 0.031429946, -0.06830865, -0.057132352, -0.0022302791, 0.03845933, -0.026981276, -0.063532256, 0.011805961, -0.009616678) * g_24(pixel.xy);
+  result += mat4x4<f32>(0.07094465, -0.022284096, 0.060676746, 0.042626668, 0.011207256, -0.14960343, 0.05866539, -0.12742221, -0.021092903, -0.039463162, -0.07879986, -0.10232898, -0.026127055, -0.038111385, 0.019167708, 0.032637425) * g_25(pixel.xy);
+  result += mat4x4<f32>(-0.014270794, 0.07157703, 0.013714203, -0.047801998, 0.0060221693, 0.022788104, 0.10630103, -0.09606649, 0.12690987, -0.017079826, -0.0077072172, -0.082584485, 0.13256006, 0.16012523, -0.10966099, -0.07927409) * g_26(pixel.xy);
+  result += mat4x4<f32>(-0.17171615, 0.12114435, -0.10746857, -0.0074188868, 0.07854815, 0.07759372, 0.04310874, 0.051465522, -0.05963588, -0.014506484, 0.15522978, 0.18746643, -0.03845241, -0.0489534, 0.05837339, 0.032978524) * g_27(pixel.xy);
+  result += vec4f(0.05825913, 0.051491056, 0.038389463, 0.03321517);
+  textureStore(conv2d_last_tf1_tex, pixel.xy, result);
+}
+`});var r4,l4=r(()=>{r4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+// Name: conv2dlasttf2
+// Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
+// Output: conv2d_last_tf2
+@group(0) @binding(0) var conv2d_tf_tex: texture_2d<f32>;
+@group(0) @binding(1) var conv2d_tf1_tex: texture_2d<f32>;
+@group(0) @binding(2) var conv2d_1_tf_tex: texture_2d<f32>;
+@group(0) @binding(3) var conv2d_1_tf1_tex: texture_2d<f32>;
+@group(0) @binding(4) var conv2d_2_tf_tex: texture_2d<f32>;
+@group(0) @binding(5) var conv2d_2_tf1_tex: texture_2d<f32>;
+@group(0) @binding(6) var conv2d_3_tf_tex: texture_2d<f32>;
+@group(0) @binding(7) var conv2d_3_tf1_tex: texture_2d<f32>;
+@group(0) @binding(8) var conv2d_4_tf_tex: texture_2d<f32>;
+@group(0) @binding(9) var conv2d_4_tf1_tex: texture_2d<f32>;
+@group(0) @binding(10) var conv2d_5_tf_tex: texture_2d<f32>;
+@group(0) @binding(11) var conv2d_5_tf1_tex: texture_2d<f32>;
+@group(0) @binding(12) var conv2d_6_tf_tex: texture_2d<f32>;
+@group(0) @binding(13) var conv2d_6_tf1_tex: texture_2d<f32>;
+@group(0) @binding(14) var conv2d_last_tf2_tex: texture_storage_2d<rgba16float, write>;
+fn max4(vector: vec4f, value: f32) -> vec4f {
+  return max(vector, vec4f(value));
+}
+
+fn g_0(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_tf_tex, pos, 0), 0.0);
+}
+
+fn g_1(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_2(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_tf_tex, pos, 0), 0.0);
+}
+
+fn g_3(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_4(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf_tex, pos, 0), 0.0);
+}
+
+fn g_5(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_1_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_6(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf_tex, pos, 0), 0.0);
+}
+
+fn g_7(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_1_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_8(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf_tex, pos, 0), 0.0);
+}
+
+fn g_9(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_2_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_10(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf_tex, pos, 0), 0.0);
+}
+
+fn g_11(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_2_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_12(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf_tex, pos, 0), 0.0);
+}
+
+fn g_13(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_3_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_14(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf_tex, pos, 0), 0.0);
+}
+
+fn g_15(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_3_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_16(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf_tex, pos, 0), 0.0);
+}
+
+fn g_17(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_4_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_18(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf_tex, pos, 0), 0.0);
+}
+
+fn g_19(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_4_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_20(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf_tex, pos, 0), 0.0);
+}
+
+fn g_21(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_5_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_22(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf_tex, pos, 0), 0.0);
+}
+
+fn g_23(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_5_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_24(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_6_tf_tex, pos, 0), 0.0);
+}
+
+fn g_25(pos: vec2u) -> vec4f {
+  return max4(textureLoad(conv2d_6_tf1_tex, pos, 0), 0.0);
+}
+
+fn g_26(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_6_tf_tex, pos, 0), 0.0);
+}
+
+fn g_27(pos: vec2u) -> vec4f {
+  return max4(-textureLoad(conv2d_6_tf1_tex, pos, 0), 0.0);
+}
+
+
+@compute
+@workgroup_size(8, 8)
+fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
+  // OOB check
+  let dim_out: vec2u = textureDimensions(conv2d_last_tf2_tex);
+  if (pixel.x >= dim_out.x || pixel.y >= dim_out.y) {
+    return;
+  }
+  
+  var result: vec4f = vec4f(0.0);
+  result += mat4x4<f32>(0.2006987, 0.17832398, 0.26342955, 0.23500517, -0.012297829, -0.009008417, -0.039950736, -0.039973143, 0.34800097, 0.32196492, 0.30505183, 0.29214156, -0.21410535, -0.21166423, -0.16437815, -0.19172792) * g_0(pixel.xy);
+  result += mat4x4<f32>(-0.008804151, -0.07085123, 0.013577994, -0.05192605, -0.08981402, -0.14702585, -0.09145975, -0.14835288, -0.15882517, -0.14785844, -0.2381482, -0.22867912, 0.010898514, 0.031957507, 0.040597558, 0.078252345) * g_1(pixel.xy);
+  result += mat4x4<f32>(-0.21658613, -0.1803885, -0.25954962, -0.20839214, -0.09597461, -0.09222647, -0.03909875, -0.03456191, -0.19723509, -0.16976605, -0.2041716, -0.1751425, 0.22901416, 0.24922715, 0.1800083, 0.23346905) * g_2(pixel.xy);
+  result += mat4x4<f32>(0.110020064, 0.103858806, 0.052446555, 0.061105963, 0.032901537, 0.07140097, 0.11518793, 0.13860466, 0.13930707, 0.12712196, 0.19071707, 0.18399614, -0.08036458, -0.07349171, 0.021504594, 0.0024937368) * g_3(pixel.xy);
+  result += mat4x4<f32>(0.059065036, 0.00698257, -0.099622436, -0.15676253, -0.10942482, -0.04869624, -0.13654554, -0.07341863, -0.014169851, -0.06390744, 0.016093008, -0.04540248, 0.29041344, 0.24451919, 0.26292154, 0.22136512) * g_4(pixel.xy);
+  result += mat4x4<f32>(0.107946776, 0.097849295, 0.10266876, 0.09360328, 0.08931344, 0.08896482, 0.046495322, 0.044040844, -0.020361643, -0.030911373, 0.026598722, 0.019815676, -0.072677925, -0.042410247, 0.14127749, 0.13434973) * g_5(pixel.xy);
+  result += mat4x4<f32>(-0.08809133, -0.03476601, 0.06420393, 0.14691353, 0.09296839, 0.06162562, 0.10992992, 0.0615685, 0.0168736, 0.06520281, 0.020010693, 0.046929173, -0.2219495, -0.21249783, -0.14622301, -0.14599061) * g_6(pixel.xy);
+  result += mat4x4<f32>(-0.13251069, -0.08977477, -0.08930347, -0.045490693, -0.10980218, -0.09510885, -0.07299872, -0.064053826, 0.011365247, 0.014091111, -0.054976214, -0.056936122, 0.10148144, 0.07451642, -0.08138598, -0.10161657) * g_7(pixel.xy);
+  result += mat4x4<f32>(-0.0075518745, -0.005738622, -0.007577811, -0.00032088626, 0.032614008, 0.04858922, 0.00054855715, 0.011565026, -0.022675224, -0.034442738, -0.03580643, -0.05069376, -0.0020376542, -0.01505518, 0.019388825, 0.03746554) * g_8(pixel.xy);
+  result += mat4x4<f32>(-0.011413172, -0.016877454, -0.048923567, -0.055012885, -0.007709447, -0.016109072, -0.047132388, -0.07146396, 0.002604099, 0.00014681708, 0.03429465, 0.043265607, 0.029014807, 0.03337814, 0.07582056, 0.041660666) * g_9(pixel.xy);
+  result += mat4x4<f32>(-0.020768544, -0.014378527, -0.01999972, -0.01385916, -0.012264676, -0.009959511, 0.0119015165, -0.016787319, 0.07266734, -0.0029914333, 0.08549183, 0.004367342, 0.008236065, 0.020370748, 0.0043428927, 0.007301017) * g_10(pixel.xy);
+  result += mat4x4<f32>(0.011654731, 0.025318999, -0.0029306612, 0.007426217, -0.00010868774, -0.020845588, 0.041991003, 0.024147986, -0.030741083, -0.012328637, -0.06617428, -0.06103115, 0.010491518, -0.013338451, -0.04666634, -0.046481613) * g_11(pixel.xy);
+  result += mat4x4<f32>(0.0268538, 0.043785956, -0.01799385, 0.008743307, -0.013197458, -0.015049436, -0.017189734, -0.0047999253, -0.00059730676, -0.0008936153, -0.016006093, -0.0073406673, 0.014875853, 0.011491735, 9.819833e-05, 0.0073417514) * g_12(pixel.xy);
+  result += mat4x4<f32>(0.019930955, 0.027112626, 0.01307941, 0.005268897, -0.060213763, -0.050415818, -0.069006495, -0.051405095, 0.0036414433, -0.008606397, 0.037427194, -0.0018103109, -0.037434716, 0.010187546, -0.026227329, -0.0033639795) * g_13(pixel.xy);
+  result += mat4x4<f32>(-0.03634798, 0.0007093891, -0.026819145, 0.009025687, -0.01750318, -0.020098133, -0.0063864207, -0.006606755, 0.0008565766, 0.028647956, -0.0024974607, 0.015250743, -0.048884176, -0.004310685, -0.0010757383, 0.00974984) * g_14(pixel.xy);
+  result += mat4x4<f32>(-0.031253602, -0.031743724, -0.009083253, 0.0145388115, 0.02048611, 0.0058071036, -0.0038228377, 0.00049654936, 0.0059105973, 0.03437731, -0.025785418, 0.004187733, 0.009980489, -4.08268e-05, 0.009384428, 0.0019492983) * g_15(pixel.xy);
+  result += mat4x4<f32>(0.012587245, -0.0032654977, 0.029739188, -0.009440694, -0.0018237908, -0.0080032, 0.010499013, 0.0012466761, 0.03461923, -0.0060207327, -0.008771263, -0.034545746, -0.015023473, -0.008901684, -0.011490296, -0.01976464) * g_16(pixel.xy);
+  result += mat4x4<f32>(-0.009444331, 0.020809013, 0.009985801, 0.020350901, 0.013234775, 0.004382635, -0.0007761826, -0.005247294, 0.034115106, 0.05190378, 0.039124765, 0.050993033, -0.0898732, -0.030428126, -0.044204578, -0.052484997) * g_17(pixel.xy);
+  result += mat4x4<f32>(-0.020434443, 0.053520404, 0.0007571144, 0.05895061, -0.018991265, -0.043982152, -0.004035192, -0.025452444, -0.012197152, -0.013770753, 0.0012919102, 0.003996682, 0.0056104586, 0.025686186, 0.05128293, 0.05105745) * g_18(pixel.xy);
+  result += mat4x4<f32>(0.030201769, 0.052521482, 0.029641917, 0.05559941, 0.0018870027, 0.020112835, -0.0043867202, 0.035877172, 0.02961142, 0.02163634, -0.027972858, -0.040669747, 0.03393723, 0.013455979, 0.03313782, 0.01968004) * g_19(pixel.xy);
+  result += mat4x4<f32>(0.034817442, 0.04045217, 0.054816365, 0.05092461, 0.06600807, 0.062576495, 0.09923777, 0.006663677, -0.039958935, -0.010009866, -0.041522443, -0.04959681, -0.020962957, 0.003845031, -0.04910384, -0.03233655) * g_20(pixel.xy);
+  result += mat4x4<f32>(0.015433112, 0.028965838, -0.0055138534, 0.042267464, -0.012690953, -0.009424165, 0.017896382, 0.01186686, 0.07231686, -0.038834292, 0.07033086, -0.052548733, 0.15721905, 0.09334892, 0.07676042, 0.06701375) * g_21(pixel.xy);
+  result += mat4x4<f32>(-0.09797534, -0.11201098, -0.0037222446, -0.008105951, -0.01152357, 0.012165641, -0.029051905, -0.021293389, -0.09600697, -0.028819272, -0.069084235, -0.035421908, 0.0054322914, 0.14168966, -0.0200274, 0.06505187) * g_22(pixel.xy);
+  result += mat4x4<f32>(-0.05034882, -0.06622497, -0.062471002, -0.100628324, 0.018115615, 0.019867867, -0.018836644, 0.007562053, -0.06317378, -0.034458403, -0.047243826, -0.009989589, -0.08270121, -0.018645251, -0.05160367, -0.023690399) * g_23(pixel.xy);
+  result += mat4x4<f32>(0.03897899, -0.10862529, -0.081805214, 0.1202324, -0.021866674, -0.00041882638, -0.018235246, 0.027227063, -0.0656312, -0.053432237, -0.0029235696, 0.03549672, -0.022848906, -0.057047505, 0.013400545, -0.0072439364) * g_24(pixel.xy);
+  result += mat4x4<f32>(0.06879516, -0.018637763, 0.058062725, 0.041045032, 0.011702424, -0.13693465, 0.05674195, -0.11679955, -0.022940686, -0.03856922, -0.07531371, -0.09692582, -0.019870926, -0.032572743, 0.026138868, 0.037639033) * g_25(pixel.xy);
+  result += mat4x4<f32>(-0.015270301, 0.06478719, 0.011016518, -0.04533957, 0.00688319, 0.024815995, 0.10159924, -0.08467507, 0.11939162, -0.01939453, -0.0058689644, -0.077881604, 0.118726775, 0.14489114, -0.10831982, -0.07972515) * g_26(pixel.xy);
+  result += mat4x4<f32>(-0.16734359, 0.10685446, -0.102714166, -0.010225307, 0.07306756, 0.07014447, 0.040464073, 0.04688462, -0.05489714, -0.01525318, 0.14690581, 0.17514132, -0.03250648, -0.03688211, 0.05047889, 0.03078089) * g_27(pixel.xy);
+  result += vec4f(0.06614842, 0.045779686, 0.032838725, 0.017085627);
+  textureStore(conv2d_last_tf2_tex, pixel.xy, result);
+}
+`});var R,u4=r(()=>{h();b();C();M();C2();E2();I2();U2();D2();B2();F2();H2();W2();j2();Y2();J2();e4();n4();_4();i4();l4();R=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[S2,k2,A2,P2,z2,G2,R2,$2,K2,X2,q2,Z2,Q2,t4,o4,x4,r4];this.pushPipeline(t,[e],o[0],"conv2d_tf"),this.pushPipeline(t,[e],o[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,o[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,o[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let _=o.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,o[_-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new w({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var g=Object.freeze({auto:{title:"\u0410\u0432\u0442\u043E",scale:2,hint:"\u041D\u0430\u0447\u0438\u043D\u0430\u0435\u0442 \u0441 \xAB\u0411\u0430\u043B\u0430\u043D\u0441\u0430\xBB \u0438 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443, \u0435\u0441\u043B\u0438 GPU \u043D\u0435 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442."},art:{title:"ArtCNN",scale:2,hint:"ArtCNN C4F16 \xB7 \u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442 \u0442\u043E\u043D\u043A\u0438\u0435 \u043B\u0438\u043D\u0438\u0438 \u043F\u043E \u044F\u0440\u043A\u043E\u0441\u0442\u0438, \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044F \u0446\u0432\u0435\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u0438\u043A\u0430."},light:{title:"\u041B\u0451\u0433\u043A\u0438\u0439",scale:2,hint:"\u0427\u0451\u0442\u043A\u0438\u0435 \u043A\u0440\u0430\u044F \u0431\u0435\u0437 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438. \u041C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 GPU."},fast:{title:"\u0411\u044B\u0441\u0442\u0440\u044B\u0439",scale:2,hint:"Anime4K M \xB7 \u041E\u0434\u0438\u043D \u043F\u0440\u043E\u0445\u043E\u0434 \u043C\u043E\u0434\u0435\u043B\u0438 \u0434\u043B\u044F \u0447\u0438\u0441\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E."},anime:{title:"\u0411\u0430\u043B\u0430\u043D\u0441",scale:2,hint:"Anime4K M \xB7 \u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u043D\u0442\u0443\u0440\u043E\u0432 \u0438 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 \u0432\u0434\u0432\u043E\u0435."},hq:{title:"\u0414\u0435\u0442\u0430\u043B\u0438",scale:2,hint:"Anime4K VL \xB7 \u0414\u043B\u044F \u0442\u043E\u043D\u043A\u0438\u0445 \u043B\u0438\u043D\u0438\u0439. \u0412\u044B\u0441\u043E\u043A\u0430\u044F \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 GPU."},clean:{title:"\u0411\u0435\u0437 \u0448\u0443\u043C\u0430",scale:2,hint:"Denoise VL \xB7 \u0421\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u0435\u0442 \u0448\u0443\u043C \u0441\u0436\u0430\u0442\u0438\u044F. \u041C\u043E\u0436\u0435\u0442 \u0441\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0442\u0435\u043A\u0441\u0442\u0443\u0440\u044B."},soft:{title:"\u041C\u044F\u0433\u043A\u0438\u0439",scale:1,hint:"Anime4K Soft \xB7 \u0421\u043C\u044F\u0433\u0447\u0430\u0435\u0442 \u043A\u043E\u043D\u0442\u0443\u0440\u044B \u0431\u0435\u0437 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u044F \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u044F."}}),y=Object.freeze({enabled:!1,mode:"anime",strength:100,compare:!1,comparison:"wipe",split:50,precision:"f32"});function W(t={}){(!t||typeof t!="object")&&(t={});let e=(o,n)=>Number.isFinite(Number(o))?Math.min(100,Math.max(0,Number(o))):n;return{enabled:typeof t.enabled=="boolean"?t.enabled:y.enabled,mode:t.mode==="sharp"?"soft":Object.hasOwn(g,t.mode)?t.mode:y.mode,strength:e(t.strength,y.strength),compare:typeof t.compare=="boolean"?t.compare:y.compare,comparison:t.comparison==="side"?"side":"wipe",split:e(t.split,y.split),precision:t.precision==="f16"?"f16":"f32"}}function X({hostname:t,topFrame:e,ancestors:o=[],referrer:n=""}){return t==="animelib.org"?!0:t!=="kodikplayer.com"&&!t.endsWith(".kodikplayer.com")||e?!1:[...o,n].some(_=>{try{return new URL(_).hostname==="animelib.org"}catch{return!1}})}function A(t,e,o,n){let _=g[o]?.scale??1,x=[t*_,e*_];if(!t||!e)throw new Error("VIDEO_NOT_READY");if(Math.max(...x)>n)throw new Error("RESOLUTION_LIMIT");return x}var j=`// MIT License
+
+// Copyright (c) 2024 Joao Chrisostomo, Kacper Michaj\u0142ow
+
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+
+// The above copyright notice and this permission notice shall be included in all
+// copies or substantial portions of the Software.
+
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+
+//!DESC ArtCNN C4F16 (Conv2D)
+//!COMPUTE 24 32 12 16
+//!HOOK LUMA
+//!BIND LUMA
+//!SAVE conv2d
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared F inp[1][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(1, 1);
+            inp[0][y][x] = F(LUMA_mul * texelFetch(LUMA_raw, input_base + ivec2(0, 0), 0).x);
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(-0.0027198044, -0.013629392, -0.015712878, -0.050803013);
+    V4 result1 = V4(-0.02707489, -0.0062177293, 0.0026368732, -0.0029379292);
+    V4 result2 = V4(0.03127001, -0.0039273943, -0.0040966137, -0.0016518718);
+    V4 result3 = V4(0.0028380281, 0.00058883557, 0.013085538, -0.058857743);
+    const F inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const F inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const F inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const F inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const F inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const F inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const F inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const F inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const F inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += V4(-0.016452063, -0.1258466, 0.013886958, 0.036870774) * inp_0_0_0;
+    result0 += V4(0.04311634, 0.15515013, 0.12190506, 0.12543218) * inp_0_1_0;
+    result0 += V4(-0.0049624983, 0.1029244, -0.10124424, 0.06448426) * inp_0_2_0;
+    result0 += V4(0.001886782, 0.06120591, 0.020384936, 0.16804346) * inp_0_0_1;
+    result0 += V4(-0.04256893, -0.07616671, -0.37889892, 0.27856478) * inp_0_1_1;
+    result0 += V4(-0.20398517, -0.12900643, 0.113083735, 0.11175711) * inp_0_2_1;
+    result0 += V4(0.009553091, 0.13118562, -0.031063978, 0.09478131) * inp_0_0_2;
+    result0 += V4(0.066157505, -0.114692695, 0.22418123, -0.009412468) * inp_0_1_2;
+    result0 += V4(0.15508306, 0.011386595, 0.014014352, 0.09318008) * inp_0_2_2;
+    result1 += V4(0.08046117, -0.07086712, -0.102300294, 0.014950261) * inp_0_0_0;
+    result1 += V4(-0.06476857, -0.014190924, -0.017589286, -0.19119741) * inp_0_1_0;
+    result1 += V4(0.05054515, 0.115604624, 0.06517106, 0.13799176) * inp_0_2_0;
+    result1 += V4(-0.045681432, 0.08269155, 0.10319298, -0.026858954) * inp_0_0_1;
+    result1 += V4(0.11229104, -0.17059296, 0.13794285, 0.18026339) * inp_0_1_1;
+    result1 += V4(-0.1267971, 0.23877597, -0.18725446, -0.12132741) * inp_0_2_1;
+    result1 += V4(0.05785694, -0.015154775, 0.026422592, 0.002328838) * inp_0_0_2;
+    result1 += V4(0.07150728, -0.22784448, -0.12155527, 0.027110105) * inp_0_1_2;
+    result1 += V4(-0.08247087, 0.06362491, 0.08973536, -0.02196324) * inp_0_2_2;
+    result2 += V4(-0.06092033, 0.1256232, -0.11233013, -0.061837807) * inp_0_0_0;
+    result2 += V4(0.08898802, -0.028417582, 0.15791786, -0.01610648) * inp_0_1_0;
+    result2 += V4(0.06330266, -0.009340407, 0.017859828, -0.007937439) * inp_0_2_0;
+    result2 += V4(-0.17722517, 0.31189576, 0.32109433, 0.18112311) * inp_0_0_1;
+    result2 += V4(-0.2903746, -0.72364086, -0.3329427, -0.08360631) * inp_0_1_1;
+    result2 += V4(0.14228302, 0.11720193, -0.056604996, -0.027815754) * inp_0_2_1;
+    result2 += V4(0.035853237, 0.118430145, -0.12544365, -0.02719196) * inp_0_0_2;
+    result2 += V4(0.20537417, 0.07353585, 0.10881828, 0.1451791) * inp_0_1_2;
+    result2 += V4(-0.1517126, -0.010349405, 0.018765846, -0.09707698) * inp_0_2_2;
+    result3 += V4(0.052764144, -0.10130216, 0.22795214, -0.09385554) * inp_0_0_0;
+    result3 += V4(-0.16102873, 0.18050277, 0.36273104, 0.1743911) * inp_0_1_0;
+    result3 += V4(0.008320275, -0.031096114, 0.06665433, 0.047147725) * inp_0_2_0;
+    result3 += V4(0.039706435, -0.0059984834, 0.026533028, -0.19475575) * inp_0_0_1;
+    result3 += V4(0.017116806, -0.1657458, -0.4245533, 0.011194904) * inp_0_1_1;
+    result3 += V4(0.03566397, 0.1254953, -0.16895337, 0.20406392) * inp_0_2_1;
+    result3 += V4(-0.0622524, 0.11329407, -0.052762877, -0.081980705) * inp_0_0_2;
+    result3 += V4(0.08946176, -0.05226282, -0.15308078, -0.0015630769) * inp_0_1_2;
+    result3 += V4(-0.018317576, -0.06487258, -0.012865839, 0.13352033) * inp_0_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(2, 2);
+    imageStore(out_image, output_base + ivec2(0, 0), result0);
+    imageStore(out_image, output_base + ivec2(1, 0), result1);
+    imageStore(out_image, output_base + ivec2(0, 1), result2);
+    imageStore(out_image, output_base + ivec2(1, 1), result3);
+}
+
+//!DESC ArtCNN C4F16 (Conv2D-1-ReLU)
+//!COMPUTE 24 32 12 16
+//!HOOK LUMA
+//!BIND conv2d
+//!SAVE conv2d_1
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared V4 inp[4][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(2, 2);
+            inp[0][y][x] = V4(conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(0, 0), 0));
+            inp[1][y][x] = V4(conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(1, 0), 0));
+            inp[2][y][x] = V4(conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(0, 1), 0));
+            inp[3][y][x] = V4(conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(1, 1), 0));
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(0.0035388642, 0.012181487, 0.06403471, 0.015263772);
+    V4 result1 = V4(0.048399653, -0.0074684187, -0.0068150507, 0.016319986);
+    V4 result2 = V4(0.015551343, 0.028928788, 0.0074838563, 0.012831508);
+    V4 result3 = V4(0.015546932, 0.0018076884, 0.003934822, -0.027352111);
+    const V4 inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.08193566, 0.39840552, -0.05933193, 0.029763913, 0.120781906, 0.13874644, 0.06285476, -0.031514462, -0.33653876, 0.23761259, -0.07119319, -0.08926567, 0.00014508692, -0.062654756, -0.13101529, 0.029373677) * inp_0_0_0;
+    result0 += M4(-0.2686895, 0.10908275, 0.024864523, 0.028138349, 0.63595426, 0.20497061, -0.0053157317, 0.09559526, -0.6010695, -0.52804697, -0.08165241, -0.07418531, -0.36249816, 0.09965129, 0.043142296, 0.11102198) * inp_0_1_0;
+    result0 += M4(0.32003805, -0.06369186, 0.110159315, -0.010411652, 0.14303263, -0.18286166, 0.17141442, -0.0774708, -0.2750923, 0.048123654, -0.042993017, 0.055669174, -0.08664134, -0.014772742, -0.09638268, -0.060853086) * inp_0_2_0;
+    result0 += M4(-0.18638985, -0.10025375, -0.01221694, -0.18347955, -0.22381034, -0.15570909, 0.22322272, -0.18700717, 0.23769893, 0.14806393, -0.008849564, 0.0136317285, 0.03139464, 0.08378959, -0.012119499, 0.026419694) * inp_0_0_1;
+    result0 += M4(-0.09444148, -0.16680825, -0.04191063, -0.11433058, -0.46190983, 0.24968515, 0.09260946, -0.039239544, -0.48942524, 0.65290695, 0.026454417, -0.3996515, 0.035578046, 0.03752698, 0.11413368, 0.12726994) * inp_0_1_1;
+    result0 += M4(-0.3939464, 0.011404807, -0.08643197, -0.07001899, -0.4240259, -0.11423647, -0.06039618, -0.045650464, 0.18176849, 0.118614994, 0.07916771, -0.14000084, -0.04808409, 0.06989854, 0.06425597, 0.038330052) * inp_0_2_1;
+    result0 += M4(0.088639356, 0.063344724, -0.0034504097, 0.2238218, -0.07661125, -0.10738507, -0.0092966715, 0.3010383, 0.31496724, -0.1979007, 0.05447602, -0.10734698, -0.053885452, -0.05719943, -0.113555916, -0.021155154) * inp_0_0_2;
+    result0 += M4(0.015520851, 0.026369756, -0.04167262, 0.141523, 0.073253386, 0.084800765, -0.0676251, 0.5053454, 0.28553674, -0.15500426, -0.24915896, 0.9031177, -0.0045735966, -0.039383005, -0.060552903, 0.024590101) * inp_0_1_2;
+    result0 += M4(-0.21189246, -0.050623517, 0.013824571, 0.054410357, 0.18887533, -0.2435286, -0.11421549, -0.16462444, 0.0728174, -0.09657451, 0.07730208, -0.07939918, 0.034992587, -0.07169108, 0.04370187, -0.0785741) * inp_0_2_2;
+    result1 += M4(-0.08724563, -0.029360695, 0.065424606, 0.18016396, -0.066029646, 0.009851433, 0.044099204, 0.062524706, 0.075378865, -0.04025694, -0.00035143772, 0.02216928, 0.07692978, -0.07277084, -0.061999667, -0.12335496) * inp_0_0_0;
+    result1 += M4(0.15146391, -0.045693725, 0.08794338, -0.07766357, -0.13882384, 0.11807377, 0.16390486, 0.060984742, -0.050909836, 0.011076402, -0.0069654104, -0.008235624, 0.13997374, -0.055829335, -0.11395829, -0.045706417) * inp_0_1_0;
+    result1 += M4(0.11037505, 0.037779838, 0.041720603, -0.11670487, -0.10206224, 0.29574063, -0.017590221, -0.029810347, 0.08654991, 0.11194881, -0.09588386, 0.11034557, -0.11284499, -0.038090393, -0.060732067, 0.15201814) * inp_0_2_0;
+    result1 += M4(-0.02798946, 0.2645396, -0.05080384, 0.39022708, -0.07972038, -0.03486675, 0.1624059, 0.1826741, -0.0305445, 0.3158071, 0.0032137304, 0.06960887, 0.061508473, -0.060662374, -0.03728802, -0.10974534) * inp_0_0_1;
+    result1 += M4(0.13413881, -0.19690159, 0.25165883, -0.025285713, 0.19857527, -0.2321096, -0.056400586, -0.11435613, -0.1891792, 0.15364274, 0.95750797, -0.031228404, 0.17185828, 0.072887875, -0.11088333, -0.08581528) * inp_0_1_1;
+    result1 += M4(0.09028881, -0.1780539, -0.04785461, -0.09430586, -0.044199556, -0.17495096, 0.2255327, -0.04418362, 0.42351684, -0.17086548, 0.108544886, 0.063870065, -0.20677198, 0.0918337, -0.031405777, 0.026987633) * inp_0_2_1;
+    result1 += M4(0.03143219, -0.06746378, -0.077566706, -0.19247384, 0.16452655, -0.5051362, -0.16162011, -0.08145442, 0.05511902, 0.030584775, -0.071060166, 0.25326735, -0.016743116, -0.0618647, 0.1214063, -0.04310255) * inp_0_0_2;
+    result1 += M4(0.13270794, -0.12859413, -0.13721833, -0.011795724, 0.11956431, 0.026687238, -0.52203315, -0.317287, -0.012819699, -0.45424682, -0.681156, -0.18422177, 0.07963337, 0.04038403, 0.086956374, 0.0706985) * inp_0_1_2;
+    result1 += M4(0.2106671, -0.09430158, -0.077296756, 0.001207568, -0.019188594, -0.011531864, -0.046601746, -0.057146672, 0.0503799, -0.118843146, -0.124916956, -0.08522102, -0.14284284, -0.1193746, 0.06719082, 0.09910482) * inp_0_2_2;
+    result2 += M4(-0.2244822, -0.082729764, -0.44512755, -0.77702785, 0.070779085, -0.06795795, 0.048184644, -0.41027415, -0.21277706, -0.20790118, 0.36475337, -0.31860444, 0.014606301, -0.08359864, 0.03596085, 0.0350377) * inp_0_0_0;
+    result2 += M4(0.09447366, 0.12554698, 0.052572437, 0.004993876, 0.015338761, 0.008580391, 0.024699932, -0.18695894, 0.12486596, 0.16261359, 0.05223534, -0.49886906, 0.058645505, 0.11000217, -0.052211735, -0.10267668) * inp_0_1_0;
+    result2 += M4(0.09253685, 0.32692894, -0.11326509, -0.2243793, 0.055343658, 0.062875904, 0.1316403, -0.37698555, -0.06615555, 0.2947396, -0.30346048, -0.20655632, -0.052567784, -0.17170146, -0.10338503, -0.028746855) * inp_0_2_0;
+    result2 += M4(-0.12259729, -0.119727425, 0.593932, -0.10741678, -0.0150476275, -0.15803762, 0.43156016, -0.09719216, -0.07408, -0.12842028, -0.47880188, 0.41297135, 0.07315841, 0.08734928, -0.031542793, 0.0862864) * inp_0_0_1;
+    result2 += M4(-0.14790195, 0.028560948, 0.14077131, 0.15227696, -0.11203044, 0.1193981, 0.16548304, 0.07721256, -0.48270524, -0.14609018, 0.13051052, 0.16035795, 0.22310275, 0.08613812, 0.12101891, 0.0693605) * inp_0_1_1;
+    result2 += M4(-0.17909749, -0.024392027, 0.2227383, -0.057302292, -0.05009124, 0.30629346, -0.0658257, 0.10691373, -0.09005195, 0.26912916, -0.02555377, 0.18611579, 0.09474404, -0.046735127, 0.08628372, 0.14976539) * inp_0_2_1;
+    result2 += M4(-0.12682188, -0.033667836, -0.21387348, 0.11724357, 0.11241762, -0.10776379, -0.45622072, 0.36206225, 0.034357004, 0.0274606, 0.53226703, -0.054120746, -0.07173099, -0.019781826, -0.0004506044, -0.090236515) * inp_0_0_2;
+    result2 += M4(0.10396443, -0.05090273, 0.030880392, 0.13643251, 0.4523865, 0.081858695, -0.08280347, 0.18518096, 0.56079537, 0.007042201, -0.012337641, 0.0017952896, -0.19653215, 0.10902694, -0.0235898, -0.15462936) * inp_0_1_2;
+    result2 += M4(0.011347261, 0.16956125, -0.07598024, -0.010642945, -0.06959051, 0.097124174, -0.10528735, 0.023413276, 0.011072511, -0.11380183, -0.1546189, -0.018206634, -0.072076365, -0.09334556, -0.03711523, -0.061668754) * inp_0_2_2;
+    result3 += M4(0.20372537, 0.14578828, 0.20127167, -0.16066748, 0.09756872, -0.10025203, 0.18399055, 0.057970647, 0.03679455, -0.13061528, -0.13194819, -0.017791305, -0.027707439, -0.037850592, -0.0058791186, 0.15898317) * inp_0_0_0;
+    result3 += M4(-0.13326374, -0.048175838, -0.1211976, -0.047573894, 0.029398272, 0.038163513, 0.06364081, 0.09756068, 0.112353444, -0.06523655, -0.3399193, 0.007071915, -0.0023307495, 0.06515439, -0.008210844, -0.048217848) * inp_0_1_0;
+    result3 += M4(-0.21247563, 0.08523739, 0.04721741, 0.06442855, -0.051469017, -0.092593156, 0.047065668, 0.02163933, -0.20487121, -0.2948929, 0.14564759, 0.072847456, 0.009143655, 0.061654102, -0.008843048, -0.095890515) * inp_0_2_0;
+    result3 += M4(0.22976227, -0.0034405778, -0.33477315, 0.12545134, 0.17131741, -0.11558586, 0.03167751, 0.14242904, 0.1061916, -0.18220623, 0.07726241, -0.48172006, -0.14746118, -0.11912247, 0.030638449, 0.10207886) * inp_0_0_1;
+    result3 += M4(-0.06655945, -0.019838296, -0.038446557, -0.047108516, -0.30915856, 0.07429464, -0.20438327, 0.14802341, 0.47137445, 0.024445575, 0.42510328, 0.242163, -0.021400312, 0.107167594, -0.056022163, 0.020425789) * inp_0_1_1;
+    result3 += M4(-0.0074782637, 0.054402016, -0.121972315, 0.041444067, -0.35059676, -0.15080321, -0.29118222, -0.016145391, -0.3576716, -0.3522069, 0.043113176, 0.010357731, 0.14414723, -0.113717005, -0.09415485, -0.028949017) * inp_0_2_1;
+    result3 += M4(0.03853427, 0.03176998, -0.07919849, 0.018467484, 0.03600878, 0.56193393, 0.13832507, 0.07699603, -0.15650001, -0.07601528, 0.16394944, -0.026312442, -0.07145015, -0.036025092, -0.04234946, 0.041831832) * inp_0_0_2;
+    result3 += M4(-0.016900353, -0.28659436, 0.011943033, -0.07257182, 0.014030349, 0.035322875, -0.5988642, -0.14678574, -0.0044690417, 0.8888096, -0.23830332, 0.10747964, 0.02044547, 0.1279399, 0.0006579104, -0.011562968) * inp_0_1_2;
+    result3 += M4(-0.089198224, 0.16423313, -0.29691276, 0.07104331, 0.13190354, 0.0776772, 0.08241301, -0.14865209, -0.08948346, 0.1620836, -0.32379845, 0.0013747211, 0.04707559, 0.0037285136, -0.015344385, -0.014232466) * inp_0_2_2;
+    const V4 inp_1_0_0 = inp[1][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_1_1_0 = inp[1][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_1_2_0 = inp[1][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_1_0_1 = inp[1][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_1_1_1 = inp[1][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_1_2_1 = inp[1][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_1_0_2 = inp[1][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_1_1_2 = inp[1][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_1_2_2 = inp[1][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.85313725, -0.02435101, -0.06857936, 0.04679383, -0.2585699, 0.081624314, 0.24544875, -0.027587967, -0.7746935, 0.5622293, -0.09342312, -0.03688094, -0.34380323, 0.72687024, -0.048763245, -0.003689941) * inp_1_0_0;
+    result0 += M4(-0.35174468, 0.117986694, 0.08605906, 0.028830849, 0.64237136, -0.3769583, -0.024089484, -0.23862994, 0.8207976, -0.092174746, 0.04297148, -0.051756054, -0.29739568, -0.11195339, -0.14723086, 0.03295132) * inp_1_1_0;
+    result0 += M4(0.2954745, 0.21712531, -0.067807004, 0.029517183, 0.16259618, 0.014441043, 0.0127598, 0.029936556, -0.4073981, -0.48001292, 0.10198077, 0.17044066, 0.058579385, -0.16940872, -0.22117646, 0.0061707636) * inp_1_2_0;
+    result0 += M4(-0.37001958, -0.071665555, 0.10686925, -0.10744776, -0.11030434, -0.016945168, -0.14443113, 0.039766748, -0.041175894, -0.31643036, -0.009723037, 0.11083293, -0.35056636, 0.50091743, 0.21538898, 0.13894936) * inp_1_0_1;
+    result0 += M4(0.18551482, -0.38274184, 0.1090545, 0.09133414, -0.100317314, 0.26533842, 0.028536757, 0.07844555, 0.006583591, 0.27766275, 0.1254183, -0.0061147013, 0.8617392, -0.7546585, -0.23212102, 0.2814898) * inp_1_1_1;
+    result0 += M4(-0.17533015, 0.056518923, -0.11886858, -0.17416163, -0.21810603, -0.041996296, -0.13190891, 0.10978519, -0.13276191, 0.29193908, -0.10255887, -0.15144268, 0.39411002, 0.5364633, -0.07876772, 0.12273716) * inp_1_2_1;
+    result0 += M4(0.025226103, 0.14986138, -0.05295039, 0.12537077, 0.10823799, -0.15962936, -0.04351816, 0.06994498, 0.3133468, 0.14449136, -0.20122978, -0.04178362, -0.025069045, 0.052850995, -0.31893167, 0.31568733) * inp_1_0_2;
+    result0 += M4(0.10307432, -0.03794696, 0.11638587, -0.15721007, 0.0520565, -0.013159431, 0.0033045416, 0.16645943, -0.04602354, 0.07579619, 0.119559675, 0.10222658, -0.076188296, -0.03417925, 0.35578036, -0.90802264) * inp_1_1_2;
+    result0 += M4(-0.13523121, 0.14683475, -0.24159884, 0.011003018, 0.15668543, -0.012923501, -0.049195066, -0.15511718, 0.21970461, -0.40896636, 0.14699629, -0.10037102, -0.011684425, -0.44974482, 0.075924896, -0.13819264) * inp_1_2_2;
+    result1 += M4(-0.32133275, -0.1632966, 0.016118964, -0.004102593, 0.32084933, 0.41906273, 0.08610651, 0.17084497, 0.13008702, 0.09139067, 0.21345861, -0.12968206, 0.008954712, -0.07455759, -0.25342295, -0.13596231) * inp_1_0_0;
+    result1 += M4(0.110927545, 0.026440676, -0.057138063, -0.026707454, -0.23099862, 0.10929439, 0.18417938, -0.08928301, 0.10867742, -0.062411074, 0.17694812, 0.27520618, 0.14665566, -0.19123065, -0.0028814063, 0.020384334) * inp_1_1_0;
+    result1 += M4(0.13942137, 0.0722548, 0.085695975, -0.0482584, -0.058018155, -0.06788848, 0.12553318, -0.017362285, -0.28463066, 0.2797977, -0.1744807, 0.07061992, 0.19873491, -0.16651899, -0.06323969, -0.02578639) * inp_1_2_0;
+    result1 += M4(-0.025543625, -0.61818314, 0.05540194, -0.36864513, 0.13506746, 0.45087427, 0.02561734, 0.4824854, -0.12235725, -0.13946341, -0.06030317, 0.14183283, -0.25570124, -0.47644913, -0.019941723, -0.45477942) * inp_1_0_1;
+    result1 += M4(0.3645578, 0.068593346, -0.1665043, 0.16704038, -0.2967851, 0.026300274, -0.13397226, -0.32232535, 0.13193616, -0.22311744, -0.41460353, -0.28414023, 0.4073843, 0.07373801, -0.22364068, 0.12431164) * inp_1_1_1;
+    result1 += M4(0.25017032, 0.070454225, 0.13813335, 0.019375844, -0.096448295, 0.072787635, 0.0041182754, -0.15815192, -0.2322587, -0.19746271, 0.13508892, 0.14120723, 0.11005683, 0.08688148, -0.15526778, -0.075340524) * inp_1_2_1;
+    result1 += M4(-0.14920484, -0.48791856, -0.023223, -0.3027848, 0.3378221, 0.4793663, -0.14946601, 0.9567044, -0.18527344, -0.119982645, -0.08596696, -0.17026097, 0.23330817, 0.036837753, -0.08102003, 0.29802063) * inp_1_0_2;
+    result1 += M4(0.10104728, 0.017842278, 0.20009801, 0.2362712, -0.16312838, -0.04045318, -0.3592395, -0.20366094, 0.2688829, 0.30382335, 0.08821922, -0.27768466, -0.07204707, 0.67338127, 0.9684179, 0.26206905) * inp_1_1_2;
+    result1 += M4(0.20085827, -0.1115579, -0.20676771, -0.14104019, -0.25027877, 0.13877366, -0.032097857, 0.011562554, -0.06354945, 0.1315248, 0.17668413, 0.061860748, -0.24132724, -0.11776977, 0.18664834, 0.05808953) * inp_1_2_2;
+    result2 += M4(-0.072219275, 0.024704212, 0.6167852, -0.5133586, 0.23397118, 0.12476223, -0.24312721, 0.7445347, -0.19348057, -0.09359127, -0.8927323, -0.27338013, -0.08031656, -0.08860313, 0.32231623, -0.64860487) * inp_1_0_0;
+    result2 += M4(-0.045371484, 0.12290978, 0.19355193, -0.03915953, -0.10403266, -0.26496485, 0.008814081, -0.16285874, -0.18879507, 0.1972924, 0.12899448, 0.15576236, -0.21710408, -0.008091758, 0.0434765, -0.1066743) * inp_1_1_0;
+    result2 += M4(-0.002016541, -0.0006886421, 0.33393008, -0.039007384, 0.020184148, -0.0028074265, 0.13437714, 0.09344798, 0.20083073, -0.29304448, -0.07516481, 0.16750409, 0.067934446, 0.062371586, -0.09625756, 0.63305384) * inp_1_2_0;
+    result2 += M4(-0.38875118, -0.0530316, -0.2627638, -0.37096834, 0.28227875, 0.057058726, -0.0007648176, 0.50170916, -0.014582225, -0.08303465, 1.2882401, -0.14439599, -0.5612461, -0.12507576, 0.7443172, 0.2275837) * inp_1_0_1;
+    result2 += M4(-0.06241773, 0.23984735, -0.38247794, -0.193146, -0.023529753, -0.26548344, -0.0008831312, 0.054739162, 0.50808966, 0.04970531, 0.28555724, -0.07511468, 0.21564315, 0.14087324, -0.31117678, -0.52685535) * inp_1_1_1;
+    result2 += M4(-0.067698725, -0.12012657, -0.18702506, 0.012525038, 0.11423368, 0.19669291, 0.0687259, -0.08449188, 0.114131555, 0.08787378, 0.027727695, -0.08600934, -0.1309175, 0.026612828, -0.078773305, 0.4300998) * inp_1_2_1;
+    result2 += M4(-0.07888591, -0.19316435, 0.07030573, -0.23898849, 0.30641487, -0.050587706, -0.067026295, 0.50440204, -0.080069296, -0.09858528, -1.2006693, 0.22419576, 0.69720376, -0.4077811, -0.82145584, -0.3318518) * inp_1_0_2;
+    result2 += M4(0.253429, 0.034562856, -0.043068126, 0.15730365, 0.18888126, -0.21013, -0.13781698, 0.21707365, -0.19726713, 0.027488727, 0.18039607, 0.11479809, -0.41453183, 0.31391656, 0.0070650936, 0.076380774) * inp_1_1_2;
+    result2 += M4(0.003429857, -0.018602068, -0.066684365, 0.11482386, -0.036528666, -0.029451601, -0.052084677, -0.035276096, -0.18110622, 0.20486076, 0.20484242, -0.0025528024, -0.19367853, 0.24121977, 0.025350042, 0.10913147) * inp_1_2_2;
+    result3 += M4(-0.0023735664, 0.15035935, 0.12993571, 0.20475487, 0.0019596012, -0.09204715, -0.13434508, -0.2821397, -0.05906947, 0.21287656, 0.30251858, -0.05017008, 0.03126201, 0.002017435, -0.50526565, 0.17320465) * inp_1_0_0;
+    result3 += M4(0.099262066, 0.12742217, -0.16422229, 0.03186198, 0.12362506, -0.14565836, -0.01895703, 0.17308953, 0.18997124, -0.008680871, 0.5007363, -0.06796606, 0.11387236, 0.0110532595, 0.027245427, -0.02858506) * inp_1_1_0;
+    result3 += M4(-0.1043227, -0.009697204, -0.14678726, 0.025163496, -0.195235, -0.03975564, 0.020124005, 0.036363356, 0.2044253, -0.08100828, -0.18540438, 0.024970459, -0.06662393, -0.24664907, 0.1844767, 0.039760955) * inp_1_2_0;
+    result3 += M4(0.03556496, 0.40731633, -0.009378648, 0.35368907, 0.054531943, -0.25538638, 0.23750697, -0.7583463, 0.19742353, -0.098816276, -0.41828468, 0.54874414, -0.07079365, 0.020870816, -0.64631456, 0.61903435) * inp_1_0_1;
+    result3 += M4(-0.3990005, 0.00885162, -0.3252981, -0.072892606, 0.5868726, 0.062424455, 0.12871675, 0.32273144, -0.5357227, 0.08173042, -0.20361531, -0.15989196, -0.7643352, -0.024472103, -0.46516174, -0.58503497) * inp_1_1_1;
+    result3 += M4(0.1232718, 0.06953096, 0.17959209, 0.023106743, -0.18714033, -0.09933013, -0.032718066, 0.070490085, 0.00089770433, -0.053541496, -0.09406766, -0.0057063233, 0.38167843, -0.14396475, 0.5196705, -0.16198893) * inp_1_2_1;
+    result3 += M4(0.0140656475, 0.21922494, -0.056840483, -0.07001231, -0.120163955, -0.22476105, 0.072396405, -0.06738373, -0.09434732, 0.123775706, 0.09688478, -0.159715, 0.0009263281, 0.38566205, 0.1203647, -0.082159035) * inp_1_0_2;
+    result3 += M4(-0.058063142, -0.13751893, -0.012188545, -0.10500652, 0.17686076, 0.042373944, -0.23056524, 0.10845812, -0.019570937, -0.19659866, -0.14402579, -0.13492614, 0.26653746, -0.038438268, 0.6654084, 0.13422534) * inp_1_1_2;
+    result3 += M4(0.051074985, 0.01658446, 0.27970675, 0.06717866, -0.029654497, -0.041104205, -0.031459272, 0.02453557, 0.14207277, 0.118784904, 0.08530623, 0.045611463, -0.036815416, 0.44440648, 0.41889176, 0.040619373) * inp_1_2_2;
+    const V4 inp_2_0_0 = inp[2][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_2_1_0 = inp[2][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_2_2_0 = inp[2][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_2_0_1 = inp[2][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_2_1_1 = inp[2][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_2_2_1 = inp[2][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_2_0_2 = inp[2][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_2_1_2 = inp[2][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_2_2_2 = inp[2][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.041046668, -0.08714282, -0.073594816, 0.010970952, -0.1882758, 0.27579176, 0.03536449, -0.08542214, 0.3048594, 0.4530526, 0.0013206154, -0.028139513, 0.8478168, 0.23004742, 0.0076424624, -0.005963699) * inp_2_0_0;
+    result0 += M4(-0.675687, -0.18131071, -0.11496222, 0.04182087, -0.031031555, -0.46466836, -0.06559829, -0.03957504, 0.044670437, -0.38225058, 0.06304581, 0.040416148, -1.1025981, -0.18210213, 0.047893796, 0.09789689) * inp_2_1_0;
+    result0 += M4(-0.25182498, 0.11422446, 0.11699884, 0.001959186, -0.18557777, 0.25785574, 0.025503788, -0.026508162, -0.70701927, -0.19959773, -0.16261607, 0.044826515, 0.4344687, 0.07016805, 0.06883519, 0.01511665) * inp_2_2_0;
+    result0 += M4(0.066674605, 0.19236362, -0.0785282, -0.05095323, 0.18426083, -0.029129753, -0.10607958, -0.026322767, 0.08938068, -0.46208933, 0.15560026, -0.15441328, -0.20653039, -0.031048529, 0.18270804, -0.052175336) * inp_2_0_1;
+    result0 += M4(-0.17021075, 0.44645318, 0.064337924, -0.35476676, -0.06049966, 0.14457396, 0.23315272, -0.61046785, -0.16183764, 0.7003692, 0.15736891, -0.4137998, 0.23982742, 0.24342622, -0.20881954, -0.21306111) * inp_2_1_1;
+    result0 += M4(-0.12433247, 0.17513616, 0.088211484, -0.034301586, 0.17206079, -0.12319476, -0.0711395, -0.09247507, 0.017651413, -0.17906149, -0.119941995, 0.22451276, -0.047592435, 0.09213579, -0.062360976, -0.013997644) * inp_2_2_1;
+    result0 += M4(0.18996708, 0.01084998, -0.26635185, 0.122841895, 0.010606524, -0.027477054, 0.019549975, 0.03288411, -0.012691764, 0.051538102, -0.046197236, 0.06947832, -0.11301016, 0.09755053, -0.07446157, 0.1486752) * inp_2_0_2;
+    result0 += M4(-0.36824858, 0.05843571, -0.2618618, 0.7284761, -0.21758777, 0.15616763, 0.1021092, 0.39711222, 0.033237204, 0.023642745, -0.21918292, 0.5568767, 0.13701046, -0.25721508, 0.082974575, 0.0041465224) * inp_2_1_2;
+    result0 += M4(0.09509355, -0.15123545, -0.034223463, -0.04543954, -0.079144716, 0.09071367, 0.09338266, 0.17455119, 0.1773881, -0.053871572, 0.037042413, -0.17526062, -0.070509546, -0.19783144, 0.011318544, -0.026450291) * inp_2_2_2;
+    result1 += M4(-0.061877683, -0.12305839, -0.20263477, -0.11488986, 0.24543491, 0.32654366, 0.10685588, 0.11506586, -0.10795856, 0.03018991, 0.059933174, 0.0853006, -0.20264159, -0.043828856, -0.20878649, 0.14681698) * inp_2_0_0;
+    result1 += M4(-0.099625036, 0.20434903, 0.07796133, 0.06736927, 0.07125978, 0.05099109, 0.22723898, -0.08742187, 0.11490085, -0.04678864, -0.13050777, -0.08809224, 0.10186953, 0.16114867, -0.1435795, -0.05920464) * inp_2_1_0;
+    result1 += M4(0.07486631, 0.0044751903, -0.093036935, 0.027565863, -0.07470142, 0.17695644, -0.07382289, -0.044591907, -0.21034206, -0.25844106, 0.18035167, 0.059543654, -0.06836321, -0.14411914, 0.1548659, -0.03892513) * inp_2_2_0;
+    result1 += M4(0.117224984, 0.17542, -0.00016663033, -0.20314355, 0.22289772, 0.30088758, -0.032968026, -0.15414216, -0.140072, 0.14610891, 0.03125237, 0.3250524, 0.03702276, 0.10557298, 0.08998342, -0.43446854) * inp_2_0_1;
+    result1 += M4(-0.10302777, 0.4501756, 0.8351375, -0.017320178, -0.14834926, -0.13270089, 0.9023029, -0.0824228, 0.09006571, 0.11064118, 0.35334682, -0.30232978, 0.12792541, -0.0071462905, 0.4237898, 0.38528624) * inp_2_1_1;
+    result1 += M4(0.36576793, -0.050644517, 0.04195809, 0.108811006, -0.33933258, -0.048364114, 0.15662737, -0.09251479, -0.20477468, 0.2541265, 0.17623655, 0.20086327, -0.111452036, -0.09789033, -0.15870745, 0.027849512) * inp_2_2_1;
+    result1 += M4(0.20742778, -0.14416832, -0.13775797, 0.58929, 0.16418126, 0.49148947, -0.18096113, 0.68119305, -0.2531042, -0.17075492, -0.12018323, 0.12608007, 0.021732088, -0.37607798, 0.0010915091, 0.001743941) * inp_2_0_2;
+    result1 += M4(-0.15006953, -0.28072268, -0.44455764, 0.027220342, 0.08871589, -0.19202746, -0.5691258, -0.22697172, 0.5984513, -0.021040866, -0.5640603, -0.69894254, 0.10230523, 0.37776676, -0.16448745, -0.34962857) * inp_2_1_2;
+    result1 += M4(0.28793243, -0.27053738, 0.037647776, 0.10638764, -0.29987827, -0.10918723, -0.15849937, 0.032926988, -0.276323, -0.30320406, -0.06410051, 0.079027995, -0.1144192, 0.0686072, 0.13253035, 0.16962466) * inp_2_2_2;
+    result2 += M4(-0.104575686, -0.04030638, 0.38205162, -0.1646444, 0.0070794793, 0.086107545, 0.09008801, -0.26022068, -0.08264631, 0.0025685597, 0.45367503, 0.036392443, -0.05385623, 0.0043640602, 0.88977754, -0.6094777) * inp_2_0_0;
+    result2 += M4(0.17220014, -0.104757294, 0.28872848, -0.9140526, 0.07250322, -0.03486389, 0.0519809, -0.28910607, 0.13334726, -0.18156597, -0.48792294, 0.45706385, 0.114385955, 0.06414442, -0.40856388, 0.26286653) * inp_2_1_0;
+    result2 += M4(0.06838794, 0.0037464432, -0.25175664, -0.10634569, -0.07736329, 0.04136653, -0.09635174, 0.042798392, -0.089459404, 0.1431562, -0.35529405, -0.58673966, -0.009117467, -0.08846847, -0.13101909, -0.0941622) * inp_2_2_0;
+    result2 += M4(0.014403663, -0.09284215, -0.22324999, 0.5977427, -0.13145088, 0.045327898, -0.2159109, 0.58904, -0.14557627, 0.047140498, 0.37750348, 0.04514063, -0.07165266, 0.00403441, -0.20610464, -0.22565311) * inp_2_0_1;
+    result2 += M4(-0.34951925, -0.20195192, 0.052249074, 0.004859058, -0.4837092, -0.56432015, -0.14240249, -0.089294374, -0.32763055, -0.6932184, 0.18841206, -0.10697703, -0.12905538, -0.012168624, 0.33363688, -0.23945247) * inp_2_1_1;
+    result2 += M4(-0.19418816, -0.07137613, 0.016112942, -0.06583376, 0.010781973, 0.64119726, 0.2163896, 0.053818654, 0.19992511, 1.0749966, 0.37210134, -0.114605546, 0.12615307, 0.045438178, -0.09376032, 0.095737554) * inp_2_2_1;
+    result2 += M4(0.1762724, -0.12271588, 0.32391888, 0.05773013, 0.24969184, 0.04550068, 0.14141926, 0.3324033, 0.10539948, -0.22236584, 0.063619636, 0.37273255, 0.17779888, -0.049786404, -0.2504475, 0.6257438) * inp_2_0_2;
+    result2 += M4(0.20685196, -0.0106152035, -0.16097048, -0.011148921, 0.29720846, -0.2017546, -0.055421192, 0.14278509, 0.4991777, 0.1290137, -0.6009226, 0.12703991, 0.019506518, -0.09236414, -0.16110387, 0.15518974) * inp_2_1_2;
+    result2 += M4(-0.051044676, -0.0802801, -0.16391027, -0.20129019, 0.07025838, -0.08146353, -0.13828063, 0.089377195, -0.26447552, -0.09614584, -0.004125906, -0.071870096, -0.24505717, 0.08601064, -0.007302386, 0.09454271) * inp_2_2_2;
+    result3 += M4(0.08847961, -0.17847943, -0.69526863, -0.10000524, 0.022599213, -0.106843226, -0.32798478, -0.30478817, 0.116008244, 0.037003428, 0.00491019, 0.012982513, 0.14008689, -0.12109373, -0.114603855, 0.044905365) * inp_2_0_0;
+    result3 += M4(0.17639944, -0.044862606, -0.17100137, -0.005114512, 0.2445843, -0.058113806, -0.18633145, 0.22324812, 0.07353126, -0.08040312, 0.46093383, -0.1881027, 0.020793755, 0.05615095, -0.12523803, -0.11003187) * inp_2_1_0;
+    result3 += M4(0.015362869, 0.11070844, 0.18635881, 0.049795542, -0.18239588, -0.06503216, -0.004792109, 0.09085003, -0.24347839, 0.0014260579, -0.35534698, -0.01901228, -0.11597512, -0.14712879, -0.15724897, 0.08272095) * inp_2_2_0;
+    result3 += M4(0.03369274, -0.09148342, -0.11649345, -0.8705563, 0.07332814, -0.07007546, -0.118292294, -0.5086767, -0.09837098, -0.086299285, 0.39339754, -0.34102294, -0.14108673, 0.3166342, -0.09888971, 0.17531094) * inp_2_0_1;
+    result3 += M4(0.44183612, 0.03237536, 0.17856692, 0.11106832, 0.45943972, -0.4042934, 0.42762074, 0.78249615, 0.49094617, 0.08979736, 0.63991433, 1.1504385, -0.19337255, -0.028499793, 0.0188026, 0.13573536) * inp_2_1_1;
+    result3 += M4(-0.07735287, -0.10227065, -0.11877216, 0.12290771, -0.8072676, 0.0721539, -0.1910864, -0.089940324, -0.9754005, 0.3272343, 0.04703304, -0.093180224, -0.30274558, 0.3410099, 0.17829552, -0.1283383) * inp_2_2_1;
+    result3 += M4(-0.014644263, -0.16843987, 0.10283902, -0.23915698, 0.04944409, -0.28421712, 0.029477706, -0.20114663, 0.04234802, -0.10247694, 0.08606297, -0.00060528243, 0.16025454, -0.113197796, 0.32325915, -0.09360282) * inp_2_0_2;
+    result3 += M4(0.15988652, 0.43129408, 0.003102661, 0.13530524, 0.20106629, 0.35276395, -0.2581822, 0.27712944, 0.092174165, 0.5860203, -0.6644479, -0.30149898, 0.28493616, 0.2263659, -0.103455596, -0.13312685) * inp_2_1_2;
+    result3 += M4(0.05288319, 0.076428, -0.18710244, -0.093296796, -0.21877469, -0.15173075, -0.16969322, 0.05675821, 0.34267446, -0.25818372, -0.3879385, 0.057327595, 0.05748257, -0.44461763, 0.24332774, 0.18331102) * inp_2_2_2;
+    const V4 inp_3_0_0 = inp[3][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_3_1_0 = inp[3][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_3_2_0 = inp[3][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_3_0_1 = inp[3][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_3_1_1 = inp[3][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_3_2_1 = inp[3][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_3_0_2 = inp[3][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_3_1_2 = inp[3][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_3_2_2 = inp[3][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.33035442, 0.008719723, 0.09506913, -0.05596779, 0.6257054, -0.4622823, 0.19758332, -0.009717658, 0.11556571, -0.008927558, 0.0506363, 0.011549255, 0.022223158, 0.16494507, -0.023656936, -0.012043801) * inp_3_0_0;
+    result0 += M4(-0.3018259, -0.16688901, -0.08174471, 0.031225208, -0.3682067, 0.33880973, -0.029750831, 0.052449267, 0.24696672, -0.124532506, -0.040378094, -0.02887898, 0.08495422, -0.10733539, 0.033680625, -0.0040187235) * inp_3_1_0;
+    result0 += M4(0.28583634, 0.06151723, -0.056340285, -0.07114769, 0.40981525, -0.027857127, 0.23838963, -0.121739745, -0.07850837, 0.05227717, -0.03982672, 0.015378227, 0.29068476, -0.04168, 0.045381863, -0.00013727625) * inp_3_2_0;
+    result0 += M4(-0.041488778, 0.10742621, 0.037410427, 0.002719236, 0.23568422, -0.2532835, -0.14904994, -0.02132816, -0.26083633, 0.02395297, 0.013597459, -0.022430388, 0.0039781285, -0.052303746, -0.033815533, -0.08052908) * inp_3_0_1;
+    result0 += M4(0.19898818, -0.062810175, -0.0030155992, -0.014311552, -0.44702345, 0.43076748, 0.13032986, 0.04623066, -0.4599223, 0.39305303, 0.076502815, 0.01207224, -0.2322498, 0.07225618, 0.09567222, 0.074906886) * inp_3_1_1;
+    result0 += M4(0.14233728, 0.04341192, -0.14022432, 0.074965544, -0.42312324, -0.21910575, -0.04191498, -0.16155356, 0.016639965, 0.08997261, -0.030961918, 0.14126752, -0.16792814, 0.10337423, 0.07536254, -0.027254093) * inp_3_2_1;
+    result0 += M4(-0.10881682, 0.0070124045, -0.0734743, 0.02380105, -0.08528868, 0.2052196, 0.28235316, -0.09937192, -0.120403625, -0.18133068, -0.11513659, 0.2849305, -0.093126595, 0.09221593, -0.001545093, 0.118906654) * inp_3_0_2;
+    result0 += M4(0.07010447, -0.002349371, 0.07754369, -0.59997034, 0.057434276, -0.013308527, -0.12963523, 0.44178784, 0.29675305, -0.008670963, -0.14948617, 1.4333277, -0.048508614, 0.077688985, -0.03507625, 0.398176) * inp_3_1_2;
+    result0 += M4(-0.041430607, -0.0056431303, -0.03318371, -0.14079575, 0.08872225, 0.03580239, -0.11937835, -0.055355314, -0.23013176, -0.011193484, -0.0024156924, 0.2336995, -0.08273895, 0.021009317, -0.15586923, 0.20260328) * inp_3_2_2;
+    result1 += M4(0.0513188, -0.06831208, 0.071969114, 0.04630944, -0.10447119, 0.057457622, 0.087569036, 0.111861736, -0.110252105, 0.13196746, 0.07982998, 0.07918412, 0.07207178, 0.06784348, 0.06167251, -0.0048216507) * inp_3_0_0;
+    result1 += M4(-0.11775122, -0.068306886, -0.1314514, -0.022869237, 0.00013730286, 0.119652584, 0.08880258, 0.17652866, 0.041738562, -0.20556526, -0.09664171, -0.04788704, -0.25071782, -0.040533535, 0.007784405, 0.062077902) * inp_3_1_0;
+    result1 += M4(-0.16064279, -0.11079397, 0.10935189, -0.012442423, -0.2100082, 0.16263524, 0.03739031, -0.10447196, 0.08221832, -0.081931755, -0.015653074, -0.03437766, 0.22324844, -0.04340437, -0.03868832, -0.07421524) * inp_3_2_0;
+    result1 += M4(-0.0006676013, 0.040496968, -0.029079301, -0.085848354, 0.32673135, 0.02512588, 0.13175364, -0.27145657, -0.29334694, 0.13588892, -0.023815535, 0.2919419, 0.19565086, 0.4451977, 0.008018119, 0.44960222) * inp_3_0_1;
+    result1 += M4(-0.022897674, 0.022049528, 0.063053586, 0.12857682, -0.08483499, -0.03945858, 0.070367396, 0.106271245, 0.0042700917, -0.02905016, -0.12511766, -0.19536735, -0.3540937, 0.019095879, -0.015849894, 0.06366033) * inp_3_1_1;
+    result1 += M4(-0.01652925, -0.042448483, 0.008769335, -0.07717558, -0.052162528, -0.322415, 0.11697755, -0.014363827, 0.037944168, -0.029346848, 0.027509725, -0.08859583, 0.50523734, -0.026561983, 0.052579824, 0.0062967185) * inp_3_2_1;
+    result1 += M4(0.2831015, 0.29757833, 0.05384404, 0.07900192, -0.039041176, 0.29436517, -0.04795067, 0.28521034, -0.00084280485, -0.8624592, -0.2333652, 0.28047234, 0.13323455, 0.13980593, -0.1040817, 0.41841346) * inp_3_0_2;
+    result1 += M4(-0.056748446, 0.22499406, 0.47074968, 0.0529144, -0.18061697, -0.102058284, -0.45679823, -0.30751905, 0.56470495, -0.6227711, -1.0454521, -0.232476, -0.31827578, -0.16248211, -0.13230376, -0.018044606) * inp_3_1_2;
+    result1 += M4(-0.27055663, 0.040104035, 0.14919373, 0.020736083, 0.01568136, 0.009609554, -0.04672135, -0.019085662, 0.061935153, -0.2874959, -0.22337474, -0.06617894, 0.24911705, -0.18539925, -0.10120979, -0.028026477) * inp_3_2_2;
+    result2 += M4(0.024042394, 0.073262535, 0.29006875, 0.14790326, 0.27991506, 0.08672429, 0.63894117, 0.23894568, 0.029150546, -0.003545572, -0.1935614, 0.31723386, -0.026120424, 0.042341888, 0.021989973, 0.39239773) * inp_3_0_0;
+    result2 += M4(0.12542348, -0.12852398, 0.08891283, -0.14603676, -0.13592839, -0.054619603, 0.016557576, -0.5885332, -0.09488814, -0.07046842, 0.068331644, 0.10981448, -0.007638868, -0.13542384, -0.040854737, -0.005702912) * inp_3_1_0;
+    result2 += M4(0.07082901, 0.3306401, 0.14118254, 0.15615349, 0.0026882638, -0.15104243, 0.16891389, -0.18970816, 0.029838756, 0.13553977, 0.0018116818, -0.05020311, 0.08921652, 0.1348939, 0.043923832, -0.12109734) * inp_3_2_0;
+    result2 += M4(-0.034977324, 0.020053409, -0.37609595, -0.054664034, 0.15570554, 0.28191614, -0.6908297, 0.14370124, 0.08973948, -0.14156595, 0.041179802, -0.0043907193, 0.0063222884, 0.08350338, 0.0016131507, -0.056665104) * inp_3_0_1;
+    result2 += M4(-0.10248851, -0.1634687, -0.26851672, -0.46094584, 0.13998966, -0.2924333, 0.07655084, 0.1363661, -0.13416262, 0.08360797, -0.0077458336, 0.052660167, 0.064197175, -0.35289478, -0.004854883, 0.09082584) * inp_3_1_1;
+    result2 += M4(-0.095027156, 0.04068739, 0.03084716, -0.03596515, -0.13508861, 0.04214646, -0.3288225, 0.13073072, 0.1476837, 0.22203143, 0.14448355, -0.24459559, -0.17169268, -0.15294273, -0.10575014, 0.043388218) * inp_3_2_1;
+    result2 += M4(0.029903082, 0.061882522, 0.008157312, 0.36121556, -0.07368661, 0.08575936, 0.35597792, 0.34465766, 0.104644366, -0.11097311, 0.17444994, -0.10731304, 0.1298015, -0.025148133, 0.1390958, 0.045870513) * inp_3_0_2;
+    result2 += M4(-0.368986, -0.10517477, -0.11623787, 0.16291271, 0.27432486, -0.06225037, -0.43164015, -0.07802707, 0.6406274, 0.15081723, 0.038465872, 0.071604036, 0.19591734, -0.15255238, 0.13270366, -0.0070306635) * inp_3_1_2;
+    result2 += M4(-0.43216032, -0.039325733, 0.11141706, 0.12786095, 0.018126328, -0.07048143, 0.16246274, -0.09758973, 0.21826117, -0.11532947, -0.16299699, -0.035572365, 0.13867931, 0.18741262, -0.030538183, -0.04330623) * inp_3_2_2;
+    result3 += M4(-0.016080486, 0.032022443, -0.165704, 0.07246584, -0.08014878, -0.35844275, 0.113061614, 0.065997146, 0.02371046, -0.0008155743, 0.07187625, -0.08876956, -0.021193719, -0.033109672, -0.07381202, -0.1332826) * inp_3_0_0;
+    result3 += M4(0.04180735, -0.10776659, -0.027806621, 0.03553281, -0.023503449, 0.0169977, -0.27451426, 0.13919999, -0.042250317, 0.08521528, 0.17336805, 0.094439976, 0.18615168, 0.0021308872, -0.11744622, -0.0066396925) * inp_3_1_0;
+    result3 += M4(-0.15732574, 0.032522585, -0.09444964, 0.01659268, -0.09113259, 0.1305735, -0.11529496, 0.06343632, -0.046901505, -0.05037784, -0.07369559, -0.003344642, 0.07115879, 0.024641449, -0.08119741, -0.0030102434) * inp_3_2_0;
+    result3 += M4(-0.053414203, 0.29699224, 0.22554293, -0.009535028, -0.034720074, 0.2417781, 0.24099764, -0.4626596, 0.13475932, -0.08492695, 0.015628448, -0.20312022, 0.10430628, -0.012566143, 0.055538982, -0.3632165) * inp_3_0_1;
+    result3 += M4(0.15908659, -0.048262477, -0.03419863, 0.1971502, 0.59373474, 0.040420167, -0.006936596, -0.02301966, 0.11121678, 0.12800483, 0.26782277, 0.22499534, 0.13175733, 0.031205691, -0.024721615, -0.60766846) * inp_3_1_1;
+    result3 += M4(-0.120825715, 0.15550387, 0.2964152, 0.045677517, -0.16462475, 0.082349055, 0.025853585, 0.038958352, -0.3481213, 0.024049724, -0.31659842, 0.16717331, 0.1698046, 0.08965835, 0.26032227, 0.0028352945) * inp_3_2_1;
+    result3 += M4(0.048251737, -0.3381504, -0.06695844, -0.157471, 0.00037351192, -0.23412548, -0.046711236, -0.07236172, 0.006832392, 0.35861197, -0.20628686, -0.060990233, 0.082007684, -0.17143841, -0.121094696, -0.1463941) * inp_3_0_2;
+    result3 += M4(0.09094426, -0.522618, 0.32228535, -0.094180234, -0.119871415, 0.044149384, -0.47617498, 0.009163124, 0.12564674, 0.5748051, -0.43634674, 0.10976416, 0.099546134, 0.0657549, 0.03073671, -0.026292121) * inp_3_1_2;
+    result3 += M4(-0.19512002, -0.29417554, 0.16560094, 0.06612767, 0.061374467, -0.08437194, 0.2300457, 0.13011362, -0.19942062, 0.13436554, -0.27281252, -0.03332893, -0.028906567, 0.13050336, -0.08008115, 0.07068302) * inp_3_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(2, 2);
+    imageStore(out_image, output_base + ivec2(0, 0), max(result0, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 0), max(result1, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(0, 1), max(result2, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 1), max(result3, V4(0.0)));
+}
+
+//!DESC ArtCNN C4F16 (Conv2D-2-ReLU)
+//!COMPUTE 24 32 12 16
+//!HOOK LUMA
+//!BIND conv2d_1
+//!SAVE conv2d_2
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared V4 inp[4][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(2, 2);
+            inp[0][y][x] = V4(conv2d_1_mul * texelFetch(conv2d_1_raw, input_base + ivec2(0, 0), 0));
+            inp[1][y][x] = V4(conv2d_1_mul * texelFetch(conv2d_1_raw, input_base + ivec2(1, 0), 0));
+            inp[2][y][x] = V4(conv2d_1_mul * texelFetch(conv2d_1_raw, input_base + ivec2(0, 1), 0));
+            inp[3][y][x] = V4(conv2d_1_mul * texelFetch(conv2d_1_raw, input_base + ivec2(1, 1), 0));
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(0.007665273, -0.012706782, -0.01845592, 0.026948148);
+    V4 result1 = V4(-0.004221884, 0.016139362, -0.014981546, 0.016426912);
+    V4 result2 = V4(0.023174407, 0.05587216, -0.036808174, -0.002717008);
+    V4 result3 = V4(-0.036521614, -0.027948106, 0.005269135, 0.016757237);
+    const V4 inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.039672762, 0.14756373, -0.08448369, 0.017731339, 0.025569528, -0.040744573, 0.013367848, -0.019573305, -0.16450569, 0.33285397, -0.11215605, -0.028131716, 0.016628815, 0.023166431, -0.00037328724, -0.08177501) * inp_0_0_0;
+    result0 += M4(-0.065025754, -0.104294226, 0.094719954, 0.038185492, -0.09666806, 0.027351536, -0.038861245, 0.004919656, 0.19828482, -0.22604604, 0.024477452, -0.10591664, -0.19293559, 0.4599996, 0.04217503, 0.16875263) * inp_0_1_0;
+    result0 += M4(0.11909007, 0.022196636, 0.034610387, -0.018519526, -0.06364373, -0.008448898, 0.015312234, -0.0006501346, 0.016660782, 0.11387573, -0.049037285, 0.024658464, 0.034969676, 0.10625149, 0.053557772, 0.020835) * inp_0_2_0;
+    result0 += M4(-0.0125005925, -0.30383512, 0.118058, -0.0622122, -0.053739194, 0.02854181, 0.021767799, -0.023679044, 0.1428111, 0.22441542, 0.13784951, 0.055275932, 0.06970613, -0.03743594, -0.049048167, -0.018928634) * inp_0_0_1;
+    result0 += M4(-0.061673142, 0.35783702, -0.2123013, -0.0029690831, -0.028315723, -0.014267534, -0.029230714, 0.033998776, -0.017710077, -0.12725465, 0.055828135, 0.16664071, -0.6307306, 0.087453276, -0.24898805, 0.04119017) * inp_0_1_1;
+    result0 += M4(-0.046845675, -0.034220554, 0.085932806, 0.083577596, -0.014423473, 0.24495147, 0.029078502, 0.05503181, -0.16131906, -0.10079813, 0.042977642, -0.0016745959, -0.65428495, 0.022565061, 0.067007095, 0.03766914) * inp_0_2_1;
+    result0 += M4(0.06490114, 0.2199838, -0.22797251, -0.23349749, -0.010567795, 0.07199016, 0.0155491065, 0.04098838, 0.101175986, 0.12190727, -0.072651304, -0.14695418, 0.090389036, -0.28267708, 0.05694964, -0.012954298) * inp_0_0_2;
+    result0 += M4(0.47807366, -0.030264005, 0.49982014, 0.33034417, 0.11898345, 0.19849163, 0.09678157, -0.08528741, -0.2896773, -0.18903524, -0.19259109, -0.20551237, 0.12084159, 0.02699669, 0.014437785, 0.032559108) * inp_0_1_2;
+    result0 += M4(-0.45953196, -0.099686995, -0.48402756, -0.29487053, 0.048139166, 0.025708836, -0.06933556, -0.0635896, 0.27754197, 0.049773578, 0.12305871, 0.106278256, -0.2843809, 0.073834695, -0.0054634786, 0.007431036) * inp_0_2_2;
+    result1 += M4(0.085994475, -0.1193417, 0.0071456973, -0.0188979, 0.04183363, 0.12310363, 0.05413761, 0.04909667, -0.30297938, 0.013713022, 0.033152174, -0.11379657, -0.18750672, -0.22004475, 0.072046556, 0.35643157) * inp_0_0_0;
+    result1 += M4(-0.044690162, -0.058702532, 0.007017294, -0.041176673, 0.048408784, 0.080121264, 0.14161503, 0.12842357, 0.16440009, -0.21827607, 0.108833574, -0.044027567, -0.7746953, -0.8959941, 0.12757428, -0.1544348) * inp_0_1_0;
+    result1 += M4(0.042872313, 0.14205654, -0.03782293, 0.14235368, 0.130305, 0.009863965, -0.036303528, 0.1701927, -0.032293867, 0.22456177, -0.062228113, 0.2358024, -0.16976565, -0.43414745, -0.21161576, 0.099397495) * inp_0_2_0;
+    result1 += M4(-0.17363705, 0.0061433585, -0.13879266, 0.051511798, -0.022545822, 0.10734877, 0.06815579, -0.027122574, 0.04138703, -0.15504237, 0.16342735, -0.072404325, -0.20245026, -0.052299656, -0.02321829, 0.002982435) * inp_0_0_1;
+    result1 += M4(0.02651482, 0.12583537, 0.45761207, -0.095229685, -0.09167909, 0.25368944, 0.1494136, 0.017393095, -0.22577058, -0.07560319, -0.5818347, -0.5617876, -0.20395924, -0.37043095, 0.25695607, 0.45370623) * inp_0_1_1;
+    result1 += M4(0.15493771, -0.1451798, -0.32017693, 0.106086396, 0.14634423, 0.22603515, 0.07768741, -0.010450286, 0.002767987, 0.46913233, 0.23929594, 0.44290265, -0.05627698, -0.33913442, 0.029245248, -0.02599956) * inp_0_2_1;
+    result1 += M4(-0.0021248949, 0.3092833, 0.15976787, 0.17359373, 0.12920043, 0.106215686, 0.111749046, 0.032766804, 0.0702469, -0.12661065, -0.1285257, -0.08318957, -0.06495591, 0.021884361, -0.043050367, -0.048703246) * inp_0_0_2;
+    result1 += M4(-0.20655625, -0.51618236, -1.0094728, -1.0106137, 0.18894927, 0.06065753, 0.12400759, -0.07092802, 0.30361733, -0.16834623, -0.015209634, -0.0769189, -0.21808125, -0.07767393, 0.054584887, -0.3680687) * inp_0_1_2;
+    result1 += M4(-0.33314708, -0.15586081, 0.6099683, 0.13461177, 0.057432342, 0.22775277, 0.21322937, 0.0532397, 0.21244651, -0.0720669, 0.020412793, 0.037264194, 0.06017442, -0.2044945, 0.040000513, 0.19136631) * inp_0_2_2;
+    result2 += M4(-0.022256808, 0.04888811, -0.022015247, -0.092115186, 0.020818705, -0.028380645, 0.06185778, 0.08197749, -0.15860432, 0.108361594, -0.19694375, 0.07381369, 0.15101261, 0.14137074, -0.088994004, -0.5152534) * inp_0_0_0;
+    result2 += M4(0.06987822, -0.082000196, 0.02866381, 0.02108778, -0.051829483, -0.10683904, 0.12230972, 0.06575793, 0.090399876, -0.09562653, 0.043466404, 0.045909394, -0.020149088, -0.023214703, -0.30334076, -0.152464) * inp_0_1_0;
+    result2 += M4(0.0811315, -0.031609118, 0.01223644, 0.037147917, -0.18350898, -0.07458222, 0.089401655, 0.04162907, 0.103615806, -0.10315151, -0.07726605, 0.19025756, 0.1799963, -0.01810218, -0.14209187, -0.16685213) * inp_0_2_0;
+    result2 += M4(0.36047256, 0.1324033, -0.035303097, -0.029761754, -0.08453878, -0.092538394, 0.048813272, 0.2952445, -0.16890605, -0.24446781, -0.2384415, -0.051971577, 0.17304648, 0.015542306, -0.4414377, -0.20117971) * inp_0_0_1;
+    result2 += M4(-0.045148943, -0.3111919, 0.11992417, -0.027939236, -0.18373263, -0.015571242, 0.16786881, 0.19525638, 0.017805958, -0.23059563, -0.410443, -0.16854092, 0.1441553, -0.45532706, -3.1361716, -0.3325092) * inp_0_1_1;
+    result2 += M4(-0.38618526, 0.13740632, -0.08181973, 0.03373343, -0.14354973, -0.21948239, 0.18439542, 0.15648417, -0.085576214, 0.26852188, -0.26260558, 0.039526124, 0.25491875, 0.045001876, 0.11680835, -0.30998042) * inp_0_2_1;
+    result2 += M4(-0.22676072, -0.19009703, 0.22159863, -0.30039275, -0.02362561, -0.11382714, 0.12698817, 0.44949046, 0.26380983, 0.025303096, -0.06650232, 0.036743466, -0.23880884, 0.034025613, 0.016137755, -0.020864155) * inp_0_0_2;
+    result2 += M4(0.35370076, 1.4717959, -0.39453936, 0.012876503, -0.22790988, 0.013500226, -0.023526462, 0.40373355, -0.12799382, -0.35260844, 1.2150608, -0.2795026, 0.09862312, -0.31711802, -0.38266385, -0.4625872) * inp_0_1_2;
+    result2 += M4(-0.006961403, -0.38303775, -0.023807812, -0.032239847, 0.1080835, -0.20735481, 0.20969796, 0.23094925, -0.05239786, 0.12599377, 0.20246367, 0.14485277, 0.13914481, 0.018579604, -0.0628238, -0.22654083) * inp_0_2_2;
+    result3 += M4(-0.008393504, 0.06399756, -0.0042330017, -0.038735587, 0.009515421, -0.009107273, 0.033609197, 0.017786147, -0.056026146, -0.015695263, -0.101369716, -0.047951315, -0.0045006033, -0.024499964, -0.059617385, -0.050731726) * inp_0_0_0;
+    result3 += M4(0.05816133, -0.016608475, -0.008917803, 0.0039858357, 0.04840855, -0.03989783, 0.021003753, 0.11802983, 0.04186096, -0.02740838, 0.03711145, -0.15018326, 0.06298314, -0.13889475, 0.0056237825, -0.1520681) * inp_0_1_0;
+    result3 += M4(-0.0464783, 0.0043105236, 0.05190762, -0.016212137, 0.08643694, 0.044873476, 0.01192245, 0.073939085, -0.050208796, -0.06378546, 0.040115822, -0.10028227, 0.17046078, 0.104430355, 0.04660742, 0.004472599) * inp_0_2_0;
+    result3 += M4(0.01869681, 0.17765687, -0.01132854, -0.028719053, 0.03712774, -0.03786645, 0.021126691, 0.03835777, 0.07792008, 0.21017025, -0.017897833, -0.09897833, -0.08394025, 0.14385825, 0.021313882, -0.0965509) * inp_0_0_1;
+    result3 += M4(0.26953533, -0.046034764, -0.04922047, 0.2146039, -0.06167827, 0.10177388, -0.00028696132, 0.24834304, 0.21333528, 0.09260683, -0.062288165, 0.011650751, -0.35006827, 0.34293538, 0.45763996, -0.2745375) * inp_0_1_1;
+    result3 += M4(-0.248477, 0.13341399, 0.046218965, -0.23830393, 0.046279684, -0.04249783, 0.05034412, 0.22284749, 0.19501184, -0.013352284, -0.08176439, 0.062934145, -0.38506672, 0.22943279, 0.09323349, 0.055179156) * inp_0_2_1;
+    result3 += M4(-0.16656476, -0.9840606, -0.20659976, -0.763574, -0.043892097, -0.44524747, -0.019569376, 0.08370716, -0.00852045, -3.123414, -0.08242622, 0.15859091, 0.057629827, 0.21355532, 0.048139296, 0.13085455) * inp_0_0_2;
+    result3 += M4(0.16033624, -0.8272528, 0.20588383, 0.8193101, 0.07821069, -0.8910632, 0.08296487, 0.28125536, -0.024175977, -3.1040792, 0.06526852, -0.1698219, -0.008097565, 0.17878205, -0.021604018, -0.03205016) * inp_0_1_2;
+    result3 += M4(0.30415177, -0.04037523, -0.30204728, 0.1479439, 0.08117435, -0.59381247, -0.028565824, 0.3110151, 0.07412945, -2.6523457, 0.13584737, -0.14663945, -0.13277556, 0.3445814, -0.08542846, 0.10787985) * inp_0_2_2;
+    const V4 inp_1_0_0 = inp[1][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_1_1_0 = inp[1][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_1_2_0 = inp[1][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_1_0_1 = inp[1][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_1_1_1 = inp[1][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_1_2_1 = inp[1][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_1_0_2 = inp[1][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_1_1_2 = inp[1][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_1_2_2 = inp[1][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.014861815, 0.066454895, -0.018906003, -0.023595516, -0.016467934, 0.08245411, 0.058886092, -0.00517167, 0.0736858, -0.33098358, -0.053136736, 0.042932037, -0.023391662, -0.0154059855, 0.0027027188, 0.04671472) * inp_1_0_0;
+    result0 += M4(0.12285722, 0.02999312, -0.024734395, 0.052841812, -0.07606859, 0.532711, 0.029948376, 0.07419315, -0.1194898, -0.7954723, -0.117610976, -0.0037800272, 0.046508733, 0.15742284, -0.030505521, -0.06849125) * inp_1_1_0;
+    result0 += M4(0.10988922, -0.021709241, 0.0027044513, -0.087975435, -0.037619695, 0.1729772, 0.043288194, -0.00652201, 0.215917, -0.13082863, 0.0029795505, 0.026782269, 0.18413892, 0.009974911, 0.07329704, 0.057529766) * inp_1_2_0;
+    result0 += M4(-0.068852276, -0.015672447, 0.08639786, 0.015099182, -0.14214975, 0.03751679, 0.01517611, 0.017874567, 0.010275957, -0.33464134, 0.023621306, 0.06633157, 0.18977083, 0.014755853, -0.021573516, -0.025924493) * inp_1_0_1;
+    result0 += M4(0.18194625, 0.21327859, -0.022046618, -0.0863755, -0.10154144, 0.11552613, -0.02150014, 0.08803059, 0.33497876, 0.11428454, 0.7498792, 0.24571484, 0.11873142, -0.40479037, 0.12675676, 0.076739) * inp_1_1_1;
+    result0 += M4(-0.38466164, -0.03697603, -0.037561305, -0.043681134, -0.6816189, 0.13083659, 0.07451801, -0.003327551, 0.5126916, -0.09917474, -0.0708578, 0.01648595, 0.423934, -0.34497714, -0.02784395, 0.010498842) * inp_1_2_1;
+    result0 += M4(-0.08783385, 0.033599894, 0.006346594, -0.006446634, -0.016138535, 0.045155555, -0.04009477, -0.018183654, -0.013776878, -0.014323365, 0.05841988, 0.076961026, -0.047537193, -0.0663202, 0.03427056, 0.03428585) * inp_1_0_2;
+    result0 += M4(-0.09914099, -0.032711275, 0.097858556, 0.117271565, -0.056332853, 0.09818337, -0.05306024, -0.04881118, 0.23671569, 0.02282729, 0.025347842, 0.03629352, -0.075708866, -0.023583038, 0.03354702, 0.007265923) * inp_1_1_2;
+    result0 += M4(0.36997548, 0.052172437, -0.023425005, 0.042993546, -0.08452691, 0.12523419, -0.044003073, -0.0430429, 0.016587403, -0.14865886, -0.03721655, -0.031733558, 0.021108441, -0.041968603, 0.0120479325, 0.0014579248) * inp_1_2_2;
+    result1 += M4(0.32410297, 0.16156995, -0.2704675, -0.15474492, -0.0051417057, 0.0736679, -0.027583983, 0.042698298, 0.029605344, -0.097892836, -0.042276148, -0.17086019, 0.05914977, -0.0958991, 0.024540406, -0.014890719) * inp_1_0_0;
+    result1 += M4(-0.17057064, -0.06878893, 0.09484002, -0.46547592, 0.16778767, 0.21305582, 0.055226404, 0.14098307, -0.24932669, -0.6438276, 0.1469775, 0.15965456, 0.13635448, -0.10718979, 0.08083247, -0.47670645) * inp_1_1_0;
+    result1 += M4(0.033564653, 0.10775614, -0.082825914, -0.10517869, 0.19951133, 1.1163155, -0.15247913, 0.20495285, 0.057683297, -0.844752, 0.16111496, -0.44034448, -0.20139556, -0.9145029, -0.13836655, 0.1408168) * inp_1_2_0;
+    result1 += M4(0.103660226, 0.21737917, -0.16172896, 0.13338298, -0.018703043, -0.07260912, -0.040737107, 0.034949742, -0.19936053, 0.051139116, -0.020942764, 0.009280968, 0.027868485, 0.002934873, -0.07566193, -0.104706034) * inp_1_0_1;
+    result1 += M4(0.35724416, -0.077911, 0.09947001, -0.6117375, 0.21342002, 0.060938604, -0.20370094, 0.3130246, -0.47341087, -0.30221367, 0.4240177, -0.0758348, -0.12976281, 0.024794862, -0.07694939, 0.101710096) * inp_1_1_1;
+    result1 += M4(-0.14973663, -0.2178218, -0.022833738, 0.5495507, -0.014890054, 0.36719897, 0.0068603246, 0.8096376, 0.054707617, -0.11853919, -0.20341462, -0.7495799, -0.03551902, -0.3992545, -0.40176797, -0.058236588) * inp_1_2_1;
+    result1 += M4(0.1114995, 0.018287987, -0.1068866, 0.30490544, 0.026842179, 0.09772784, 0.021783939, 0.06514757, -0.02939784, 0.0063857757, 0.052597906, -0.029246058, 0.03607791, -0.026882924, 0.0045780633, -0.015172184) * inp_1_0_2;
+    result1 += M4(-0.040682446, -0.045952864, 0.14679994, 0.3277869, -0.010540915, -0.075695984, -0.047419466, 0.34779298, 0.02479446, -0.020837042, -0.0089015765, -0.34170833, 0.08684945, -0.019799326, 0.009023451, -0.073233105) * inp_1_1_2;
+    result1 += M4(-0.05574628, 0.18257698, 0.121048525, -0.3028285, 0.021456659, -0.1035951, -0.032101694, 0.4428228, -0.14607942, 0.017202685, -0.027647339, -0.24124599, 0.05897191, -0.095147684, -0.052099764, -0.19641311) * inp_1_2_2;
+    result2 += M4(-0.0677571, -0.14728205, 0.2918349, 0.17206684, 0.09093841, 0.017973123, -0.0043883957, -0.15070698, 0.13623445, -0.03267367, -0.035259522, 0.2057031, 0.10146496, -0.043358415, -0.059748214, 0.09960731) * inp_1_0_0;
+    result2 += M4(-0.084727354, 0.11521498, 0.00149433, 0.027532067, 0.048819114, -0.105092816, -0.009181161, -0.13722752, -0.44462013, -0.22134246, 0.10355644, 0.08042798, -0.004623407, -0.16590333, -0.11398178, 0.008029647) * inp_1_1_0;
+    result2 += M4(-0.0021335448, -0.15116176, 0.20302649, 0.055204622, 0.07024495, 0.056478035, 0.09759212, 0.033892937, 0.0037432178, 0.07928205, -0.04295959, 0.11223701, -0.22060403, -0.042706113, -0.28266382, -0.025342258) * inp_1_2_0;
+    result2 += M4(-0.18853788, -0.37525776, 0.33662406, 0.0021643888, 0.046762835, 0.043696124, -0.0014363487, -0.28293067, -0.16980772, 0.048948396, 0.3054481, -0.25124067, -0.12796396, -0.13256674, 0.061534125, 0.13214476) * inp_1_0_1;
+    result2 += M4(0.15168403, -0.30957776, -0.2828841, 0.25446436, 0.55487597, -0.07893502, -0.5719077, -0.7259194, -0.109957784, 0.36705047, 0.23906712, 0.019667521, -0.15451595, 0.08622951, 0.4389705, 0.56009406) * inp_1_1_1;
+    result2 += M4(-0.062005397, 0.08156719, -0.16399525, -0.06189081, 0.06525984, 0.09745813, 0.39185095, -0.29123664, -0.15941338, 0.08956102, -0.21950622, 0.11557442, 0.38353565, 0.1466502, -4.3374176, 0.34140408) * inp_1_2_1;
+    result2 += M4(0.092709705, -0.15493768, -0.012704912, -0.117980175, 0.07436645, -7.8802695e-05, -0.058275957, -0.18827915, -0.0631416, -0.0373527, -0.11127798, -0.009910854, -0.011067589, -0.0053280033, 0.022658903, 0.06333271) * inp_1_0_2;
+    result2 += M4(0.0916497, 0.1943221, 0.37540963, -0.046307754, 0.00953411, 0.066546984, 0.2116024, -0.5158029, -0.032494158, 0.14182144, -1.8395805, 0.3173581, -0.09340417, -0.10758007, -0.15254256, 0.32740375) * inp_1_1_2;
+    result2 += M4(0.025273405, 0.08492187, -0.14413005, -0.05747447, 0.089801, -0.03564784, -2.2446504, -0.4472199, -0.12965105, 0.009225538, 0.10549652, 0.11036174, -0.115849234, -0.099777445, 0.12770584, 0.31634042) * inp_1_2_2;
+    result3 += M4(0.021053081, -0.055306282, -0.081807986, -0.21331595, -0.000998926, 0.008907352, 0.016980026, 0.009302538, 0.04861071, -0.0046227667, -0.0016314664, -0.07899752, -0.078419186, -0.11081667, -0.030900553, 0.02087226) * inp_1_0_0;
+    result3 += M4(0.1846625, 0.099488035, -0.05193646, -0.095876545, -0.0011387762, 0.015150568, -0.010261407, -0.013941359, -0.042803578, 0.059049208, -0.07620146, -0.102711946, -0.034578953, 0.20519276, 0.097422205, 0.025764102) * inp_1_1_0;
+    result3 += M4(-0.43959314, 0.16758272, 0.035562072, -0.07742551, -0.38682875, 0.046922028, 0.08865273, -0.044875767, -0.80026156, -0.06039983, 0.024169726, -0.13747011, -0.55590475, -0.23130962, -0.04149803, -0.08241675) * inp_1_2_0;
+    result3 += M4(0.030927973, -0.6119503, 0.10466902, -0.12390426, 0.034730162, -0.10333266, 0.02035231, 0.013106206, -0.05916547, -0.777083, -0.006414744, -0.011363021, 0.035848703, 0.36386737, -0.002772792, -0.0480502) * inp_1_0_1;
+    result3 += M4(0.5065, 0.19396274, 0.14151096, -0.35221586, 0.09600475, -0.014168858, -0.034725133, 0.05604017, -0.13955177, -1.0448937, -0.19251399, 0.007042205, 0.14856394, 0.38436663, -0.0064019714, -0.014204183) * inp_1_1_1;
+    result3 += M4(-0.061922383, -0.12842242, -0.07295167, -0.0075706756, 0.10817202, -0.1655033, 0.07266308, -0.022521412, -0.093321756, -0.876699, -0.018780176, -0.14927478, -0.03584319, -0.5748604, -0.024849145, -0.17630738) * inp_1_2_1;
+    result3 += M4(-0.025384348, 0.49858052, -0.075553015, 0.025753077, 0.002560775, -0.37545115, -0.028084433, 0.030594576, 0.0049141925, 0.15890612, 0.08069018, -0.08922643, 0.036730718, -0.2823979, 0.031380307, 0.031606745) * inp_1_0_2;
+    result3 += M4(0.23545441, -1.2197607, -0.025337541, 0.21307686, -0.09559411, -0.8597017, 0.034877297, -0.015559628, 0.058392383, 0.3864891, -0.053282253, -0.055226818, -0.007128761, -1.8220773, 0.02058869, 0.017222092) * inp_1_1_2;
+    result3 += M4(0.080354765, -0.09153391, 0.029530875, 0.03370949, -0.07208025, 0.2936868, -0.05797227, 0.013, 0.052441202, -1.7494535, 0.052883293, 0.008096113, -0.028412474, -2.4877417, 0.005800512, 0.025508739) * inp_1_2_2;
+    const V4 inp_2_0_0 = inp[2][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_2_1_0 = inp[2][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_2_2_0 = inp[2][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_2_0_1 = inp[2][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_2_1_1 = inp[2][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_2_2_1 = inp[2][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_2_0_2 = inp[2][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_2_1_2 = inp[2][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_2_2_2 = inp[2][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.03952951, 0.038941756, 0.09056351, 0.097450286, -0.1596078, -0.1410198, 0.168562, -0.026641607, -0.054110724, -0.0563214, 0.034391247, 0.021438785, 0.0057072574, -0.107405394, -0.04044469, 0.044145353) * inp_2_0_0;
+    result0 += M4(0.11733438, -0.20137449, -0.040039547, 0.02093038, -0.2984962, 0.2671289, -0.19594978, -0.06000205, -0.041333724, -0.114821054, 0.00012655034, -0.018803762, 0.02485363, -0.010562574, 0.06306494, -0.0020644043) * inp_2_1_0;
+    result0 += M4(-0.036415216, 0.10247068, -0.030816095, -0.040820822, -0.04745717, 0.020836288, 0.06765466, 0.007323091, -0.06571431, 0.027249105, -0.051204715, -0.019635567, 0.05453804, -0.12017959, -0.035392873, 0.028308189) * inp_2_2_0;
+    result0 += M4(-0.04156831, 0.28028694, 0.06831695, 0.022350814, 0.13675615, 0.15137945, -0.0084258355, 0.53870726, -0.07335624, 0.00800944, 0.012506781, 0.057974383, 0.013222071, -0.14250757, -0.007383215, 0.031982966) * inp_2_0_1;
+    result0 += M4(0.65670925, -0.30265868, 0.2362948, 0.12972662, 0.20985337, -0.45745087, 0.22702388, 0.083776616, -0.06499208, 0.03460006, -0.041461278, -0.025413781, 0.019352706, -0.45709613, 0.014837353, 0.027197322) * inp_2_1_1;
+    result0 += M4(0.57660085, -0.09744273, -0.009441254, -0.03757566, 0.019752283, -0.067605585, -0.009568382, 0.07353522, -0.064801805, 0.13704818, -0.034330864, 0.0051319897, 0.20990741, -0.33425754, -0.016691428, -0.028612768) * inp_2_2_1;
+    result0 += M4(-0.10979933, 0.18432014, -0.074066855, 0.0054639196, 0.098094076, 0.064506084, 0.26912084, 0.16957463, 0.07098004, 0.023026804, 0.071376055, 0.034128394, 0.059867695, -0.08107985, 0.10168895, 0.08820417) * inp_2_0_2;
+    result0 += M4(-0.2552831, -0.052631672, 0.050921284, -0.016037157, -0.116781406, -0.07262549, -0.0022834113, -0.088421635, 0.15951507, 0.00042410966, 0.07465069, 0.0019270786, 0.10275644, -0.3381453, 0.24874882, 0.10901488) * inp_2_1_2;
+    result0 += M4(0.36554116, -0.027189862, 0.0032612395, 0.004169092, -0.042129308, 0.044692904, 0.040775307, 0.010006452, -0.021286374, 0.073701605, -0.0044975975, 0.0043594157, 0.54600775, -0.14487681, 0.062218707, 0.01976116) * inp_2_2_2;
+    result1 += M4(0.014763889, 0.11339801, 0.032690678, -0.08592508, 0.103032224, -0.09282646, -0.098232545, 0.3981169, -0.03748985, 0.06707042, 0.019140782, 0.06538452, 0.0027186018, -0.0030862922, 0.029157702, -0.006268967) * inp_2_0_0;
+    result1 += M4(-0.16860075, -0.18705767, 0.29325658, 0.07206259, -0.2872574, 0.5612131, 0.04638324, 0.49310178, -0.19112644, 0.17206986, 0.0029015448, -0.059934225, 0.028581057, -0.13357182, -0.038109895, 0.0005232052) * inp_2_1_0;
+    result1 += M4(0.15277332, 0.007269086, 9.9966186e-05, 0.23408552, 0.14690994, -0.058067933, 0.008219528, 0.19074975, -0.1848797, 0.024352368, 0.05464677, 0.06272763, 0.008818596, 0.08902247, 0.035453882, -0.11298582) * inp_2_2_0;
+    result1 += M4(0.15972948, -0.15435955, 0.053044003, -0.048703156, 0.07449017, 0.52491075, 0.29206496, -0.09729822, -0.14646658, 0.11030144, 0.08527744, 0.10426317, -0.13405898, 0.060408086, 0.06603381, -0.0022193235) * inp_2_0_1;
+    result1 += M4(0.26860082, 0.7463653, -0.14953612, -0.47049257, -0.031829864, -0.8885134, 0.14411287, -1.1775255, 0.014824517, 0.16122791, 0.1182362, 0.1877675, -0.027240504, 0.21426389, -0.030941296, -0.14024088) * inp_2_1_1;
+    result1 += M4(-0.05250066, 0.18955119, -0.00546335, 0.2086277, 0.026105952, 0.09914598, -0.120411806, -0.24279192, -0.15098634, 0.12038881, 0.24426264, 0.08256465, -0.1532883, 0.08571956, -0.05187043, -0.50765544) * inp_2_2_1;
+    result1 += M4(0.1040866, -0.05975824, 0.023336973, -0.032634534, -0.05037019, 0.14335546, 0.12934166, 0.6264734, -0.03757042, 0.113765046, 0.07949648, 0.14570814, -0.041041322, 0.060453493, 0.08972462, 0.048948) * inp_2_0_2;
+    result1 += M4(-0.00400568, 0.06874304, -0.06918383, 0.535076, 0.20119326, 0.4890317, 0.08677889, 0.06478608, -0.071693674, 0.14588821, 0.000260698, 0.06933203, 0.012584373, 0.1483624, 0.17692986, -0.21019499) * inp_2_1_2;
+    result1 += M4(-0.0102418875, 0.10566752, -0.061612416, -0.28907233, 0.0599261, -0.07173808, 0.046218887, -0.09600095, -0.1028075, 0.20061518, 0.07601999, 0.15499063, -0.029355908, 0.16779986, -0.15463807, -0.5739547) * inp_2_2_2;
+    result2 += M4(0.19928946, -0.033282038, 0.057147387, 0.115399025, 0.020315133, 0.02849115, 0.09572222, -0.044312302, 0.006143764, 0.12822536, 0.097994566, -0.124979936, -0.0746315, 0.026666824, 0.004227371, 0.08828524) * inp_2_0_0;
+    result2 += M4(0.19336012, 0.37895447, 0.15984185, 0.09104523, 0.124388486, 0.048203543, 0.2084745, 0.11253485, -0.07148966, 0.14339097, 0.08032688, -0.17872952, -0.049673792, -0.008513587, 0.025794912, 0.03211732) * inp_2_1_0;
+    result2 += M4(-0.26330376, 0.19026726, 0.1857569, 0.1315198, 0.064501986, 0.10317745, -0.0176552, 0.02821371, -0.18644843, 0.1889562, 0.10001778, -0.104555264, 0.064582534, 0.06963303, 0.0025069967, -0.0014127698) * inp_2_2_0;
+    result2 += M4(0.066179745, 0.013192936, 0.030699657, 0.044947155, -0.29488063, -0.17109951, 0.1126733, 0.14376812, -0.078351244, 0.14674957, 0.07026974, -0.16070388, -0.2022285, 0.0499185, 0.03827287, 0.116912186) * inp_2_0_1;
+    result2 += M4(-0.073056035, 0.3671889, 0.25542954, -0.17342108, 0.025615497, -0.12021865, 0.13177577, -0.2007023, -0.13627052, 0.2357552, 0.13015415, -0.35278785, -0.43087515, 0.169868, 0.06493807, 0.04443809) * inp_2_1_1;
+    result2 += M4(-0.045416348, -0.025851315, 0.007347807, -0.004663971, -0.062454782, -0.038503435, -0.10300142, -0.050885145, -0.22055164, 0.079387955, 0.27758706, -0.20710965, -0.20509078, 0.24001168, 0.04358121, -0.028955676) * inp_2_2_1;
+    result2 += M4(0.26075888, 0.013541241, 0.06371779, -0.051259648, -0.110951304, 0.039574105, 0.56873083, 0.084856056, -0.11592972, 0.068496436, 0.12595423, -0.09547746, -0.13057609, 0.07384179, 0.014910358, 0.07805904) * inp_2_0_2;
+    result2 += M4(-0.12786224, 0.26142845, 0.24205787, -0.18063907, -0.320074, 0.08904255, -0.41527358, -0.21437109, -0.0011689005, 0.1619207, 0.12261965, -0.45217648, -0.52569383, 0.107322425, 0.19049393, 0.08988259) * inp_2_1_2;
+    result2 += M4(-0.09822684, -0.045753952, -0.009845761, 0.14947642, 0.06210613, -0.06658182, 0.2632897, 0.08839577, 0.09217471, 0.11952383, -0.01280119, -0.3180698, -0.4636886, 0.10647941, -0.05618376, 0.095478706) * inp_2_2_2;
+    result3 += M4(-0.07195442, -0.026333254, 0.12311325, 0.12909564, 0.084573925, -0.054440748, 0.053060867, 0.17208287, 0.05446062, -0.03114994, 0.044506367, -0.026369767, 0.01629298, -0.007789797, -0.018678132, -0.06553193) * inp_2_0_0;
+    result3 += M4(-0.24843477, -0.042103805, -0.018636895, 0.09162976, 0.08486336, 0.08406515, -0.10784883, 0.21382321, 0.07368658, 0.006697408, 0.028386468, -0.09322328, -0.012220106, 0.044635873, 0.045417525, -0.0190928) * inp_2_1_0;
+    result3 += M4(-0.026487457, -0.019765217, -0.055956613, -0.12057359, 0.061001785, -0.011873475, 0.019730749, -0.020624056, 0.0407704, 0.03941482, -0.050869886, -0.07624975, -0.02593104, 0.003896486, -0.019085458, -0.025894178) * inp_2_2_0;
+    result3 += M4(0.11962663, 0.27838814, 0.061310023, 0.17531951, -0.07656211, 0.065626204, 0.14210185, 0.12210379, -0.019672073, 0.062481478, 0.0018487858, 0.011222493, -0.029829169, 0.022130238, -0.0002840079, -0.04773493) * inp_2_0_1;
+    result3 += M4(0.49700227, 0.27449438, 0.33256647, 0.13850217, 0.24635719, 0.20387016, 0.17043021, -0.0163939, -0.1460736, -0.053372465, -0.038251426, -0.13872208, 0.067372546, -0.07736337, -0.009627407, -0.0026862074) * inp_2_1_1;
+    result3 += M4(0.1817412, 0.22691032, -0.043124903, -0.035016127, 0.054409128, 0.05345417, -0.042170398, 0.059411958, 0.06607303, -0.062856466, 0.096283935, 0.045097217, 0.025960647, 0.08227504, -0.0507895, 0.043821495) * inp_2_2_1;
+    result3 += M4(-0.031986434, 0.012987435, -0.08489054, -0.026731597, -0.0078079957, -0.13354276, 0.060593486, 0.060747415, -0.010851016, 0.4664801, 0.06491011, -0.023194442, -0.04618695, -0.007261282, 0.070509985, -0.0035181446) * inp_2_0_2;
+    result3 += M4(-0.018880002, -0.550916, 0.07930929, 0.0028127227, 0.11175226, -0.73254424, 0.013858653, 0.111013226, 0.008463192, 0.122215405, 0.025371715, -0.14817141, -0.009153332, -0.5058772, 0.2843366, -0.09837672) * inp_2_1_2;
+    result3 += M4(0.06638847, -0.379183, 0.07764303, -0.08592844, 0.056915276, -0.20073003, 0.05886113, 0.012288142, 0.07630634, 0.86829257, -0.07294268, -0.17273578, -0.019856475, -0.8567808, 0.064931154, -0.130162) * inp_2_2_2;
+    const V4 inp_3_0_0 = inp[3][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_3_1_0 = inp[3][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_3_2_0 = inp[3][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_3_0_1 = inp[3][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_3_1_1 = inp[3][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_3_2_1 = inp[3][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_3_0_2 = inp[3][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_3_1_2 = inp[3][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_3_2_2 = inp[3][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.07428233, -0.11267418, 0.037147317, 0.012798383, -0.019355856, 0.2063775, -0.04869492, 0.023931865, 0.01826915, 0.061503474, 0.0725478, -0.016411101, 0.101941735, -0.07801213, 0.04161863, 0.0091594625) * inp_3_0_0;
+    result0 += M4(-0.010983235, -0.16873623, 0.09934868, 0.1475657, 0.3739511, -0.26998657, -0.0023212505, -0.13427515, -0.12743473, 0.32550758, -0.00587959, 0.020362807, 0.14574823, -0.055605818, -0.089228176, 0.07283733) * inp_3_1_0;
+    result0 += M4(-0.029632267, -0.006311438, 0.03683852, 0.0460545, -0.30349982, -0.22447036, -0.104302175, 0.006356504, -0.13840042, 0.165813, -0.03996628, -0.0009846408, 0.17081043, -0.005697063, 0.0636153, -0.015204903) * inp_3_2_0;
+    result0 += M4(-0.0288406, -0.33211818, 0.21823318, -0.4359618, 0.13476162, 0.2285806, -0.03546847, -0.036070306, -0.25634402, 0.13865985, -0.043487567, 0.011144803, 0.005096203, -0.04584228, -0.0008283112, -0.05267128) * inp_3_0_1;
+    result0 += M4(-0.10899708, 0.3470446, 0.0151194865, 0.025779225, 0.016572125, -0.08544362, 0.11226876, 0.027983677, -0.22979917, -0.041324202, 0.07830652, 0.1347805, -0.32296747, -0.0066952063, 0.06512874, 0.55718046) * inp_3_1_1;
+    result0 += M4(0.13161051, -0.019632412, -0.007245154, -0.046875164, -0.0063375905, 0.12709594, 0.048449367, 0.051778726, -0.24015811, 0.21853109, 0.052569073, 0.061736215, -0.197316, 0.1515158, -0.027146904, -0.044522174) * inp_3_2_1;
+    result0 += M4(0.048434425, 0.22990787, -0.01401221, -0.09624674, 0.011959234, 0.24457654, -0.06643086, -0.07578145, -0.13297154, -0.036548138, 0.049699903, 0.06231048, -0.110873826, -0.076110214, 0.002417552, 0.06022659) * inp_3_0_2;
+    result0 += M4(-0.41839388, 0.22337331, 0.039156444, 0.0853396, 0.021588642, 0.0067923763, -0.12538072, -0.0549457, -0.1382161, -0.018326575, 0.041040212, 0.0237146, 0.05310075, 0.12090509, 0.08417775, 0.0426096) * inp_3_1_2;
+    result0 += M4(0.01903611, -0.03635987, -0.02728464, -0.0124920765, 0.012841934, -0.0045961696, 0.029713307, -0.040158134, -0.16160838, 0.07344862, 0.058719117, 0.05547189, 0.22943653, -0.039776597, 0.019647159, 0.049335755) * inp_3_2_2;
+    result1 += M4(-0.050886225, 0.010773032, 0.068307996, 0.05066938, -0.10175775, 0.11504418, 0.057479113, -0.07015231, -0.011961269, 0.05447044, -0.024111401, 0.03896853, 0.011676859, -0.00091025315, 0.0037686634, 0.01574372) * inp_3_0_0;
+    result1 += M4(0.0011024862, -0.6409941, -0.04154058, -0.29942003, -0.04070786, 0.6291146, -0.31498915, -0.22144635, -0.10045137, -0.06473676, 0.0025352717, 0.03836787, 0.11647241, -0.06366675, -0.12816723, -0.26756752) * inp_3_1_0;
+    result1 += M4(0.059803132, 0.04112017, -3.865815e-05, -0.21099187, -0.0766396, 0.49812844, 0.23124191, 0.19388396, -0.10059807, 0.13539618, 0.012365532, 0.26512218, 0.27849954, -0.4466902, -0.14386821, 0.013069269) * inp_3_2_0;
+    result1 += M4(-0.0011572625, -0.08685813, 0.03506645, 0.32730153, 0.05965957, -0.030346887, -0.033162106, 0.10434774, 0.087460466, -0.04626651, -0.016391698, -0.055453468, 0.09741922, 0.04287869, -0.030375898, -0.033166446) * inp_3_0_1;
+    result1 += M4(0.20846428, -0.74136734, 0.5844527, 0.08609542, -0.015801225, 0.030329805, 0.13481435, -0.0682619, 0.12169573, 0.23842777, 0.006281105, -0.050572608, -0.20900005, -0.37843063, 0.59546393, 0.07246317) * inp_3_1_1;
+    result1 += M4(0.07766126, -0.089687124, -0.02369101, -0.39898276, 0.08709351, 0.15610176, -0.14815669, 0.13425788, 0.032636512, 0.011805772, 0.1855222, 0.49408266, 0.2102859, -1.2030262, -0.12703134, -1.5024164) * inp_3_2_1;
+    result1 += M4(0.08445707, -0.13061571, -0.09417561, -0.48509976, 0.07966434, 0.023925027, 0.032142166, 0.044588283, 0.011262317, -0.011922964, 0.09275115, -0.019332774, -0.08464665, -0.036373246, 0.057657905, 0.008083529) * inp_3_0_2;
+    result1 += M4(-0.013658516, 0.17535844, 0.43256798, -0.3588802, 0.21435346, 0.15809372, 0.05006835, -0.043844294, 0.04974172, 0.21411541, 0.03997919, 0.14509, 0.05745982, -0.02040189, 0.12265856, -0.26175705) * inp_3_1_2;
+    result1 += M4(-0.012978171, -0.06615713, -0.016302722, -0.07360273, 0.1120467, 0.2523338, 0.013040222, 0.07845912, 0.12137823, 0.13015787, 0.036681052, 0.09809164, 0.014065165, -0.122808255, -0.039797485, -0.46501014) * inp_3_2_2;
+    result2 += M4(-0.080871835, -0.22307916, 0.07004091, 0.06692253, -0.25825113, -0.030632246, 0.07111695, 0.44181773, 0.09049517, -0.008341272, 0.044914108, -0.18295835, -0.014715955, -0.008019641, -0.03798547, -0.074919805) * inp_3_0_0;
+    result2 += M4(-0.060306337, -0.19063218, -0.20212461, -0.011923865, 0.2857088, 0.009115366, 0.11899254, 0.14336674, 0.18231158, -0.13981315, 0.045094874, -0.09755735, 0.040069308, 0.016306436, -0.21158268, -0.06527811) * inp_3_1_0;
+    result2 += M4(-0.00039039235, -0.03416186, 0.018411878, -0.010035256, 0.0074744555, -0.30681312, 0.04060132, 0.08147552, 0.033693682, -0.037743136, 0.009858464, -0.057877015, -0.015383695, -0.07576271, -0.03201459, -0.07223331) * inp_3_2_0;
+    result2 += M4(0.15047242, -0.10756204, 0.09433242, 0.14607352, 0.028909385, 0.07892575, 0.007390004, 0.14807044, 0.056910306, -0.037883703, 0.050295055, -0.35840037, -0.019727677, -0.0066186097, -0.0021540523, 0.017334) * inp_3_0_1;
+    result2 += M4(0.14233728, 0.24207225, -0.05877726, 0.11620321, 0.10720529, 0.0008283299, -1.5752418, 0.08940047, 0.36390868, -0.36308664, -0.010029068, -0.27397126, 0.06675105, 0.07950608, -0.11110028, 0.10758905) * inp_3_1_1;
+    result2 += M4(-0.0076967604, -0.0063465773, 0.07495261, 0.060014434, -0.21927468, -0.16195607, 0.004462335, 0.1700076, 0.18680118, -0.08768889, 0.08070937, -0.13451485, 0.027677529, -0.37147608, 0.0492793, 0.20355256) * inp_3_2_1;
+    result2 += M4(0.28913042, -0.1857833, -0.19982226, 0.0047614267, -0.040002443, 0.013629103, 0.14590615, -0.1875878, 0.13732162, -0.0996179, 0.08447261, 0.059818078, 0.12112791, 0.04442736, -0.036067992, 0.009009383) * inp_3_0_2;
+    result2 += M4(0.074754044, -0.24406068, 0.5842961, 0.01011099, 0.06859522, 0.106121376, 0.20751011, -0.078184746, 0.06569143, -0.05616781, 0.43368873, -0.18342853, 0.0648663, 0.08838746, -2.5457027, -0.032766283) * inp_3_1_2;
+    result2 += M4(-0.016084341, 0.049012687, -0.0840192, -0.009945125, -0.13082097, -0.026519094, 0.22928171, 0.109046146, 0.1913399, -0.06577869, 0.05957043, -0.111836284, 0.21928439, -0.044628173, 0.007977876, -0.08064955) * inp_3_2_2;
+    result3 += M4(0.07694559, -0.0138822915, 0.06503231, -0.03360788, -0.07092503, -0.00048928615, -0.026823722, -0.02658003, 0.02215056, 0.031604793, 0.04115292, 0.040732138, -0.008415167, 0.054748695, 0.03447441, 0.018476207) * inp_3_0_0;
+    result3 += M4(-0.036803186, -0.05286142, 0.007957323, -0.017383374, 0.17671868, 0.27140468, 0.13692562, -0.012053789, 0.10316045, -0.013202491, -0.016275119, 0.01879904, -0.062531106, 0.029337812, -0.078415155, -0.0249412) * inp_3_1_0;
+    result3 += M4(0.018963913, -0.010214533, 0.018063482, 0.031577088, 0.05999718, -0.113296494, -0.09365664, 0.26440683, 0.08826179, 0.016142845, 0.0216411, -0.101425715, 0.009847335, -0.008299357, 0.074420415, 0.011775249) * inp_3_2_0;
+    result3 += M4(-0.39081585, -0.0838673, 0.27916974, -0.07050347, -0.020497013, -0.1974258, -0.11615982, -0.04604486, 0.0473447, -0.029950554, 0.007203267, 0.039071508, 0.05709263, 0.024631454, 0.057777587, 0.040751096) * inp_3_0_1;
+    result3 += M4(0.03844488, 0.018994762, 0.016261842, 0.51800346, -0.06746922, 0.32197532, 0.020198246, -0.1261948, -0.047454923, 0.19068927, -0.058833476, 0.17420405, -0.035010174, -0.24515375, -0.049961384, 0.42633954) * inp_3_1_1;
+    result3 += M4(-0.10035564, 0.013695476, 0.05426191, -0.014002882, -0.0910872, -0.24419665, -0.034756966, -0.2550853, 0.13050632, 0.048386525, 0.08481854, -0.015868377, -0.7629353, 0.07594038, 0.058023147, -0.25982517) * inp_3_2_1;
+    result3 += M4(0.053038094, 0.3456283, -0.028815135, -0.021221591, -0.030001303, 0.26908705, -0.03715217, -0.093417, -0.0061158077, 0.46648175, 0.06069643, 0.042290237, -0.022208512, -0.022681322, 0.011513289, 0.07366402) * inp_3_0_2;
+    result3 += M4(-0.023000399, 1.1273052, -0.004522217, 0.22401826, 0.00028205267, -0.82191133, -0.08815093, -0.10096036, 0.052339103, -0.494361, 0.014254294, 0.05702493, -0.053227764, -1.9380327, 0.044443835, 0.10758067) * inp_3_1_2;
+    result3 += M4(0.052999526, 0.40421763, -0.012616779, 0.002641059, 0.12748745, 0.37926105, 0.022284118, -0.1623692, -0.021195088, -0.23581114, 0.013012999, 0.055029694, -0.064298704, -2.3030765, 0.092065066, 0.03497193) * inp_3_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(2, 2);
+    imageStore(out_image, output_base + ivec2(0, 0), max(result0, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 0), max(result1, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(0, 1), max(result2, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 1), max(result3, V4(0.0)));
+}
+
+//!DESC ArtCNN C4F16 (Conv2D-3-ReLU)
+//!COMPUTE 24 32 12 16
+//!HOOK LUMA
+//!BIND conv2d_2
+//!SAVE conv2d_3
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared V4 inp[4][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(2, 2);
+            inp[0][y][x] = V4(conv2d_2_mul * texelFetch(conv2d_2_raw, input_base + ivec2(0, 0), 0));
+            inp[1][y][x] = V4(conv2d_2_mul * texelFetch(conv2d_2_raw, input_base + ivec2(1, 0), 0));
+            inp[2][y][x] = V4(conv2d_2_mul * texelFetch(conv2d_2_raw, input_base + ivec2(0, 1), 0));
+            inp[3][y][x] = V4(conv2d_2_mul * texelFetch(conv2d_2_raw, input_base + ivec2(1, 1), 0));
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(0.014308364, -0.031445663, -0.01849288, -0.004246903);
+    V4 result1 = V4(-0.021231862, 0.018275987, 0.004760984, 0.033462685);
+    V4 result2 = V4(0.0017615217, 0.012336949, -0.022513494, 0.009208594);
+    V4 result3 = V4(-0.0013368673, 0.0046511, 0.021403618, 0.012234549);
+    const V4 inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.025315678, -0.40740538, 0.37080577, 0.17917906, 0.1517135, 0.09999762, 0.03209811, -0.025414864, -0.0072085187, -0.044233754, -0.14142239, 0.021514736, 0.074731536, 0.06694275, 0.08969647, 0.01626352) * inp_0_0_0;
+    result0 += M4(-0.4784662, -0.44962025, 0.16025928, -0.112756014, 0.098072365, -0.16340493, -0.10911931, -0.057525925, -0.07066941, 0.04618561, -0.3869227, 0.07643021, 0.002182261, -0.29465193, 0.12064611, -0.15072991) * inp_0_1_0;
+    result0 += M4(-0.3007937, 0.0072757923, -0.07775808, 0.075630665, 0.07475434, -0.030880397, 0.017956393, 0.030480307, -0.07537768, -0.0060714884, -0.10579664, -0.041868184, -0.029362228, 0.0019552058, 0.0033949236, -0.042928576) * inp_0_2_0;
+    result0 += M4(-0.055378314, 0.11835048, -0.21005718, -0.067133605, 0.037751865, 0.111293666, -0.2152327, 0.35863844, 0.09041399, -0.13204306, -0.023983477, 0.035911985, -0.1136856, -0.101052254, -0.026796436, 0.17415252) * inp_0_0_1;
+    result0 += M4(-0.19136935, 0.25973448, -0.35633188, -0.13955162, -0.022144493, -0.12332462, 0.12980436, -0.06716298, -0.226214, -0.017355867, 0.31573844, -0.07952507, 0.06953637, 0.3504291, 0.3310475, -0.4188637) * inp_0_1_1;
+    result0 += M4(0.07861268, -0.011944142, -0.06872131, 0.06526956, -0.23126051, -0.0787915, 0.3074996, -0.1560054, -0.0515472, -0.15933825, 0.008892285, -0.032828208, -0.04228462, 0.19568804, -0.056245092, 0.2529376) * inp_0_2_1;
+    result0 += M4(0.0092896065, -0.0029096454, -0.23034982, 0.011114423, -0.1106547, -0.15602478, 0.2677796, 0.19269039, -0.031739205, -0.03228303, 0.011086476, -0.05332459, -0.22346567, 0.08080637, -0.020646531, 0.08239571) * inp_0_0_2;
+    result0 += M4(-0.15126343, 0.022163287, -0.15783563, -0.025882605, 0.15493815, 0.1494604, -0.034188353, 0.047689065, 0.14822488, -0.010189335, 0.18554454, 0.030036429, 0.024229797, 0.06672721, -0.27624926, -0.0014910502) * inp_0_1_2;
+    result0 += M4(-0.11723486, -0.024278458, -0.0918668, -0.05912352, 0.0804538, 0.22284164, 0.082265265, -0.086509205, 0.077792905, 0.06799491, 0.10968278, 0.07208801, -0.10925173, -0.19539174, -0.20790318, -0.08770796) * inp_0_2_2;
+    result1 += M4(0.3236074, -0.016813854, -0.05796897, -0.07314582, -0.06281415, 0.012611842, 0.016730722, 0.11916892, 0.054947067, -0.024866354, -0.007610447, -0.11161885, 0.04581396, 0.009688132, 0.021315157, -0.08097858) * inp_0_0_0;
+    result1 += M4(0.1599916, -0.031528797, 0.0126992585, 0.016889824, 0.11132726, -0.06296075, 0.00051726383, -0.3424913, -0.004174934, -6.6618624e-05, -0.012995042, 0.005965193, -0.06023162, 0.003182649, 0.021039585, -0.11947315) * inp_0_1_0;
+    result1 += M4(0.027892213, -0.00062689267, -0.01636723, -2.2716187e-05, 0.25023237, -0.007830497, 0.021714738, -0.56807584, -0.053948745, -0.024804676, 0.045291945, -0.13231511, 0.07675576, 0.06605667, -0.032000583, 0.10833098) * inp_0_2_0;
+    result1 += M4(-0.36363825, 0.021935955, -0.18368474, 0.028652018, 0.14966221, 0.027848009, 0.072001524, 0.3989147, -0.060279924, 0.025458539, -0.0016928725, 0.060513448, -0.030946735, 0.116279155, -0.027582984, 0.07756251) * inp_0_0_1;
+    result1 += M4(-0.23284562, 0.14024308, 0.062349986, -0.12310892, -0.19432355, -0.08142183, -0.061544392, -0.45819297, -0.037947427, 0.39792922, 0.07392991, -0.088718906, 0.15805514, 0.30931425, -0.1016847, -0.078503326) * inp_0_1_1;
+    result1 += M4(0.02309257, -0.024762606, 0.008150015, 0.023823071, -0.15807371, 0.03965886, -0.016814513, -0.07145885, -0.20561801, 0.02365692, 0.0007521815, 0.1441513, 0.14683372, -0.046197027, -0.008067438, -0.36100286) * inp_0_2_1;
+    result1 += M4(-0.1421229, -0.099885836, -0.09427238, 0.1337728, -0.0066758767, -0.009484399, 0.06744897, 0.30264565, -0.03263222, 0.03592801, 0.10090736, 0.028849022, -0.041092165, -0.05571495, -0.117078304, -0.2493043) * inp_0_0_2;
+    result1 += M4(0.030493004, 0.013943649, 0.008176111, -0.048232153, -0.029120184, 0.0832065, 0.012535422, -0.06679524, 0.072213255, 0.047026567, 0.0739274, 0.021540673, -0.10233502, 0.04503862, -0.16855547, 0.19900726) * inp_0_1_2;
+    result1 += M4(-0.10335507, 0.03536097, 0.0033068694, 0.0032172517, 0.049036283, 0.07101889, -0.10331261, 0.14447233, 0.05273494, -0.014971053, -0.08585235, 0.11687278, -0.077435136, 0.03600481, 0.15392411, -0.22504471) * inp_0_2_2;
+    result2 += M4(-0.19788808, 0.088607766, 0.03288371, 0.018204056, -0.024293097, -0.008095376, 0.03442426, -0.036480363, -0.008784721, 0.08859438, -0.10649091, 0.030977005, 0.016547365, -0.0022618754, 0.0324507, -0.017606767) * inp_0_0_0;
+    result2 += M4(-0.04685454, -0.21285146, -0.010454878, -0.057078585, 0.065119885, 0.10927382, -0.05321152, 0.060907405, 0.08013327, -0.0073412405, -0.20529112, -0.08758012, 0.09224284, -0.067262664, 0.1502062, 0.05410036) * inp_0_1_0;
+    result2 += M4(-0.041660745, 0.0048408103, 0.003651176, 0.071307175, 0.01425864, 0.09917961, -0.05065944, 0.04616355, -0.106611334, 0.08681873, -0.07359776, -0.09394259, 0.11695499, -0.1402854, 0.061297946, -0.045418613) * inp_0_2_0;
+    result2 += M4(-0.23553102, 0.5484784, -0.09534771, -0.02045959, 0.13755015, -0.11109039, -0.06437182, -0.2358323, 0.010125626, -0.11606748, -0.08721418, 0.07951246, 0.14079992, -0.080286875, 0.03190584, -0.11406279) * inp_0_0_1;
+    result2 += M4(-0.10584075, -0.2533913, 0.19931902, -0.06487168, -0.1717319, 0.030989863, 0.03765032, -0.23701997, 0.392678, -0.20434664, -0.011459706, -0.012392768, -0.19392636, -0.19896725, 0.5523695, 0.10076211) * inp_0_1_1;
+    result2 += M4(-0.07930697, 0.012467926, -0.018473605, 0.049829062, 0.041304592, -0.20307006, 0.061710116, -0.1607002, 0.05850921, -0.054579165, 0.05506371, 0.018534066, -0.05382266, 0.19656838, -0.14599052, 0.10722883) * inp_0_2_1;
+    result2 += M4(-0.14471711, -0.089903586, -0.024194038, -0.008216228, 0.21955849, -0.3950722, 0.05865401, -0.15680425, 0.0034217027, 0.09524851, -0.014997871, -0.01323649, 0.0042688143, 0.033086605, -0.03602252, 0.14105399) * inp_0_0_2;
+    result2 += M4(0.020014875, -0.11133592, -0.023629094, -0.0709405, 0.07574613, 0.4842027, -0.016238315, -0.06935021, 0.048983708, -0.02455697, 0.023512363, 0.032327037, -0.12747441, -0.137746, -0.0041232975, -0.29301938) * inp_0_1_2;
+    result2 += M4(-0.04711032, -0.019662969, 0.020692779, 0.01689221, 0.030064257, -0.032970324, 0.093564175, -0.06074772, -0.0065473514, 0.10435069, -0.051301178, 0.07506068, -0.092831016, -0.0098741185, 0.092322186, -0.09218845) * inp_0_2_2;
+    result3 += M4(-0.109521486, -0.25843716, 0.051019795, 0.008796125, 0.006710635, -0.0049244356, -0.028464736, -0.020576421, 0.018126301, -0.03288581, -0.059816107, 0.012544033, 0.019033715, 0.036934555, 0.03997806, 0.011696228) * inp_0_0_0;
+    result3 += M4(0.15896165, -0.40192378, 0.020870406, -0.040908355, -0.06158074, 0.04799475, 0.02708582, 0.025623411, 0.031087726, 0.15594003, 0.061994012, -0.055818196, 0.009436111, 0.04553281, -0.009773234, 0.05364127) * inp_0_1_0;
+    result3 += M4(0.05062757, -0.34977517, -0.017327579, 0.029586911, -0.015337377, 0.1657842, -0.023074357, -0.48225418, -0.101821445, -0.07600293, -0.005563617, -0.5261255, 0.00761482, -0.058566544, 0.05186853, 0.04371315) * inp_0_2_0;
+    result3 += M4(-0.06422451, -0.6366767, -0.036370903, -0.0831035, 0.0374723, 0.38192326, 0.010392014, -0.08228988, 0.0633136, -0.048369046, 0.06295746, 0.0043660635, 0.037951868, -0.08372121, 0.055318434, -0.05734989) * inp_0_0_1;
+    result3 += M4(0.18938878, -0.58693033, 0.11619453, -0.045211863, -0.081650935, 0.30361742, -0.12818241, -0.10964245, -0.21211484, -0.2671186, 0.14642583, 0.10737925, 0.0061715045, -0.38273, -0.22397554, -0.04302644) * inp_0_1_1;
+    result3 += M4(-0.016349845, -0.21763504, -0.0010806874, -0.0011352341, -0.1379133, 0.19977011, -0.019010192, 0.15351702, -0.049592014, -0.015350318, 0.075927876, 0.17186968, 0.12509024, 0.02728859, -0.037378654, -0.32351947) * inp_0_2_1;
+    result3 += M4(-0.019764764, -0.31119177, -0.06767115, -0.014068403, 0.03635759, 0.14193599, 0.0015609096, -0.0077975956, 0.009449523, -0.01775413, 0.062425796, 0.026602777, -0.025830995, -0.10380951, -0.02119342, 0.0054662493) * inp_0_0_2;
+    result3 += M4(0.046277538, -0.45933232, 0.06593023, -0.03638144, -0.07667149, 0.29901657, -0.0016867243, 0.11688226, 0.031845666, -0.027253512, 0.07584758, 0.08993896, -0.060812075, -0.04589073, -0.21525094, -0.047655407) * inp_0_1_2;
+    result3 += M4(0.008118003, -0.31232572, -0.01947948, -0.028818972, 0.01954803, 0.14400195, 0.07366684, 0.08039247, -0.039747268, -0.07018961, -0.006076149, 0.010897608, 0.0013431206, -0.038716212, 0.033262603, -0.06467397) * inp_0_2_2;
+    const V4 inp_1_0_0 = inp[1][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_1_1_0 = inp[1][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_1_2_0 = inp[1][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_1_0_1 = inp[1][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_1_1_1 = inp[1][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_1_2_1 = inp[1][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_1_0_2 = inp[1][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_1_1_2 = inp[1][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_1_2_2 = inp[1][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.034586944, 0.051405124, 0.024543753, 0.09663699, 0.21466514, -0.14363779, 0.091029935, 0.06438413, -0.07787725, 0.02310036, -0.08526669, -0.06898668, -0.07615313, 0.1859357, 0.051052812, 0.03592223) * inp_1_0_0;
+    result0 += M4(0.14242817, -0.12330711, 0.26888746, 0.027858777, -0.19174838, -0.3025271, 0.21068037, -0.22111407, 0.039243873, 0.32096145, -0.19555481, 0.041925013, -0.081656374, 0.042261768, 0.4310771, -0.17600678) * inp_1_1_0;
+    result0 += M4(0.07237473, -0.019333057, 0.01465501, 0.0103286505, -0.0033088874, 0.0049798666, 0.005620796, 0.050308306, 0.095135905, 0.11874092, -0.089677125, 0.06639713, 0.008767325, 0.020067416, -0.054253392, -0.02636066) * inp_1_2_0;
+    result0 += M4(0.12108157, -0.08878159, 0.20186365, -0.013874086, -0.41484395, -0.14844953, 0.0738829, -0.045337558, 0.042086396, 0.059161253, -0.012553872, -0.23520784, -0.12646332, 0.26784688, -0.20803319, -0.03942921) * inp_1_0_1;
+    result0 += M4(-0.23782037, -0.4498384, -0.2894948, -0.11137584, -0.41319975, -0.17482656, -0.117727414, 0.04227422, 0.44053125, -0.040965743, -0.07687903, 0.1572281, -0.14606549, 0.5611193, -0.017074287, -0.26588884) * inp_1_1_1;
+    result0 += M4(0.13518186, -0.1952343, -0.033405837, 0.15649372, 0.014096296, -0.1471687, 0.022654844, -0.16781017, 0.1897826, 0.05537809, 0.011526008, 0.16989169, 0.25440302, 0.02105957, 0.07173544, 0.13849147) * inp_1_2_1;
+    result0 += M4(0.12111377, 0.06486296, -0.054877255, 0.013369709, -0.26179752, 0.008404512, -0.291739, 0.09870817, 0.30430415, -0.02468248, 0.09765464, -0.073647045, 0.003215954, -0.17846975, 0.11312282, 0.061767615) * inp_1_0_2;
+    result0 += M4(-0.0767532, 0.46677387, -0.17212266, -0.03160566, -0.3810842, 0.056070074, -0.25618377, -0.100580625, -0.12561269, -0.016203389, 0.3710484, 0.00074308756, 0.10880074, -0.21513747, -0.21955177, -0.10800783) * inp_1_1_2;
+    result0 += M4(0.07202282, 0.08571014, 0.04075649, 0.024679877, 0.11339893, 0.10422508, -0.014214932, -0.19761975, 0.05781747, -0.18774833, 0.14175606, 0.12277776, -0.14729902, 0.0993602, 0.03688781, -0.06296111) * inp_1_2_2;
+    result1 += M4(0.061538264, 0.060805965, 0.017201789, 0.22006647, -0.01602865, 0.035268907, -0.00068671186, -0.18142733, -0.0058686594, 0.04291206, 0.0014080717, 0.13177212, -0.0016620886, 0.09081882, -0.031675898, -0.29883888) * inp_1_0_0;
+    result1 += M4(-0.15646641, 0.0058149397, -0.034551397, -0.087699234, -0.0009914644, -1.4757978e-05, 0.00055921706, 0.23698746, -0.15453093, 0.06698371, -0.014193776, 0.055897992, -0.19766432, 0.046747115, 0.03361082, -0.63573986) * inp_1_1_0;
+    result1 += M4(0.07094494, 0.00023815216, 0.006596921, -0.05585263, 0.07675021, -0.06228464, 0.014950143, -0.0021290332, -0.12428363, 0.016943645, -0.0096276365, -0.022048702, -0.06971582, -0.029114002, 0.049153633, -0.39115208) * inp_1_2_0;
+    result1 += M4(0.049078394, 0.06519899, 0.041337896, 0.18306711, 0.06364234, -0.036350865, -0.082766965, -0.04908475, -0.03600516, 0.13349976, 0.075641125, 0.09301542, 0.098319165, -0.111341886, -0.11690513, -0.30515233) * inp_1_0_1;
+    result1 += M4(-0.047191925, 0.122746356, -0.0033969765, 0.08131301, 0.1518897, 0.02669907, 0.033575322, -0.511831, -0.18935362, 0.09478832, 0.018412145, 0.27864313, 0.4335526, 0.38276324, 0.056418765, 0.092538744) * inp_1_1_1;
+    result1 += M4(0.06391543, -0.032844223, -0.0015351484, 0.08773329, 0.0818433, -0.00886031, 0.006732896, -0.004721323, -0.0030527106, 0.0014216377, -0.04981653, 0.17145506, 0.003415348, 0.04492702, 0.032660168, -2.0050154) * inp_1_2_1;
+    result1 += M4(-0.08958046, 0.10260106, 0.11284484, 0.19449843, -0.15825003, -0.022389483, -0.1325153, -0.16857241, 0.16755177, 0.031064708, 0.1567697, 0.16521265, -0.065289006, -0.022755811, 0.03485217, 0.09884881) * inp_1_0_2;
+    result1 += M4(-0.109482475, 0.013460136, -0.04917644, -0.15271996, -0.2583299, 0.060626, -0.041091472, -0.15900281, 0.47309366, -0.03839146, -0.0045616627, 0.0008328471, 0.0082431855, -0.21283317, -0.18913719, 0.2243721) * inp_1_1_2;
+    result1 += M4(-0.030455546, -0.020884665, 0.06928861, -0.02054186, -0.051363032, -0.028426047, 0.032410964, 0.27805674, 0.09577153, 0.0018001996, -0.009598458, 0.24205303, 0.06581605, 0.032396894, 0.15634531, -0.062486712) * inp_1_2_2;
+    result2 += M4(0.04517026, -0.015449355, 0.030736623, -0.064001635, 0.10251629, -0.010003219, 0.00246948, -0.041401625, -0.07452645, 0.055657007, 0.017119868, 0.00057093386, 0.076428145, -0.13702212, 0.041210357, -0.097048655) * inp_1_0_0;
+    result2 += M4(-0.11847643, 0.07740604, 0.04646375, -0.006719404, 0.078692794, 0.018933047, -0.03411219, 0.005511014, -0.12282886, 0.0056976853, -0.0050732824, -0.020660818, -0.031830277, 0.030043423, 0.056548044, -0.090381294) * inp_1_1_0;
+    result2 += M4(-0.033105094, -0.0078620855, -0.022709917, 0.019003244, 0.024807753, 0.052204266, -0.071791224, 0.011485747, -0.07369586, 0.0137782805, 0.003582809, 0.035403106, -0.01405195, 0.07256009, 0.011241367, -0.06909385) * inp_1_2_0;
+    result2 += M4(0.026971996, 0.006361849, 0.14840193, 0.11840187, -0.23391397, 0.19595902, 0.021233503, -0.11863109, -0.02861322, -0.0805317, 0.19878447, 0.04877218, -0.03260752, 0.47443804, -0.0007973998, -0.083458565) * inp_1_0_1;
+    result2 += M4(0.10141363, 0.056519937, 0.09495047, -0.083211236, -0.33066672, 0.31982478, 0.06656332, -0.5255531, 0.39907596, -0.04551523, 0.076361425, 0.515442, 0.2894429, -0.026761035, 0.15433668, -0.22964536) * inp_1_1_1;
+    result2 += M4(-0.052999362, 0.052562866, -0.035938874, 0.032367133, -0.081125945, -0.008548732, -0.02534536, 0.09177157, -0.015444048, 0.12723202, -0.07120179, -0.0022531084, -0.018742096, 0.042202547, 0.030112537, 0.16257262) * inp_1_2_1;
+    result2 += M4(0.007041716, 0.018217154, 0.08307236, -0.04520616, -0.31561956, 0.23123385, -0.067681044, -0.12643862, 0.010874087, -0.10742594, 0.030002201, -0.14344977, 0.10406159, -0.20533821, -0.030862322, -0.10753616) * inp_1_0_2;
+    result2 += M4(0.11211696, -0.11703306, -0.029693123, 0.07388003, -0.2088053, 0.15857096, 0.047811363, -0.19972345, 0.03004797, -7.211207e-05, 0.011323185, 0.053247977, -0.11488151, -0.21737544, -0.09646544, -0.32760012) * inp_1_1_2;
+    result2 += M4(0.023682857, 0.028017636, 3.7979324e-05, 0.044192187, 0.06769071, 0.062285192, -0.00054911565, 0.044016127, -0.054126956, 0.073501885, 0.0038514957, 0.14338864, 0.07184208, 0.021787634, 0.008975992, -0.038967796) * inp_1_2_2;
+    result3 += M4(0.0076448624, 0.073063046, -0.018112276, 0.044603255, -0.028443448, 0.042257074, 0.033456415, 0.10408893, 0.013544821, -0.10530665, -0.013452262, 0.024509164, -0.032966062, 0.2765319, 0.06838193, -0.008048515) * inp_1_0_0;
+    result3 += M4(0.01256106, 0.0046958136, 0.03241983, 0.055210363, 0.07731245, -0.07009144, -0.048668608, 0.05429069, 0.07470501, 0.039248727, 0.03182757, -0.06734372, 0.1485473, -0.09281201, -0.054269433, 0.03705732) * inp_1_1_0;
+    result3 += M4(0.016695606, 0.058716543, -0.022234729, 0.010488249, 0.019232022, -0.044709843, -0.032776598, 0.12039033, -0.017063448, -0.09488618, -0.00074972864, -0.18022363, 0.035581883, -0.12771232, 0.037610672, -0.02314014) * inp_1_2_0;
+    result3 += M4(0.033441305, -0.17919269, 0.071414076, -0.040231004, -0.051545292, 0.3152309, 0.032920167, -0.050826155, 0.030751579, -0.043526605, 0.101936825, 0.10663154, -0.010965119, 0.23196171, -0.03446115, 0.012430032) * inp_1_0_1;
+    result3 += M4(-0.039667293, 0.28457764, 0.13565247, 0.021205531, 0.05632608, -0.18567143, 0.16571477, -0.23085211, 0.076178744, -0.04070206, 0.11625753, 0.11961359, 0.09332873, 0.061907627, 0.30030668, 0.10909142) * inp_1_1_1;
+    result3 += M4(0.108230695, 0.15231377, -0.0005546767, -0.19747706, 0.06423663, -0.031372365, -0.037357267, 0.15446967, 0.01659812, 0.0051198537, -0.027291223, -0.022681922, 0.057102717, 0.13700908, -0.032580305, -0.11682838) * inp_1_2_1;
+    result3 += M4(-0.0029815636, 0.13884383, 0.04761928, 0.059312716, -0.008409305, -0.9101977, -0.03828398, -0.07224407, -0.0005499478, 0.22700396, -0.007955575, 0.014039278, 0.00048419705, 0.14805353, 0.01756024, 0.08449175) * inp_1_0_2;
+    result3 += M4(-0.0013124654, 0.08395497, -0.044070862, 0.08525564, -0.0057046493, 0.1908161, -0.045428224, 0.05620147, 0.03192862, 0.23222342, 0.07045153, 0.059786994, -0.017609006, 0.22580697, -0.095051855, -0.06213206) * inp_1_1_2;
+    result3 += M4(-0.032118272, -0.05992314, 0.0014346216, -0.0144403465, -0.0040735975, -0.07336036, -0.019177906, -0.033247244, 0.036743563, 0.05132299, 0.023929443, 0.0894065, -0.02746859, -0.0016096028, 0.023279605, -0.03991766) * inp_1_2_2;
+    const V4 inp_2_0_0 = inp[2][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_2_1_0 = inp[2][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_2_2_0 = inp[2][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_2_0_1 = inp[2][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_2_1_1 = inp[2][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_2_2_1 = inp[2][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_2_0_2 = inp[2][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_2_1_2 = inp[2][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_2_2_2 = inp[2][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.0715746, -0.09631244, 0.050157297, -0.08048454, -0.0025352512, 0.16482176, -0.106414065, 0.083849244, 0.12749393, 0.20426564, 0.29415998, -0.037008047, -0.26012027, -0.14854887, 0.20277677, 0.31178087) * inp_2_0_0;
+    result0 += M4(-0.05076258, -0.13740575, 0.15595411, -0.053362656, -0.066203654, -0.16828513, 0.081790805, -0.017918047, -0.41374892, -0.52676713, -1.0831323, 0.22619742, 0.12750734, -0.14390856, -0.22360946, -0.5096736) * inp_2_1_0;
+    result0 += M4(-0.10955963, -0.24669066, 0.15493616, -0.11090137, -0.027859153, 0.03351683, 0.09520772, -0.107278876, -0.45327467, 0.0021158315, -0.11707372, -0.28413826, -0.15181288, -0.030790092, 0.18309823, -0.26073602) * inp_2_2_0;
+    result0 += M4(-0.0028697196, 0.06061011, -0.056756634, -0.036915377, -0.28824973, 0.012138959, -0.12313946, 0.10299592, 0.23378398, 0.049730666, -0.07091768, -0.01715781, -0.018962007, 0.16162728, 0.027316753, -0.008936573) * inp_2_0_1;
+    result0 += M4(0.025687302, 0.059557397, -0.20743646, 0.18490358, -0.3239818, 0.17850724, -0.08651508, 0.14011745, -0.66113037, 0.11846311, -0.061496705, 0.13422967, -0.005783129, -0.15430583, -0.26381627, 0.054521244) * inp_2_1_1;
+    result0 += M4(-0.015021453, -0.19950967, -0.27221996, -0.28598326, 0.110668495, 0.10796349, 0.05700929, -0.09480617, 0.055270392, 0.12745835, 0.116460495, -0.17917821, 0.12730812, -0.0012037748, 0.32492042, 0.08095944) * inp_2_2_1;
+    result0 += M4(0.06407335, 0.030303145, -0.08825665, -0.0035974658, 0.08393234, -0.009050897, 0.21445066, 0.043095548, 0.1661051, -0.0459125, 0.10902106, 0.039837647, -0.061346497, -0.009559113, -0.02383936, 0.0028487262) * inp_2_0_2;
+    result0 += M4(-0.1500397, 0.025134781, -0.10852966, -0.11559518, -0.18731914, 0.06851372, -0.066781044, -0.10385313, 0.17443936, -0.021997442, -0.13519152, -0.014186667, -0.18113253, 0.07363012, 0.12357896, 0.11021419) * inp_2_1_2;
+    result0 += M4(-0.005192235, 0.044567242, -0.011068163, -0.018504843, -0.04650239, -0.009309463, -0.07613297, -0.099593356, -0.029223667, -0.09067077, -0.029125804, -0.08720748, -0.004944248, 0.20919052, -0.051089592, -0.086393625) * inp_2_2_2;
+    result1 += M4(-0.079497606, 0.033001993, -0.0433299, -0.49341437, 0.06402561, 0.027012901, -0.017186008, -0.026205903, 0.20847131, -0.17379077, -0.1460187, -0.3422193, -0.028837888, 0.14444311, 0.017298697, 0.16118568) * inp_2_0_0;
+    result1 += M4(0.1362322, 0.0049404167, -0.0545727, 0.036812954, 0.029849706, -0.041181613, -0.011156492, -0.10626014, 0.4812216, -0.1561386, 0.13164558, -0.38440028, 0.09642372, -0.07784491, 0.004167074, -0.54048723) * inp_2_1_0;
+    result1 += M4(0.22648239, -0.0008470028, 0.017957706, -0.018039277, -0.015313996, 0.014065825, 0.015366776, 0.10012267, 0.014650181, 0.018891001, -0.008666813, 0.10578885, -0.24156433, -0.06182133, -0.0048173345, 0.50967747) * inp_2_2_0;
+    result1 += M4(0.04990316, 0.077742726, -0.07985242, -0.23526481, 0.010774825, -0.018184526, -0.032785896, -0.1857747, -0.23976691, -0.052705243, -0.35834587, 0.13117231, 0.01347248, -0.043906253, 0.032065123, -0.27442545) * inp_2_0_1;
+    result1 += M4(-0.199354, -0.053708132, -0.076112315, -0.13419336, -0.08698115, -0.1992096, -0.0026194518, -0.49119824, -0.50951654, 0.10993369, 0.17314698, -0.43758488, -0.2935566, -0.011501036, -0.10976056, 0.4501387) * inp_2_1_1;
+    result1 += M4(-0.21165654, 0.025460485, 0.055044506, -0.18715349, 0.26253015, 0.015346683, -0.0065055043, -0.1598433, -0.065605536, -0.025775231, -0.016590733, 0.31189066, 0.08281263, -0.0045969966, -0.13699894, -0.097940974) * inp_2_2_1;
+    result1 += M4(-0.088196106, 0.03208788, -0.06850063, -0.18676445, 0.13442639, 0.06030712, -0.062297534, -0.12515818, 0.051921774, -0.071406096, -0.14802997, 0.037173603, -0.06478699, -0.04161509, -0.07285825, -0.009940458) * inp_2_0_2;
+    result1 += M4(-0.13968326, -0.06019821, -0.0882567, -0.2698704, -0.09788051, -0.1485394, -0.085379414, 0.0072728456, 0.03298984, -0.074674346, -0.030420514, 0.17290293, 0.04263921, -0.11421748, -0.019576881, 0.2684657) * inp_2_1_2;
+    result1 += M4(-0.1025962, -0.011311065, 0.01694238, -0.13532774, 0.0062958077, -0.058460772, 0.09474729, -0.17248796, 0.06978807, -0.030376935, 0.0025259845, 0.27620357, -0.04003609, 0.0008251506, 0.09974402, -0.19953759) * inp_2_2_2;
+    result2 += M4(-0.0274369, -0.02785617, 0.111271836, -0.04777609, 0.022969048, -0.0103979325, -0.029450497, 0.071567275, -0.17947961, 0.3219096, -0.19316356, 0.06724893, 0.16150929, -0.17940994, 0.13669962, 0.0322664) * inp_2_0_0;
+    result2 += M4(-0.063206606, -0.004748452, -0.047064275, -0.10338681, -0.03555205, 0.06408232, -0.11194569, 0.024295783, -0.5038483, 0.5358632, -0.025267152, -0.43657935, -0.11281369, 0.21069881, -0.0877243, 0.23032966) * inp_2_1_0;
+    result2 += M4(0.09157177, -0.101289205, -0.0045268014, 0.007126031, 0.076024644, -0.011473527, -0.0014426362, -0.0772565, -0.066013575, 0.0573791, -0.057972565, -0.050329443, 0.13471925, -0.18278362, -0.124123216, -0.24296595) * inp_2_2_0;
+    result2 += M4(0.0018280116, 0.017851619, 0.06933558, 0.2027289, 0.14181142, -0.0031327193, 0.10318157, 0.06581663, 0.1528262, 0.07430443, -0.02498459, -0.03398527, -0.121124454, 0.0130372215, -0.04157365, 0.13387349) * inp_2_0_1;
+    result2 += M4(-0.2677744, -0.029308412, -0.07962408, -0.12204546, -0.29457334, 0.030129738, -0.26925707, -0.22190627, 0.110479586, 0.3287684, -0.14959732, 0.17304076, -0.04718754, -0.08847532, -0.1267441, -0.26355487) * inp_2_1_1;
+    result2 += M4(-0.09800573, -0.14139035, 0.04140986, -0.18992579, 0.028541153, -0.0329216, 0.0016428916, 0.041346528, 0.009479444, 0.1538949, -0.016167583, 0.14781687, -0.20410268, -0.08003033, 0.058599915, 0.011661855) * inp_2_2_1;
+    result2 += M4(-0.08390431, -0.015559658, 0.018878765, -0.12197927, 0.054793455, -0.03990255, -0.011211109, 0.036316004, -0.00909181, 0.01052049, -0.07726077, 0.0054688193, -0.058225293, 0.025337262, -0.054769665, 0.0038822803) * inp_2_0_2;
+    result2 += M4(-0.042446077, -0.077310875, -0.015256182, 0.06345937, 0.073480725, 0.09065197, -0.0731339, 0.0723991, -0.0973175, -0.004725554, 0.00842376, -0.0057924674, 0.16431709, -0.041569393, -0.0024132037, 0.09127265) * inp_2_1_2;
+    result2 += M4(0.103879355, -0.114007644, -0.036526263, -0.09562801, 0.026349826, -0.077657074, -0.0014605734, 0.020703465, 0.00056508253, -0.034128983, 0.00072431617, 0.0124235535, 0.119479515, 0.027588964, -0.040412117, -0.0019401097) * inp_2_2_2;
+    result3 += M4(-0.0054999315, 0.054679673, -0.0046336288, 0.017204197, 0.01873656, 0.053969342, 0.0022390555, -0.079477236, -0.056740683, 0.061366238, -0.14898393, -0.009038732, 0.08329993, -0.08009324, 0.089084126, -0.052381206) * inp_2_0_0;
+    result3 += M4(-0.07229899, -0.23929752, 0.045575928, -0.08491341, -0.037206728, -0.066858895, -0.009566649, -0.16403022, 0.070830956, 0.24849686, 0.022231523, -0.60494363, -0.12693338, 0.09039926, -0.061455548, 0.029116308) * inp_2_1_0;
+    result3 += M4(0.14467773, 0.011604675, -0.011593841, 0.3062551, 0.014567709, 0.07741014, -0.012507825, 0.10407626, 0.06588569, 0.2327419, -0.021636222, 0.32575372, 0.0069890674, -0.019714063, -0.039952785, -0.15029353) * inp_2_2_0;
+    result3 += M4(-0.016747722, -0.057078633, 0.032135896, 0.03921812, 0.01964165, -0.041367184, 0.034990914, 0.03307513, -0.008712541, 0.36230156, -0.009524529, -0.013199496, -0.06960267, 0.11308598, -0.025458774, -0.016773175) * inp_2_0_1;
+    result3 += M4(0.10539831, 0.06910462, 0.10081203, -0.25462282, -0.051628787, 0.26734698, -0.09425403, -0.10206043, 0.0900536, 0.18957601, 0.024502385, 0.017249644, 0.013259816, 0.3805416, 0.09170492, -0.11961444) * inp_2_1_1;
+    result3 += M4(0.03674796, -0.20332646, -0.0019113279, -0.049671765, 0.12674725, 0.016929649, -0.019033445, -0.12554397, 0.057757977, 0.0079718605, -0.03455191, 0.012654533, 0.10924967, 0.13866869, -0.06353784, -0.15997352) * inp_2_2_1;
+    result3 += M4(-0.032977168, -0.008423808, 0.0131768845, -0.017573318, 0.0020663647, 0.05378569, -0.009707578, 0.01458635, -0.039570022, 0.26450455, -0.09522793, -0.0082146, 0.03125363, -0.0039754794, 0.0103347115, -0.018126415) * inp_2_0_2;
+    result3 += M4(0.053846017, -0.2637847, 0.034869306, -0.031385496, -0.049894933, 0.11334788, -0.050957955, -0.07865399, 0.0110876765, 0.19674455, 0.02882469, -0.008416688, 0.0094687035, -0.20319644, -0.11101057, -0.08230348) * inp_2_1_2;
+    result3 += M4(0.0044784476, 0.023611512, -0.042547744, 0.0007483636, 0.05025809, 0.14764841, 0.00044558995, 0.04103793, 0.048046812, 0.062373303, -0.014592626, 0.07766575, -0.0020092498, -0.0069300635, 0.03421132, -0.16338684) * inp_2_2_2;
+    const V4 inp_3_0_0 = inp[3][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_3_1_0 = inp[3][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_3_2_0 = inp[3][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_3_0_1 = inp[3][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_3_1_1 = inp[3][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_3_2_1 = inp[3][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_3_0_2 = inp[3][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_3_1_2 = inp[3][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_3_2_2 = inp[3][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.0020083024, -0.59463024, 0.13003162, 0.27622712, 0.51078737, -0.19404446, 0.12455177, 0.27357444, -0.00015589895, 0.08237507, 0.060955554, -0.013423829, -0.13043714, -0.26090437, -0.0061712246, 0.057619814) * inp_3_0_0;
+    result0 += M4(0.22813018, -0.16819888, 0.12644678, -0.06749888, 0.6929881, 0.06584952, 0.2152027, -0.0030935707, 0.03527825, 0.07355563, 0.20881042, -0.1287684, 0.006924962, -0.3719862, -0.036988992, 0.20827514) * inp_3_1_0;
+    result0 += M4(0.049787976, -0.1781383, 0.054748017, 0.003178183, 0.44286513, -0.21408647, 0.2594575, -0.7740605, 0.033387452, 0.021950949, -0.022106573, -0.0067378515, 0.13417983, -0.11796911, -0.031810988, 0.1171123) * inp_3_2_0;
+    result0 += M4(-0.18528815, 0.35193694, 0.11649766, -0.39793167, 0.08550548, -0.007938471, 0.20756447, -0.0918376, -0.1510857, -0.023432646, -0.12200965, 0.07017334, 0.26202187, 0.2199531, 0.21588492, -0.1368237) * inp_3_0_1;
+    result0 += M4(-0.44707954, 0.19176868, 0.17061797, 0.18040551, -0.13039091, -0.10258424, -0.16008896, 0.037404172, 0.117038585, -0.17250147, -0.1328998, 0.052930426, -0.44167283, -0.13420883, -0.23059113, 0.054577902) * inp_3_1_1;
+    result0 += M4(-0.12896018, 0.0633688, 0.034150008, -0.12148736, -0.004690631, 0.04905833, 0.27947712, 0.060562916, -0.03636501, 0.10707534, 0.055300053, -0.08954744, 0.051630456, 0.00094299554, 0.061553795, -0.0014282514) * inp_3_2_1;
+    result0 += M4(-0.14921282, -0.45711362, -0.957326, 0.26230615, 0.037424088, -0.033945464, 0.114703685, -0.0057828487, -0.08853224, 0.034291565, 0.032943837, -0.005019218, 0.005135216, -0.12015115, -0.18748857, -0.05337296) * inp_3_0_2;
+    result0 += M4(0.087564476, -0.1250068, -0.3363717, 0.18351421, 0.05174429, 0.049167316, -0.049760886, 0.007353514, -0.037329644, -0.016148722, -0.12699443, 0.014485368, 0.105171196, -0.31134298, -0.37899444, 0.07498702) * inp_3_1_2;
+    result0 += M4(-0.020149319, 0.124999724, -0.12147029, -0.00096658675, 0.0832416, -0.08173243, 0.05076248, 0.052645613, -0.0073318128, 0.077881485, 0.11520081, -0.0016521994, -0.0037119072, 0.09793644, 0.061810687, 0.029145136) * inp_3_2_2;
+    result1 += M4(-0.12472872, 0.07407384, -0.07791997, -0.7134498, 0.3457181, 0.018778412, -0.064711064, -2.43281, -0.054541327, 0.04039896, -0.008637337, 0.002681813, -0.0026259732, -0.11904751, 0.019719794, 0.19572537) * inp_3_0_0;
+    result1 += M4(0.18888874, 0.020963661, -0.018200552, -0.032447737, -0.15910539, 0.47710067, -0.49904862, -1.4134532, -0.084259026, 0.08839054, 0.028906915, 0.104726486, 0.29923728, -0.08374105, 0.01574318, -0.13314894) * inp_3_1_0;
+    result1 += M4(0.00032150888, -0.022052694, -0.015426221, 0.08341028, -0.21296762, 0.26484624, -0.1642875, -1.1250306, -0.085825145, 0.020342987, -0.004617357, 0.10114876, -0.013172022, -0.07820508, -0.004570691, 0.04852303) * inp_3_2_0;
+    result1 += M4(-0.51067257, -0.017741462, -0.30039522, -1.2571963, -0.02236554, 0.025866626, 0.35474715, -0.11294425, 0.015856761, -0.15779603, 0.004964842, -0.10562984, -0.092869416, -0.09270884, 0.023389773, -0.1594219) * inp_3_0_1;
+    result1 += M4(0.109542504, 0.13075843, -0.053791624, -0.2583805, -0.0003216644, 0.09596493, 0.57191336, 0.1930133, 0.36178964, -0.32451582, 0.076985724, -0.122095495, -0.3093755, -0.013410467, 0.11794235, -0.37326223) * inp_3_1_1;
+    result1 += M4(0.09745649, 0.110358074, 0.026718691, -0.20241807, -0.03151634, 0.046703037, 0.13132267, 0.13586995, 0.0039782166, 0.023424538, -0.06189003, 0.09849016, 0.021251155, -0.027039757, -0.001076575, 0.1751954) * inp_3_2_1;
+    result1 += M4(-0.9915245, -0.42759714, -0.6206918, 0.44665846, 0.07352433, -0.08387705, -0.03350734, 0.22847399, 0.026893489, -0.0028833593, -0.07794939, -0.1306795, -0.039633114, -0.055868, -0.061232213, 0.15494743) * inp_3_0_2;
+    result1 += M4(-0.36546615, -0.16674288, 0.036561977, 0.16032474, 0.025758734, 0.07587018, 0.14069304, -0.0019422671, -0.22332664, 0.109017774, 0.10702005, 0.007700021, -0.42372864, -0.049412824, 0.15198228, -0.11751534) * inp_3_1_2;
+    result1 += M4(-0.076892026, -0.10194194, 0.023829062, -0.0664451, 0.033672974, -0.024957536, -0.049628306, 0.05266212, 0.14750876, 0.012939363, -0.06411259, -0.03776985, -0.01884732, 0.03957383, -0.021288283, -0.044852577) * inp_3_2_2;
+    result2 += M4(0.00025199563, 0.096507885, 0.035680834, 0.06834127, 0.31596154, 0.5993435, -0.13442408, -1.0987302, 0.033409167, -0.028566176, 0.06360105, -0.016831838, 0.07198026, 0.0160935, -0.09025124, 0.039986104) * inp_3_0_0;
+    result2 += M4(0.27852255, -0.1456235, 0.026425557, -0.03960402, 0.99083656, -0.24289148, 0.255672, -0.7740539, 0.005261177, -0.058641613, 0.33040568, -0.09337607, 0.05810956, 0.07106933, -0.115775965, 0.17179202) * inp_3_1_0;
+    result2 += M4(0.05257131, -0.021596745, 0.0068275137, 0.046166256, 0.7031302, 0.034376085, -0.13304152, -0.29976267, 0.08550005, -0.0020981333, 0.09808359, 0.07445061, 0.061775465, 0.04428485, -0.06592481, 0.054875463) * inp_3_2_0;
+    result2 += M4(-0.64612305, 1.2113901, 0.009581094, -0.8400584, 0.046426214, -0.09642886, -0.06831416, -0.07444592, -0.019154096, 0.065491885, -0.028710717, -0.069172874, -0.14328499, 0.17614238, -0.14039895, 0.049561076) * inp_3_0_1;
+    result2 += M4(-0.27135545, 0.26022336, 0.008533434, -0.13182087, 0.06728565, 0.22086637, 0.06302549, 0.13521333, -0.3080801, -0.38079894, 0.20361297, -0.11221058, -0.20414463, 0.050636705, -0.022766195, -0.38828018) * inp_3_1_1;
+    result2 += M4(-0.15456447, -0.03646629, 0.10671977, 0.040676594, 0.10400211, 0.026499726, -0.100129865, 0.012024702, 0.13864364, 0.08457329, -0.02822368, -0.022809839, -0.032735273, 0.05287141, 0.031021947, 0.050165605) * inp_3_2_1;
+    result2 += M4(-0.5396394, 0.59668887, -0.14847545, -0.11262023, -0.01689237, -0.05919283, -0.009492103, -0.014342331, -0.019490363, -0.00014506304, 0.028579397, 0.00881577, -0.02950097, 0.020590046, -0.04593803, -0.06230642) * inp_3_0_2;
+    result2 += M4(-0.13129808, -0.032387625, -0.11815697, -0.035777994, -0.031615224, 0.03932641, 0.033151463, -0.0030484225, 0.078017905, 0.038734343, 0.0287011, 0.08592658, -0.10403654, 0.19592181, 0.020191323, 0.038593575) * inp_3_1_2;
+    result2 += M4(0.13677305, -0.027477767, -0.08110967, -0.13846825, 0.03510477, 0.06813107, -0.0028038565, 0.074799486, 0.048010178, -0.0062584206, -0.025137382, -0.03969312, 0.020384584, 0.020166244, -0.003604738, 0.0026067435) * inp_3_2_2;
+    result3 += M4(-0.07958163, 0.226626, 0.010839079, -0.15146959, -0.46411514, -0.9746635, -0.16067171, 0.26086998, -0.008847108, 0.1492069, 0.08893505, -0.009487972, -0.06220731, 0.06247489, -0.061906796, 0.024931276) * inp_3_0_0;
+    result3 += M4(0.1605299, -0.050733022, -0.009947459, 0.12511593, -0.070824474, -0.056747224, 0.05806642, 0.42568368, -0.07097865, -0.09931744, -0.037423436, 0.060617164, 0.0150114, -0.08423409, -0.05806379, 0.092213616) * inp_3_1_0;
+    result3 += M4(-0.0023733436, -0.071667895, -0.026429838, 0.17737049, -0.2254883, -0.45036575, -0.02305606, 0.37234473, -0.024518099, -0.07007941, 0.09261846, 0.24610615, -0.008102975, 0.094132714, -0.04586088, 0.11520861) * inp_3_2_0;
+    result3 += M4(0.04834176, -0.45825547, 0.15551898, -0.6823625, 0.077481635, -0.3181704, 0.1819974, 0.007107567, -0.07662808, -0.0008196648, -0.10875353, 0.0067090136, -0.04190695, 0.03827345, -0.14126761, -0.051619746) * inp_3_0_1;
+    result3 += M4(0.37930316, -0.04407946, -0.01238782, 0.23310061, 0.40887487, -0.719703, 0.48665968, 0.07135413, 0.24413355, 0.18634869, 0.3390411, -0.035839304, -0.07502038, -0.67640567, 0.0016627117, -0.02085262) * inp_3_1_1;
+    result3 += M4(0.035987593, 0.07719589, 0.096374325, -0.16219136, 0.32538247, -0.87211215, -0.07418743, 0.062578045, -0.16020074, -0.15909803, -0.05066982, -0.017460218, -0.04726886, 0.039209247, -0.014914555, -0.052938584) * inp_3_2_1;
+    result3 += M4(-0.012261669, -0.32118237, -0.022893699, -0.45062086, 0.046327095, 0.058009263, -0.065376736, 0.0055734706, -0.008084718, -0.17385426, -0.010035008, -0.006593194, -0.004550724, 0.09920785, -0.049575035, -0.013862305) * inp_3_0_2;
+    result3 += M4(0.17086881, 0.014676094, -0.014210215, -0.076593995, -0.017158492, 0.046289034, 0.07802933, 0.012850987, 0.036605753, -0.02279402, 0.10354422, -0.033762064, -0.029116895, 0.07669946, -0.054344196, -0.096501894) * inp_3_1_2;
+    result3 += M4(-0.023615815, 0.07025445, -0.08641296, 0.023666015, -0.018913722, 0.12914129, -0.025764482, 0.023226101, -0.030333309, 0.09175346, -0.037754275, 0.013420556, -0.051498346, -0.06312313, 0.008825869, -0.030032167) * inp_3_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(2, 2);
+    imageStore(out_image, output_base + ivec2(0, 0), max(result0, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 0), max(result1, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(0, 1), max(result2, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 1), max(result3, V4(0.0)));
+}
+
+//!DESC ArtCNN C4F16 (Conv2D-4-ReLU)
+//!COMPUTE 24 32 12 16
+//!HOOK LUMA
+//!BIND conv2d_3
+//!SAVE conv2d_4
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared V4 inp[4][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(2, 2);
+            inp[0][y][x] = V4(conv2d_3_mul * texelFetch(conv2d_3_raw, input_base + ivec2(0, 0), 0));
+            inp[1][y][x] = V4(conv2d_3_mul * texelFetch(conv2d_3_raw, input_base + ivec2(1, 0), 0));
+            inp[2][y][x] = V4(conv2d_3_mul * texelFetch(conv2d_3_raw, input_base + ivec2(0, 1), 0));
+            inp[3][y][x] = V4(conv2d_3_mul * texelFetch(conv2d_3_raw, input_base + ivec2(1, 1), 0));
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(-0.0040135784, 0.0032267163, 0.0077154385, -0.0131194005);
+    V4 result1 = V4(0.00494108, 0.012729458, -0.007542627, 0.009159574);
+    V4 result2 = V4(-0.0029531752, -0.08500148, -0.007686109, -0.0058430806);
+    V4 result3 = V4(-0.0036268765, 0.012139913, -0.005200553, -0.008799173);
+    const V4 inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.022446819, -0.09229735, -0.0010310403, -0.02886567, -0.00047958214, 0.018106725, 0.03281179, -0.03424525, -0.024050377, 0.093056306, 0.062247727, -0.09075345, 0.017732942, 0.20980102, 0.055907458, -0.032751247) * inp_0_0_0;
+    result0 += M4(-0.021193886, 0.031856388, -0.030064065, 0.08287286, 0.006676548, 0.1282676, 0.045911342, -0.060882766, 0.031217102, 0.027770746, -0.0755595, 0.1300494, -0.01657229, -0.04097931, -0.043443713, 0.02746677) * inp_0_1_0;
+    result0 += M4(0.020963114, -0.018738257, -0.0023086926, 0.03609221, -0.005606688, 0.0063512777, 0.0068921973, 0.002232806, -0.014810783, 0.011125607, 0.0073286225, 0.022102851, 0.0022564398, 0.016772412, 0.022617707, -0.012849541) * inp_0_2_0;
+    result0 += M4(-0.01166327, 0.00764596, -0.1432118, 0.11700769, 0.007080215, -0.20993969, -0.09295115, 0.048322495, 0.0017307845, -0.38891366, -0.037892267, 0.037722066, 0.068878174, 0.41997644, -0.039344516, -0.020811452) * inp_0_0_1;
+    result0 += M4(-0.00054955384, 0.014067522, 0.29207587, -0.16043621, -0.01351949, -0.08538314, -0.18636976, 0.19134319, 0.05039821, -0.093454875, 0.23129071, -0.29693934, -0.013584321, 0.08959259, -0.2683566, 0.21759026) * inp_0_1_1;
+    result0 += M4(0.012457035, 0.018976199, -0.10622637, 0.08818159, 0.011355054, 0.005865674, -0.018169943, -0.0063354126, -0.020067457, -0.032704737, -0.04071966, -0.021879561, 0.0071899095, 0.018855078, 0.12129616, -0.098034054) * inp_0_2_1;
+    result0 += M4(0.0065247775, -0.08215552, -0.012008458, 0.01703386, -0.09267752, -0.05647333, 0.020818327, -0.028593764, -0.014271322, -0.03788656, -0.020144267, 0.057078477, -0.008407014, 0.26333922, 0.019777702, -0.039687045) * inp_0_0_2;
+    result0 += M4(-0.064684056, 0.0026886077, -0.076331764, 0.09625828, 0.1110674, -0.045051012, 0.09687265, -0.05024201, -0.11028242, -0.07762572, -0.07028817, 0.036931906, 0.006109739, -0.08666, 0.017680138, 0.013017057) * inp_0_1_2;
+    result0 += M4(-0.00059720327, -0.03823437, 0.018477794, -0.052589536, -0.07530563, 0.043434873, -0.010242496, -0.009225539, 0.009707166, 0.0665768, -0.0029107493, 0.025805281, -0.017479628, 0.037734512, 0.028485654, -0.06030078) * inp_0_2_2;
+    result1 += M4(-0.0040805386, -0.04037355, -0.016298028, -0.10901159, 0.0075836866, 0.068849795, -0.0015867921, 0.08682354, -0.023941765, 0.09033158, 0.005955157, 0.07716451, -0.00027787118, -0.0027789993, 0.02263391, 0.03503209) * inp_0_0_0;
+    result1 += M4(-0.07058509, -0.08898672, -0.010795215, -0.24106635, 0.060452018, 0.027231239, 0.010219462, 0.12779248, -0.018958434, 0.009836416, -0.0048490902, -0.04708482, -0.0052001905, 0.0869615, -0.0153578855, 0.21318588) * inp_0_1_0;
+    result1 += M4(0.0018951882, 0.029790182, -0.018424176, 0.093001716, 0.021929987, 0.033413723, -0.0014516768, 0.028860403, -0.029973764, -0.038182214, -0.014042475, -0.113934435, -0.05061862, 0.018797146, 0.0062874416, 0.00840364) * inp_0_2_0;
+    result1 += M4(0.09108281, 0.12842284, -0.018321656, 0.101437524, 0.027001908, -0.1170763, -0.02120495, 0.011102345, 0.01890289, 0.050531536, -0.0261549, 0.11677346, -0.09126036, 0.018427776, 0.019214539, -0.12438176) * inp_0_0_1;
+    result1 += M4(0.015747905, 0.089796506, 0.070704944, 0.14218248, -0.25985935, 0.06523569, -0.074167654, -0.2468187, 0.052781288, 0.16311482, 0.011219645, 0.23202926, 0.29769585, -0.14658746, -0.011744472, -0.1010643) * inp_0_1_1;
+    result1 += M4(0.019483117, -0.081753485, -0.04673089, 0.004953991, -0.01471788, -0.057692084, -0.014760175, 0.004616836, 0.0422738, 0.07234505, 0.016358959, 0.10570093, -0.10613088, 0.0013665945, 0.056043588, 0.033560395) * inp_0_2_1;
+    result1 += M4(-0.032377638, -0.036992475, -0.11856061, -0.06043218, -6.167084e-05, 0.071027756, -0.0020108805, 0.18424764, -0.019465916, 0.02570314, -0.063401304, 0.005627003, 0.013067235, -0.08386608, 0.046325788, -0.07629352) * inp_0_0_2;
+    result1 += M4(-0.03403502, -0.21124011, 0.128395, -0.118983746, 0.11138527, 0.18360862, 0.15476844, 0.20760833, -0.069354326, -0.32101798, -0.17294091, 0.0053785504, -0.007118223, 0.13378446, -0.22533989, -0.1316874) * inp_0_1_2;
+    result1 += M4(-0.0032518269, 0.13455972, -0.047548614, 0.006280591, 0.014651311, 0.18860312, 0.012555325, 0.32387522, -0.00876885, 0.06728457, -0.03561065, -0.008271451, -0.027320381, -0.08463112, 0.123492375, -0.17134361) * inp_0_2_2;
+    result2 += M4(0.04966542, -0.014303865, 0.009559554, 0.050956815, 0.022178259, 0.051871855, 0.014207632, 0.019486817, -0.007377738, 0.063087024, 0.0013534816, 0.073808886, 0.097131714, -0.031721152, -0.0050633196, 0.0027983838) * inp_0_0_0;
+    result2 += M4(-0.071889535, -0.07981853, 0.029291, 0.0133744525, 0.02921235, -0.11562819, -0.038736906, 0.040879827, -0.05101825, 0.020087246, 0.027933752, -0.07056633, 0.024828767, 0.020775083, -0.03545826, 0.029901035) * inp_0_1_0;
+    result2 += M4(0.031110793, -0.106053896, -0.10874414, 0.06562912, 0.015990185, 0.07383382, 0.034378067, -0.043125585, 0.038731106, -0.021163106, -0.07850288, 0.048384033, -0.026847137, -0.09662953, -0.045504253, 0.08047158) * inp_0_2_0;
+    result2 += M4(-0.10335108, -0.01401889, 0.0038016094, -0.11588568, 0.036600247, 0.037577584, -0.007868014, -0.09576454, -0.018236142, -0.02697432, -0.025315316, 0.06763838, 0.17294714, 0.0654633, -0.02221289, 0.010515907) * inp_0_0_1;
+    result2 += M4(0.031055294, 0.0437143, -0.030369015, 0.25869074, -0.080643415, 0.05039154, 0.061441638, -0.14613687, -0.06329736, -0.04495888, -0.037863605, -0.06050588, -0.037237942, 0.04440609, 0.15861167, 0.059269182) * inp_0_1_1;
+    result2 += M4(0.0361052, -0.017285489, -0.15113652, 0.12752944, 0.001336428, -0.052559424, -0.19642851, 0.095575675, 0.065766186, -0.020980414, -0.1751973, -0.027264522, -0.16278692, -0.07947443, 0.041906893, -0.1923021) * inp_0_2_1;
+    result2 += M4(0.0058025694, -0.10522837, -0.003142448, 0.029614868, -0.12325673, -0.10741578, 0.0011671841, 0.008194599, 0.02683286, 0.05202333, -0.0081239175, 0.054529086, -0.0066502932, -0.01873842, 0.00828223, -0.008685434) * inp_0_0_2;
+    result2 += M4(0.011555687, 0.019120391, 0.0068035405, -0.033768255, -0.11139161, -0.07871454, 0.016408984, -0.08887099, -0.009325316, -0.014493788, -0.0042881635, -0.010129332, -0.028416067, -0.06053119, -0.028769666, -0.0074731703) * inp_0_1_2;
+    result2 += M4(-0.13009775, -0.04216335, 0.03589062, -0.05918483, 0.0063349833, 0.075580046, -0.06637416, -0.037039958, -0.11341202, 0.011516089, 0.03915498, 0.015401149, 0.09263449, -0.043401238, 0.035506167, 0.07418732) * inp_0_2_2;
+    result3 += M4(-0.055232104, -0.052181397, 0.09712439, 0.053068426, 0.008184627, 0.024033103, 0.0064768447, 0.01491977, -0.10160054, 0.056887053, -0.08783956, -0.15666912, 0.023039022, 0.10843832, -0.005499212, 0.07572511) * inp_0_0_0;
+    result3 += M4(0.01975557, 0.14321215, -0.119914174, 0.083147004, -0.075017564, 0.060033094, 0.02153906, -0.097562775, 0.14652961, 0.14147766, 0.12143339, 0.009040502, 0.029516807, 0.2184188, 0.13927828, 0.024003804) * inp_0_1_0;
+    result3 += M4(0.04161908, -0.12291186, 0.014007055, -0.0044366475, 0.065806784, 0.021362163, -0.03280152, 0.009637781, -0.0008115923, -0.11553343, -0.20894948, -0.039682742, -0.075024076, 0.094884165, 0.006231465, -0.021898488) * inp_0_2_0;
+    result3 += M4(0.07448278, -0.08064785, 0.1783025, 0.34271577, 0.028346969, -0.16897051, 0.031269226, -0.20038049, 0.032590013, -0.21115056, 0.0056216186, 0.04599637, -0.15385234, 0.055903055, 0.14891788, -0.08639215) * inp_0_0_1;
+    result3 += M4(0.33081916, 0.18709011, 0.10239755, 0.14202496, 0.074805714, 0.094217606, 0.078011304, 0.13345073, 0.18732202, -0.10334045, -0.2688966, 0.016904162, -0.104053885, -0.25665408, 0.5058878, -0.12103951) * inp_0_1_1;
+    result3 += M4(-0.080311626, 0.0096476115, -0.018007856, 0.0033822898, -0.040847033, 0.00077008334, -0.06762089, -0.019284576, -0.046603885, 0.05875434, 0.020478599, -0.015789887, 0.15411441, 0.20997126, -0.055525854, 0.036925472) * inp_0_2_1;
+    result3 += M4(0.036129907, -0.21834287, 0.046575624, 0.09891928, -0.049099892, 0.0012149358, -0.0941673, 0.06713417, 0.005362152, -0.008132467, 0.029246638, -0.025881121, -0.021541959, 0.1865162, -0.056459565, 0.15184881) * inp_0_0_2;
+    result3 += M4(-0.099397436, 0.11888237, 0.02868581, 0.023543233, 0.08439208, -0.22925763, -0.072643846, -0.19373773, -0.03718246, -0.043030668, -0.0279274, -0.02950604, 0.014288387, 0.12906073, 0.027930567, -0.028679885) * inp_0_1_2;
+    result3 += M4(0.035180163, 0.0027005104, 0.0058912137, 0.0039001005, -0.013516835, -0.063876055, 0.068691954, 0.050706748, 0.02708764, 0.11582471, -0.04711184, -0.0068420544, -0.05498892, 0.094348386, -0.051397104, 0.0029429044) * inp_0_2_2;
+    const V4 inp_1_0_0 = inp[1][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_1_1_0 = inp[1][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_1_2_0 = inp[1][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_1_0_1 = inp[1][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_1_1_1 = inp[1][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_1_2_1 = inp[1][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_1_0_2 = inp[1][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_1_1_2 = inp[1][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_1_2_2 = inp[1][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.0128763085, 0.052068323, -0.011954824, 0.0021608714, 0.00030223568, 0.017587025, -0.01058941, 0.008313421, -0.01251023, 0.29738817, -0.17888871, 0.17669652, 0.02183395, 0.11471337, 0.012121865, -0.056569528) * inp_1_0_0;
+    result0 += M4(0.013480782, -0.30869487, 0.12514831, -0.056587443, -0.06087438, -0.043470133, -0.12944093, 0.1333073, -0.033362042, 0.16611177, 0.26333383, -0.3493265, -0.012774537, 0.01958674, -0.025693916, -0.00576545) * inp_1_1_0;
+    result0 += M4(-0.0045791795, 0.057620887, 0.031712543, -0.021927495, 0.034111075, 0.04401428, -0.00932385, 0.02523834, -0.05177421, -0.037475258, -0.00818403, 0.18527389, 0.0073408224, 0.013466603, -0.018797964, -0.008819587) * inp_1_2_0;
+    result0 += M4(0.03511881, -0.31476012, -0.028296899, 0.014868918, -0.053283457, -0.11248065, -0.05588429, 0.052380826, 0.0022158825, -0.20020013, -0.013065737, 0.0059395954, -0.026061038, 0.009230161, 0.041668627, -0.04549138) * inp_1_0_1;
+    result0 += M4(-0.03102469, 0.048471652, -0.18547377, 0.11187585, -0.03838462, 0.062065408, -0.25089842, 0.27000895, 0.15203376, 0.1822979, 0.024691727, -0.05018225, 0.11352361, -0.13844427, -0.08078384, 0.16746117) * inp_1_1_1;
+    result0 += M4(0.05993513, 0.0053647747, -0.051664807, -0.009675976, -0.034741007, -0.016219925, -0.06747187, 0.08026824, 0.13252358, 0.2971501, 0.024876906, 0.021718679, -0.031329714, -0.0050613126, 0.085378274, -0.09904521) * inp_1_2_1;
+    result0 += M4(-0.057906702, -0.11236472, 0.023313101, -0.02293448, -0.03768937, -0.2251109, -0.016215017, -0.00950604, 0.068863146, 0.30394804, -0.012602742, 0.013618551, -0.014835617, 0.28404757, -0.0015931885, -0.02047274) * inp_1_0_2;
+    result0 += M4(0.10332839, 0.14611422, 0.05431722, -0.060723606, 0.09322961, 0.15063441, 0.03119704, 0.022710817, 0.01185925, 0.044084266, 0.05836641, -0.04914897, -0.11924304, -0.10219539, -0.023038983, -0.003801836) * inp_1_1_2;
+    result0 += M4(-0.08029915, -0.046139803, 0.008697404, -0.01117896, -0.043575782, -0.09271846, -0.0020342334, -0.014879644, -0.06671466, -0.02011031, 0.023232145, -0.06101047, 0.0013811433, 0.077171504, 0.034526013, -0.060139507) * inp_1_2_2;
+    result1 += M4(-0.019680703, -0.006418717, -0.004702196, 0.21885663, -0.019759674, 0.0102063, -0.002012741, 0.02891873, 0.08375299, 0.04083115, -0.008229031, -0.070820324, -0.033556238, -0.009796709, 0.0035726011, 0.120267294) * inp_1_0_0;
+    result1 += M4(0.22270824, -0.05971591, 0.014297061, 0.16603453, -0.17384386, -0.082323544, -0.012659822, -0.26011658, -0.39758298, -0.27216193, -0.0003004569, 0.14809889, -0.017855754, -0.12187555, -0.0056101284, -0.36598822) * inp_1_1_0;
+    result1 += M4(-0.0053077796, 0.07974863, 0.0044853278, 0.17476735, -0.05587634, 0.000478736, 4.7219305e-06, 0.013212377, 0.17053604, -0.061615106, 0.034866598, -0.1701907, 0.037163932, 0.0093364, -0.0059611164, 0.031372953) * inp_1_2_0;
+    result1 += M4(-0.005903216, -0.047463845, -0.0034881225, 0.020824652, -0.009203731, 0.053911712, 0.04947658, 0.004140391, 0.102251, -0.1762965, -0.111852996, 0.0038294205, -0.062487774, -0.07207221, 0.050615903, -0.019346781) * inp_1_0_1;
+    result1 += M4(-0.22630687, 0.045354478, -0.052379932, -0.3705097, -0.29889983, -0.077089064, 0.19144304, -0.035254218, -0.09279178, -0.41239044, 0.23899618, -0.3868468, 0.18396308, 0.12465744, 0.020112954, 0.074541666) * inp_1_1_1;
+    result1 += M4(-0.016391076, 0.17111103, 0.005496715, 0.053091466, -0.07366343, -0.12970647, 0.030588876, -0.010529222, 0.014089911, -0.008137579, -0.07495139, 0.11865472, -0.1468576, -0.019079275, -0.032410286, -0.07259862) * inp_1_2_1;
+    result1 += M4(0.0151464455, 0.027335307, -0.028206328, -0.029740231, -0.0077183773, -0.017693141, -0.009017493, -0.04187936, 0.0021898046, 0.016073616, -0.053040896, 0.087421216, 0.011279699, 0.036217406, 0.06301923, -0.012236634) * inp_1_0_2;
+    result1 += M4(0.041095432, 0.2537466, 0.17225754, 0.11324849, 0.026644496, -0.08952341, 0.2803843, 0.030880537, 0.03209173, 0.28756225, 0.042938236, 0.14979622, -0.036367867, -0.30107048, -0.115396775, -0.23922656) * inp_1_1_2;
+    result1 += M4(0.008334098, 0.1433527, -0.014165843, 0.028277045, 0.013517422, -0.012090402, 0.028212752, 0.016341574, -0.019476518, 0.08225366, 0.02954602, 0.056807607, -0.0013000853, -0.10133523, 0.10570841, 0.0040202886) * inp_1_2_2;
+    result2 += M4(0.00020585542, -0.10595579, -0.024075527, -0.043914355, 0.035975162, -0.110578425, 0.0005285829, 0.048812922, -0.122295074, 0.024852939, 0.00926203, -0.104586475, 0.006746198, 0.026529612, -0.005823842, -0.032530647) * inp_1_0_0;
+    result2 += M4(0.12146054, -0.02784996, -0.014604895, 0.15886171, -0.1691908, -0.10535379, -0.03362664, -0.24715196, -0.011940299, -0.028050655, -0.08629228, 0.08535456, 0.08652907, -0.0057366705, -0.013718489, -3.2006486e-05) * inp_1_1_0;
+    result2 += M4(-6.391767e-05, -0.03701326, 0.18519332, 0.004163531, -0.008389772, -0.04877323, -0.3238021, 0.11442726, 0.42126325, 0.07359092, -0.08448461, 0.2498309, 0.0030401861, 0.057449795, 0.0109812785, 0.04928388) * inp_1_2_0;
+    result2 += M4(-0.00012884365, -0.00072631775, -0.0041053053, 0.013112391, -0.09921218, -0.067468196, -0.014271074, -0.12439954, -0.035519533, -0.08444414, -0.017164286, 0.0024305168, 0.06430278, -0.008736951, 0.030803327, 0.08006712) * inp_1_0_1;
+    result2 += M4(0.12315418, -0.088640936, -0.050914943, -0.044375017, 0.13423163, -0.08564678, -0.102095746, 0.18636574, 0.15668021, 0.04321122, 0.057674617, 0.17986007, -0.017220415, -0.059452653, 0.047418516, -0.25613683) * inp_1_1_1;
+    result2 += M4(-0.065463364, -0.09421511, 0.16259682, 0.037939362, -0.1232132, -0.111910224, 0.22589701, -0.031586938, -0.15750502, 0.03500383, -0.02621489, -0.22954142, -0.13212022, 0.0063589057, -0.008052567, -0.092233874) * inp_1_2_1;
+    result2 += M4(-0.052525025, -0.03922068, 0.003195036, 0.025051178, -0.03326035, -0.08989328, -0.006789344, 0.0030992923, 0.034772567, -0.091194555, -0.009219043, 0.0696772, -0.047364756, 0.055251293, -0.006822553, -0.12333176) * inp_1_0_2;
+    result2 += M4(-0.017599246, -0.038083553, 0.023908038, -0.09640398, -0.013075659, -0.04444389, -0.006169872, 0.0292883, -0.046958275, -0.048682574, 0.012830524, -0.17958483, -0.024997052, 0.028825838, -0.03318397, -0.0043117087) * inp_1_1_2;
+    result2 += M4(0.024646105, -0.10364469, -0.021210829, 0.028682416, 0.0731311, 0.02400633, 0.0031529882, -0.012837452, -0.13710135, -0.018319733, -0.015243259, -0.031686984, 0.059482705, 0.042210914, -0.09135384, -0.095729634) * inp_1_2_2;
+    result3 += M4(0.0034101333, 0.05535736, 0.024105577, 0.021848775, -0.018094912, -0.054792136, 0.035593905, -0.107914925, 0.079538144, -0.15841089, 0.28956112, 0.2037883, -0.026085768, 0.19641061, -0.17448546, 0.02818008) * inp_1_0_0;
+    result3 += M4(0.013099687, -0.25685248, -0.21123523, -0.058896057, 0.13408852, -0.06408254, -0.038902212, 0.148966, -0.36242187, 0.9573575, -0.38538298, 0.20866586, -0.0135457115, -0.17544252, 0.21034725, -0.01854412) * inp_1_1_0;
+    result3 += M4(0.015325741, 0.109892145, -0.029220585, 0.0414602, -0.08171769, 0.0672044, -0.09715838, -0.024387505, -0.110984795, 0.87591684, 0.36287174, 0.02873156, -0.045318272, 0.03970228, 0.044567477, 0.019652335) * inp_1_2_0;
+    result3 += M4(0.048121918, 0.08487519, -0.0110788485, -0.10335771, 0.053024076, -0.019237788, 0.115838595, 0.27692616, -0.038947303, -0.07734193, 0.08789802, -0.13361062, -0.084543034, -0.063710235, -0.039903134, -0.082545) * inp_1_0_1;
+    result3 += M4(-0.111958675, -0.12849922, -0.042949416, -0.007649164, -0.09928454, -0.22055286, -0.1844109, -0.15226477, 0.06964548, 0.29758227, 0.2469849, 0.07742351, -0.094236195, 0.034951027, 0.13522738, 0.0133545175) * inp_1_1_1;
+    result3 += M4(-0.050296642, -0.28410354, 0.015063976, -0.006128918, -0.0470889, 0.008160088, 0.0020720777, 0.039283343, 0.10286344, 0.28448346, 0.02644191, 0.0026204113, 0.01836578, 0.084340185, -0.08349685, 0.013048368) * inp_1_2_1;
+    result3 += M4(-0.010066227, 0.015333275, 0.040386546, 0.0027275602, -0.048058737, -0.13380641, 0.047336664, -0.03337915, 0.0035930146, -0.06406163, 0.033675723, 0.12354965, 0.06876556, 0.020875918, 0.018492095, -0.09037671) * inp_1_0_2;
+    result3 += M4(-0.011871062, -0.002620799, 0.004697188, 0.011113553, 0.0071302364, 0.16026612, -0.037049957, 0.044946592, 0.015945464, 0.122067764, -0.0033488947, 0.018354658, -0.022900213, 0.02081817, 0.024235805, 0.041325647) * inp_1_1_2;
+    result3 += M4(0.00051608094, -0.111439236, 0.049050186, -0.0017189587, -0.012687636, -0.18043011, 0.032639593, -0.011066172, 0.003809168, 0.10372078, -0.00017059076, -0.0061963093, 0.010642897, 0.21251322, 0.01499975, -0.00060482975) * inp_1_2_2;
+    const V4 inp_2_0_0 = inp[2][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_2_1_0 = inp[2][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_2_2_0 = inp[2][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_2_0_1 = inp[2][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_2_1_1 = inp[2][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_2_2_1 = inp[2][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_2_0_2 = inp[2][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_2_1_2 = inp[2][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_2_2_2 = inp[2][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.018767586, 0.37946993, 0.03240346, -0.074103445, 0.013256744, -0.73405415, 0.025663486, 0.0037305616, 0.014623672, 0.007632366, 0.013873153, -0.015707593, -0.0046343533, -0.20099154, -0.038023286, 0.022481618) * inp_2_0_0;
+    result0 += M4(0.037362464, -0.029853325, 0.11825507, -0.1266219, -0.035908747, -0.027179906, -0.09394578, -0.107248306, 0.000541979, -0.061200544, -0.024837013, 0.0053975997, 0.017814586, -0.05382926, 0.0922865, -0.15499015) * inp_2_1_0;
+    result0 += M4(-0.026803698, -0.03689163, 0.024773858, -0.024776613, 0.023835085, 0.103969544, -0.01580862, -0.014334969, -0.002205302, -0.0065507595, 0.058469918, -0.05255904, -0.016154546, -0.026679695, -0.0022297816, -0.014502392) * inp_2_2_0;
+    result0 += M4(0.028078122, 0.2794735, 0.02043743, -0.013269822, -0.0069112084, -0.2905295, 0.0067768595, 0.0008341885, -0.05023395, 0.10181315, 0.07705284, -0.054124117, 0.06520775, -0.04132514, -0.11068868, 0.052190818) * inp_2_0_1;
+    result0 += M4(-0.10037066, -0.15912087, 0.055432197, 0.3000064, -0.014009785, -0.20990136, -0.09185901, -0.18783937, 0.011323513, 0.06145226, 0.26730964, -0.38835666, 0.08074848, 0.11648274, 0.107400686, 0.13202316) * inp_2_1_1;
+    result0 += M4(0.054533374, -0.030651595, 0.064748436, -0.11521519, -0.082970746, -0.16089259, -0.07056045, -0.0122828195, -0.008300171, 0.030350173, 0.2764626, -0.24443032, 0.027398918, -0.060851287, -0.050053008, 0.06686099) * inp_2_2_1;
+    result0 += M4(-0.030806756, 0.28152052, 0.016293688, 0.00019218923, 0.06385456, -0.768716, -0.008862266, -0.0013578102, 0.09297159, 0.17276277, 0.015002878, -0.011491623, 0.039086744, 0.12742285, -0.037600823, -0.028224783) * inp_2_0_2;
+    result0 += M4(-0.113680325, -0.090142876, 0.009299604, -0.042315293, -0.23041852, 0.10187753, -0.02534172, 0.015198311, -0.19454521, -0.03534942, 0.09299287, -0.05797667, 0.35324952, -0.034904387, 0.06753692, -0.06613343) * inp_2_1_2;
+    result0 += M4(-0.0041130786, 0.07705423, 0.029097408, -0.021241808, -0.14221656, 0.071248285, 0.0027881418, 0.02272239, 0.013451467, 0.0041271113, 0.04043472, -0.049031157, 0.05890192, 0.00071542076, -0.030902434, -0.01806016) * inp_2_2_2;
+    result1 += M4(-0.0100553315, 0.1445101, 0.025206093, 0.16367912, -0.0077398536, 0.057262916, -0.0018721124, 0.009491158, -0.019690538, -0.00050403655, -0.0022982846, 0.0064275805, 0.03182664, 0.08586602, 0.005296856, 0.11086229) * inp_2_0_0;
+    result1 += M4(0.100263774, 0.032224674, 0.007614719, 0.3077328, -0.11689845, 0.045522682, 0.005368042, -0.6640451, 0.05671755, 0.06947968, 0.0059584933, 0.12661453, 0.114836976, 0.0078067435, 0.012673742, 0.14992271) * inp_2_1_0;
+    result1 += M4(-0.014965994, -0.03613807, 0.017843746, 0.057888564, 0.0016416174, 0.039073598, 0.004485906, 0.01314407, -0.07619885, -0.013138787, 0.01482138, -0.014854271, 0.02104871, 0.058661107, 0.00537317, 0.059871946) * inp_2_2_0;
+    result1 += M4(-0.019947665, -0.02337146, -0.05745076, 0.06390522, 0.0061994577, -0.03513352, 0.0039894506, -0.1870658, 0.07621767, -0.041756485, 0.0042083175, -0.09015903, 0.050684888, -0.032862004, -0.0383148, -0.06806279) * inp_2_0_1;
+    result1 += M4(0.11575761, -0.03566747, -0.1419168, 0.07686426, -0.11935506, -0.5449443, -0.019731725, -0.4439198, 0.15448299, 0.06354772, -0.050596375, -0.17802976, -0.039333005, -0.1836554, -0.10640459, -0.024331508) * inp_2_1_1;
+    result1 += M4(-0.06137397, -0.028483927, -0.01319596, 0.029112315, 0.02215432, -0.47851038, -0.013122113, -0.37099057, -0.064374104, 0.12437201, 0.09441625, 0.0964911, 0.061800938, -0.020516852, -0.024200046, -0.080888055) * inp_2_2_1;
+    result1 += M4(-0.02180753, 0.2914682, 0.07562381, -0.046386164, 0.010121207, 0.020429429, 0.013896352, 0.010339173, -0.008270475, -0.0005158645, -0.0496025, 0.018030144, -0.0029540863, 0.053199697, -0.12489866, 0.07791219) * inp_2_0_2;
+    result1 += M4(0.03735715, 0.30508387, 0.15844251, -0.1175811, -0.03410126, -0.7469112, -0.13593495, 0.020091493, 0.0056048105, -0.1562087, -0.20568803, 0.007995341, 0.045260154, 0.37609518, 0.27776894, 0.14643498) * inp_2_1_2;
+    result1 += M4(-0.010797698, 0.18568471, 0.05050696, -0.03671986, -0.01899938, -0.3269143, -0.05808486, -0.057467256, -0.01960092, -0.17659442, 0.12925349, -0.14431082, -0.018930312, 0.18480995, -0.07412044, 0.15717995) * inp_2_2_2;
+    result2 += M4(-0.046204865, -0.103821956, -0.010860188, 0.037352648, 0.045176484, -0.11509887, 0.0032391804, 0.05722828, -0.014318247, -0.020388361, -0.006871636, 0.012856181, 0.0663493, -0.014491342, -0.00056829635, -0.018839898) * inp_2_0_0;
+    result2 += M4(0.015519363, -0.04379356, -0.048258897, 0.0092985695, -0.12677082, -0.0840051, -0.03845116, -0.44977376, 0.024705162, -0.08450324, -0.007273154, 0.003961096, 0.1205917, -0.06583735, 0.09004664, 0.056332048) * inp_2_1_0;
+    result2 += M4(-0.045568097, -0.03407655, 0.13666867, -3.1876676e-05, 0.019434048, -0.0877716, -0.32850698, -0.2531008, -0.06927688, -0.05049396, 0.07952079, 0.016784674, 0.037036795, 0.06620619, 0.044526313, -0.14102459) * inp_2_2_0;
+    result2 += M4(0.10563744, -0.054532535, -0.02444866, -0.04438278, 0.0056826673, -0.10505247, -0.0025805442, -0.011387135, -0.0163086, -0.0750018, 0.0057180603, 0.017566675, 0.020842876, -0.069835514, -0.025404071, -0.06463173) * inp_2_0_1;
+    result2 += M4(-0.09687428, -0.013830805, -0.0043008714, 0.19830416, -0.3254863, 0.07027251, 0.090760596, -0.42412746, -0.026216919, -0.042083472, 0.08191527, 0.08890029, 0.32130423, -0.10276524, -0.046229154, -0.09222065) * inp_2_1_1;
+    result2 += M4(-0.028740982, 0.05833635, -0.074025534, -0.11106386, -0.12051663, -0.016884184, -0.8760091, -0.21653624, -0.023070619, -0.086227246, -0.3356709, -0.10698863, 0.19418916, -0.06019335, 0.55395144, 0.04142959) * inp_2_2_1;
+    result2 += M4(-0.10068316, -0.055732206, 0.0039255223, 0.03194576, 0.0169547, -0.11442009, 0.0066540116, -0.06813424, 0.098051235, -0.104861155, 0.00054658856, 0.035421174, 0.078026086, -0.013412237, -0.0028990135, 0.050640628) * inp_2_0_2;
+    result2 += M4(-0.11782882, -0.123334214, -0.0017048669, -0.09074227, -0.012847767, -0.104540326, -0.024515854, 0.017064922, -0.12106071, 0.01742032, 0.024233157, -0.12282968, 0.1479409, 0.010675117, 0.03142114, -0.08293813) * inp_2_1_2;
+    result2 += M4(0.08341529, -0.093824685, -0.0050690966, 0.016659621, -0.1323844, -0.08899898, 0.011605324, 0.009853149, 0.1091089, -0.0008812067, 0.03615029, -0.014381648, 0.035703827, -0.0058702324, -0.01723073, -0.09445252) * inp_2_2_2;
+    result3 += M4(-0.0033674666, 0.27479184, -0.14520442, 0.056195375, 0.021564325, 0.120622255, 0.0747343, -0.06224032, -0.0316305, 0.08231498, -0.07389498, 0.02856619, -0.045992043, -0.35338366, 0.029923819, 0.039241537) * inp_2_0_0;
+    result3 += M4(-0.08923331, 0.017857159, 0.35180876, -0.07138678, 0.04999131, -0.57993644, -0.33715415, -0.06651225, 0.05477934, -0.14006998, 0.039397564, -0.043427624, -0.06581547, 0.23676425, 0.17026886, -0.17200765) * inp_2_1_0;
+    result3 += M4(0.10055006, 0.033518847, -0.050471883, -0.021379095, -0.13827854, -0.2650917, -0.06516931, 0.02099619, -0.07549386, 0.044028837, -0.0010062923, 0.00819925, 0.020101171, -0.03921381, 0.023089815, 0.02456863) * inp_2_2_0;
+    result3 += M4(0.03165244, -0.07129725, -0.23964712, -0.23844421, -0.037724618, -0.17837454, 0.016393203, -0.25098523, 0.06200857, 0.086369134, -0.027192384, -0.18964183, 0.039954573, -0.17039742, 0.13961609, 0.23892525) * inp_2_0_1;
+    result3 += M4(0.071400404, -0.015791003, 0.18592079, -0.10519635, -0.27906966, -0.4978389, -0.18447538, -0.12677093, -0.3329094, -0.0574575, 0.0017264464, -0.07430323, -0.031537917, 0.42141986, -0.11500433, -0.09284232) * inp_2_1_1;
+    result3 += M4(-0.01741798, 0.052760378, -0.06376725, -0.053840555, 0.12993482, -0.33029583, -0.043332346, -0.0067290626, 0.20229244, 0.1036244, -0.05800761, -0.013660656, -0.09456258, -0.32976916, -0.068030186, -0.0017372206) * inp_2_2_1;
+    result3 += M4(0.061151385, 0.28756905, -0.1282007, 0.072775304, 0.015067437, 0.06658751, -0.0007233735, 0.049608916, -0.025705693, 0.09252448, -0.081732415, -0.00092824135, -0.10873655, -0.07075192, 0.013692618, -0.10097195) * inp_2_0_2;
+    result3 += M4(0.019418621, -0.14067507, 0.12894523, -0.08513426, -0.017363464, 0.044414137, 0.06420442, 0.0006786324, 0.1281164, 0.056295928, -0.007402897, -0.017317312, -0.006835481, 0.11457798, -0.0066917334, -0.13481094) * inp_2_1_2;
+    result3 += M4(0.0070297364, 0.19065014, -0.017244624, 0.014097578, 0.02551897, 0.013782661, -0.00926291, -0.00593344, -0.004784505, 0.16583267, -0.021029223, -0.020769436, -0.035404734, -0.09736763, 0.00019690121, -0.01409137) * inp_2_2_2;
+    const V4 inp_3_0_0 = inp[3][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_3_1_0 = inp[3][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_3_2_0 = inp[3][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_3_0_1 = inp[3][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_3_1_1 = inp[3][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_3_2_1 = inp[3][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_3_0_2 = inp[3][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_3_1_2 = inp[3][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_3_2_2 = inp[3][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.02849564, 0.20801629, 0.07789714, -0.08591794, -0.013138032, -0.12500729, -0.05955897, -0.009347837, -0.0026199075, -0.18090871, 0.04996966, -0.024295611, 0.023241067, 0.2989913, -0.022329632, -0.01068407) * inp_3_0_0;
+    result0 += M4(0.006488096, 0.16587855, -0.023761768, 0.008591953, 0.017688885, 0.03924619, 0.037046492, 0.017823525, -0.032084648, -0.04694791, -0.038628716, 0.06675431, -0.05275973, -0.27945307, -0.10931105, 0.0933604) * inp_3_1_0;
+    result0 += M4(-0.0011106502, -0.09068102, -0.008446835, 0.0063396683, -0.0095890695, 0.080751486, 0.03700392, -0.010667634, 0.010742994, 0.020316003, -0.09261909, 0.07645715, 0.04386066, 0.20862317, 0.011739568, -0.019822497) * inp_3_2_0;
+    result0 += M4(0.092012346, -0.99243253, 0.08192624, -0.01996185, -0.12249764, -0.23786958, 0.02590213, 0.061792508, 0.024931097, -0.19624819, 0.020123413, -0.015653277, -0.1624149, -0.09031144, 0.036892284, -0.07276322) * inp_3_0_1;
+    result0 += M4(0.04910099, -0.05648109, 0.23602869, -0.32097897, -0.1457341, -0.16602312, -0.13416448, -0.12093756, 0.2184975, -0.059735287, -0.27835158, 0.3410014, 0.22202568, 0.010500871, 0.07437828, 0.13752706) * inp_3_1_1;
+    result0 += M4(-0.005880409, 0.055422354, -0.022551373, -0.0059791715, 0.018647302, 0.029757852, 0.019998867, 0.049658902, -0.04080723, -0.08332848, -0.15499778, 0.14148471, -0.17509991, -0.040453184, 0.09497388, -0.07449588) * inp_3_2_1;
+    result0 += M4(0.08568281, -0.29432014, -0.029305942, 0.053156, 0.06250727, 0.063061155, 0.0035598758, 0.003287929, -0.025394496, -0.06501153, 0.00040421658, 0.0016468758, -0.27703464, 0.046435226, 0.012366997, -0.08402375) * inp_3_0_2;
+    result0 += M4(0.032805514, 0.037855648, 0.056718554, -0.031252827, -0.19035767, -0.008683348, 0.040429004, 0.024449537, -0.2014328, -0.021833923, -0.08468981, 0.04139073, -0.37713024, -0.023530802, -0.08192364, 0.059064213) * inp_3_1_2;
+    result0 += M4(0.010253931, -0.09591305, -0.05260071, 0.07549732, -0.09035534, 0.055765323, 0.0043522757, -0.02160955, 0.06055933, 0.02745642, 0.0030234493, -0.013425673, 0.12574619, 0.080521055, 0.0094557395, -0.003933899) * inp_3_2_2;
+    result1 += M4(-0.012831924, -0.0132940365, 0.014013292, -0.038607925, -0.04236358, -0.0040199724, 0.00038156085, -0.06882647, 0.0035105674, -0.05997285, -0.019546315, -0.0690018, -0.05382405, -0.18697755, -0.016889963, -0.5278594) * inp_3_0_0;
+    result1 += M4(0.074903056, 0.030982196, -0.009691815, 0.021653235, -0.08748461, -0.12714823, -0.0073664947, -0.2103852, 0.27545306, -0.172489, -0.0138034215, -0.29320762, 0.01954728, -0.02743053, -0.023833975, -0.19926408) * inp_3_1_0;
+    result1 += M4(0.013739132, -0.112030625, 0.002236266, -0.11029386, 0.08357734, 0.029980266, -0.034573138, 0.19402589, 0.10511627, 0.018066818, -0.022175178, -0.06294438, -0.053210363, 0.02821048, 0.019673957, -0.048769414) * inp_3_2_0;
+    result1 += M4(-0.055812005, -0.124672994, -0.0028307915, 0.058708996, 0.0993413, 0.11292148, 0.0051302207, 0.09086054, -0.08655739, 0.018395796, 0.02877268, 0.05893856, -0.020206036, 0.2676144, 0.046343397, 0.2983221) * inp_3_0_1;
+    result1 += M4(-0.34456164, 0.16105084, -0.014667792, -0.11443499, -0.15428352, 0.019309709, 0.098831594, -0.22864045, 0.2626861, 0.15095614, -0.23578995, 0.29990196, 0.18960963, 0.21112593, 0.093182735, 0.47255817) * inp_3_1_1;
+    result1 += M4(0.059633996, 0.09617087, -0.044195272, 0.10701252, -0.0113297105, -0.19980581, -0.06557026, -0.35609877, 0.19168015, -0.17455539, -0.13791767, -0.080850326, -0.01642995, 0.2259445, 0.03632761, 0.34964672) * inp_3_2_1;
+    result1 += M4(-0.021547923, -0.033423975, 0.12387771, -0.15235455, -0.064095765, -0.22966129, -0.053911634, 0.009297953, 0.016425744, -0.031667043, 0.050109, -0.041998934, -0.0255521, -0.6661454, 0.0064874776, -0.06525574) * inp_3_0_2;
+    result1 += M4(-0.00955878, -0.18819161, 0.20119229, 0.067589976, 0.059636027, -0.21445525, -0.15586011, 0.12951705, -0.023852644, -0.17125781, -0.22089507, -0.15525785, 0.021554073, -0.24427617, -0.11932995, -0.11995491) * inp_3_1_2;
+    result1 += M4(0.00027492762, -0.011149431, -0.04397851, -0.015187671, -0.018693645, 0.17604014, 0.036288437, 0.027685415, 0.02450683, 0.028729985, -0.18002404, -0.06767717, -0.018331988, -0.06327862, 0.06566395, -0.04259143) * inp_3_2_2;
+    result2 += M4(0.020330925, -0.07583019, 0.00040865978, 0.17905723, -0.12488742, -0.038913324, -0.013407421, -0.15406337, -0.029491287, -0.019691758, 0.0037197322, -0.03494804, -0.048548967, -0.10085025, -0.011280026, -0.08775244) * inp_3_0_0;
+    result2 += M4(0.009023494, -0.08019787, 0.042378664, -0.005744673, -0.14025515, 0.04256303, 0.001598648, 0.21287486, 0.19740039, 0.006873391, 0.02995404, -0.017945066, 0.082922794, 0.045110267, -0.021023361, -0.0863003) * inp_3_1_0;
+    result2 += M4(0.012322307, -0.07433875, 0.27594987, -0.014473471, -0.085696355, 0.0740318, -0.10467701, -0.03484768, 0.04685408, -0.017835882, 0.16549787, -0.01544419, -0.15037893, -0.03528296, -0.059958216, -0.039337374) * inp_3_2_0;
+    result2 += M4(0.13516413, -0.015549442, 0.04405686, -0.08380343, -0.112463795, -0.11393289, 0.010840805, 0.06926739, 0.06683571, -0.013422019, 0.009995389, 0.13865924, -0.11091083, -0.04586237, -0.024832733, -0.10614919) * inp_3_0_1;
+    result2 += M4(-0.18775412, -0.05149138, 0.26367128, 0.06821067, -0.60855925, 0.024774756, 0.021855973, -0.29352945, -0.06843421, 0.054736953, 0.05677782, -0.15776412, -0.23566322, 0.024886563, 0.18402183, -0.35429534) * inp_3_1_1;
+    result2 += M4(0.03283841, -0.07640909, -0.23255424, 0.010227406, -0.20778243, 0.00991061, -0.17909159, 0.12931508, 0.08077656, 0.046959363, -0.17226915, 0.052532163, 0.010613912, 0.061070718, -0.24095905, -0.18562591) * inp_3_2_1;
+    result2 += M4(0.0634982, -0.08347916, 0.03740913, -0.0013856665, 0.045188613, 0.07850495, -0.0029027993, 0.034063198, -0.010978764, 0.02016892, -0.002155239, -0.061337594, -0.28043994, -0.0872294, -0.011892446, -0.35126853) * inp_3_0_2;
+    result2 += M4(0.3203884, -0.024319857, 0.09506602, 0.023610925, -0.27575597, -0.042449426, -0.017148286, 0.14666425, -0.13386834, 0.02054439, -0.05575814, 0.1107654, -0.16863112, 0.022383632, 0.08456575, 0.14868464) * inp_3_1_2;
+    result2 += M4(-0.016137088, 0.002761102, -0.0030788647, 0.09071825, -0.10555493, -0.11326085, 0.016684838, -0.06471668, -0.09259946, 0.0008187052, -0.074667886, 0.007401484, 0.16636859, 0.08404795, 0.1367621, 0.019132363) * inp_3_2_2;
+    result3 += M4(-0.084024556, -0.034183636, -0.11003828, 0.07596261, 0.009530936, -0.123412155, 0.062994644, -0.0016971333, 0.030774757, 0.06060111, -0.112204134, -0.015265249, 0.06952364, -0.12871222, -0.1793224, -0.082263656) * inp_3_0_0;
+    result3 += M4(0.035075944, -0.03648615, -0.03251158, -0.02360845, 0.09579168, -0.093637735, -0.12766589, 0.02200376, 0.05223472, -0.38457364, 0.2035677, -0.06779454, 0.075349145, 0.24952288, 0.2585974, -0.026620159) * inp_3_1_0;
+    result3 += M4(0.05988551, 0.024185207, 0.053580564, 0.00680627, -0.010874452, -0.118844636, 0.077303134, 0.0002133361, -0.002078051, -0.13200852, -0.059146896, -0.016534718, -0.0701598, 0.3903104, -0.044406667, 0.06022056) * inp_3_2_0;
+    result3 += M4(-0.0680266, 0.13831161, -0.099020086, 0.027603677, -0.012557745, -0.12612383, 0.009141904, 0.0027618592, -0.048944946, -0.04472969, -0.019392889, -0.050438944, -0.30377015, 0.09719155, -0.1927275, -0.21734476) * inp_3_0_1;
+    result3 += M4(-0.0345394, -0.087790735, -0.5650414, 0.06738396, -0.08137511, -0.33920997, -0.13534264, 0.13543794, 0.13309768, -0.15364899, 0.15392002, 0.051194873, 0.24646005, -0.035910964, 0.35060343, -0.029892717) * inp_3_1_1;
+    result3 += M4(-0.02596073, -0.3088059, -0.008306526, -0.0453417, 0.008620145, 0.13213503, -0.14677626, 0.0022890011, -0.1017914, -0.16327615, 0.15063281, 0.03946359, 0.028780328, 0.01931414, -0.08703548, 0.047522143) * inp_3_2_1;
+    result3 += M4(-0.028443659, -0.04586124, -0.079354525, -0.22521858, -0.0010945717, 0.18372962, -0.16510531, -0.11550843, 0.060972877, -0.0015049014, 0.011682705, -0.014153036, -0.18183236, -0.27702382, -0.13596578, -0.065135516) * inp_3_0_2;
+    result3 += M4(0.017811868, 0.15783854, -0.028239341, 0.059509262, 0.038688328, -0.36765572, 0.10929163, -0.010511875, -0.10294899, -0.1696231, 0.008989734, 0.07924746, -0.37400815, -0.12820886, -0.0072698053, -0.12196404) * inp_3_1_2;
+    result3 += M4(-0.0034627488, -0.07924724, 0.05619683, -0.012788033, 0.018114138, -0.024447763, -0.07260673, 0.005397169, 0.029772269, -0.095115826, -0.011049113, -0.026298985, -0.016546406, 0.17970195, -0.023208177, -0.0030759405) * inp_3_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(2, 2);
+    imageStore(out_image, output_base + ivec2(0, 0), max(result0, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 0), max(result1, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(0, 1), max(result2, V4(0.0)));
+    imageStore(out_image, output_base + ivec2(1, 1), max(result3, V4(0.0)));
+}
+
+//!DESC ArtCNN C4F16 (Conv2D-5)
+//!COMPUTE 24 32 12 16
+//!HOOK LUMA
+//!BIND conv2d_4
+//!SAVE conv2d_5
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared V4 inp[4][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(2, 2);
+            inp[0][y][x] = V4(conv2d_4_mul * texelFetch(conv2d_4_raw, input_base + ivec2(0, 0), 0));
+            inp[1][y][x] = V4(conv2d_4_mul * texelFetch(conv2d_4_raw, input_base + ivec2(1, 0), 0));
+            inp[2][y][x] = V4(conv2d_4_mul * texelFetch(conv2d_4_raw, input_base + ivec2(0, 1), 0));
+            inp[3][y][x] = V4(conv2d_4_mul * texelFetch(conv2d_4_raw, input_base + ivec2(1, 1), 0));
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(-0.0018953535, 0.0058265817, 0.018822813, -0.013862387);
+    V4 result1 = V4(-0.0010489298, 0.005604526, -0.00053814566, 0.0020017463);
+    V4 result2 = V4(0.010203275, 0.011347302, 0.0063539655, -0.00053525064);
+    V4 result3 = V4(-0.0053338343, 0.001321621, 0.036247738, -0.019181821);
+    const V4 inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.19293816, -0.24982975, -0.21115892, 0.023415579, 0.009774828, 0.06236626, 0.08222207, -0.0629858, 0.0619333, 0.012681148, -0.14015609, 0.07153636, -0.13429844, -0.05804902, 0.18437627, -0.058576047) * inp_0_0_0;
+    result0 += M4(-0.4484673, -0.96403027, -0.21804763, -0.33155116, 0.13409126, 0.11143466, 0.07317458, -0.034854446, 0.0052757114, -0.02699294, -0.0018612333, -0.010977338, -0.08321815, 0.047566846, 0.0144794155, 0.04763027) * inp_0_1_0;
+    result0 += M4(0.5540873, -0.32753128, -0.6608504, -0.2889768, 0.119986236, 0.08951169, 0.1222837, -0.1704321, -0.028143425, -0.08819469, -0.033623528, 0.014351359, 0.008765508, 0.04452446, 0.020204451, -0.00047179594) * inp_0_2_0;
+    result0 += M4(0.0037529117, 0.080815926, 0.057914045, 0.10689451, 0.043663103, 0.12956528, 0.10605515, -0.008775666, -0.063651286, -0.08790763, -0.0064682956, -0.045193557, 0.035341766, 0.037771374, -0.10269953, 0.018227393) * inp_0_0_1;
+    result0 += M4(0.16825603, 0.12547831, 0.21248084, 0.2577808, 0.20802349, 0.13508378, 0.50583375, 0.16538978, 0.29226398, -0.73408896, 0.031909198, -0.14322773, -0.5266555, 0.68081826, -0.1012102, 0.02099461) * inp_0_1_1;
+    result0 += M4(0.17190212, -0.01142557, -0.1571053, 0.0655869, -0.057913907, 0.36778232, -0.15601146, -0.0419103, -0.1550589, -0.123147294, 0.06394219, 0.092019394, 0.21199438, 0.15671359, -0.046308175, -0.124025375) * inp_0_2_1;
+    result0 += M4(-0.0008404076, 0.004338585, 0.0019855557, 0.00018114936, -0.020474406, 0.06057655, 0.030161498, -0.06145807, -0.04435459, -0.08627908, 0.10944488, 0.01887649, -0.03103268, 0.03310187, -0.17767999, -0.019043589) * inp_0_0_2;
+    result0 += M4(0.12954727, -0.12922326, 0.2350974, 0.049719814, 0.13253595, 0.09160491, -0.21646306, -0.04050591, -0.036288727, -0.056381904, 0.0121351825, 0.04496311, -0.31566897, 0.11194864, -0.42841324, -0.016267655) * inp_0_1_2;
+    result0 += M4(-0.024690468, 0.014333521, -0.06532126, -0.0041400986, -0.10427263, 0.18187162, 0.01258527, -0.019371599, 0.1249462, 0.024022829, -0.031402778, 0.02241293, -0.26506376, 0.08613873, -0.12220515, -0.0029115404) * inp_0_2_2;
+    result1 += M4(0.31627145, 0.15249805, -0.08140558, 0.42994848, -0.09804992, -0.012594858, 0.0026646887, -0.0043445844, 0.043157805, 0.109746225, -0.026367161, 0.09464095, -0.015199039, -0.14187415, 0.12840094, -0.067172185) * inp_0_0_0;
+    result1 += M4(-0.1638916, -0.36235115, -0.1975086, 1.575765, -0.1965545, -0.08610196, -0.10926018, -0.00033870476, 0.040758844, -0.0061201644, -0.08756401, 0.04615102, 0.035327163, 0.044442933, 0.10312399, 0.036930207) * inp_0_1_0;
+    result1 += M4(-0.8492598, -0.33897942, 0.72526574, 0.4631478, -0.17841868, -0.1410183, -0.16832137, -0.013158105, 0.033784576, -0.025566028, 0.0039394298, 0.0092234295, -0.02678299, -0.0073904945, -0.015628401, 0.02390855) * inp_0_2_0;
+    result1 += M4(0.08460976, -0.009893607, 0.061330132, 0.051070828, -0.16053094, 0.007680145, -0.0623621, -0.07080623, 0.09263616, -0.07130709, 0.094535634, -0.0007521465, -0.06824691, -0.017334202, -0.14649309, 0.05471789) * inp_0_0_1;
+    result1 += M4(0.21807747, -0.008780514, -0.23558716, -0.07192246, -0.11119064, -0.045066413, -0.01870417, 0.16801721, 0.45134255, 0.14678022, 0.013131626, -0.12167587, -0.34481934, -0.20810209, 0.008862433, 0.14668722) * inp_0_1_1;
+    result1 += M4(0.10040009, -0.23140623, 0.13991402, 0.13232943, -0.44653964, -0.22550936, 0.041132253, -0.030094247, 0.057539612, -0.09650221, -0.20644088, 0.07337908, -0.0066268765, 0.061737567, 0.22057678, 0.13231337) * inp_0_2_1;
+    result1 += M4(-0.0073576197, 0.019599516, 0.017028693, 0.00043496815, -0.098762505, -0.010775835, 0.034300815, -0.07583991, 0.042083025, 0.06400441, 0.08720754, -0.007852188, 0.0372069, -0.1406307, -0.076517396, -0.074295625) * inp_0_0_2;
+    result1 += M4(0.0059161535, 0.0372593, 0.13355313, 0.22900341, -0.16262229, -0.15288241, -0.3086904, -0.120383196, 0.021071693, -0.13865116, -0.007022702, -0.07665101, -0.024432838, -0.033629846, -0.012343005, -0.23553605) * inp_0_1_2;
+    result1 += M4(0.028445385, -0.009794425, -0.023792878, -0.075042315, -0.12081588, -0.055164486, 0.13519762, -0.108135365, -0.085314415, -0.031570014, 0.027543535, -0.044589665, 0.13610293, -0.018678987, -0.14013505, -0.15338679) * inp_0_2_2;
+    result2 += M4(0.21252534, -0.11910489, -0.45723984, -0.06417371, -0.021582598, 0.02339392, -0.018546809, -0.012605804, 0.032364845, -0.035078682, 0.058367588, -0.0005620972, 0.051605877, 0.0215126, -0.16632713, 0.026713151) * inp_0_0_0;
+    result2 += M4(-0.4662353, 0.36299333, -1.5159458, -0.50809747, -0.23438907, 0.030885411, 0.06186301, 0.06464797, 0.016437657, -0.0112345265, -0.114750154, -0.010771786, 0.00076314394, 0.031646077, 0.23297943, 0.08224971) * inp_0_1_0;
+    result2 += M4(-0.5306165, 0.022781476, -0.6611916, -0.13589059, -0.29746577, -0.03359175, 0.1488752, 0.08763788, 0.0734923, 0.016807996, -0.014261707, -0.009930438, -0.052407317, -0.011143981, -0.0003923795, 0.0061985618) * inp_0_2_0;
+    result2 += M4(0.07399199, 0.0057193898, 0.025029065, 0.037136503, -0.09694074, -0.015754705, 0.0858824, 0.02630069, 0.1436345, -0.024873883, -0.042757105, -0.0028142098, -0.13067973, 0.016069483, -0.07657447, 0.03459619) * inp_0_0_1;
+    result2 += M4(-0.024490986, -0.056364402, -0.12789075, -0.2377805, -0.35516652, -0.11532965, 0.096392564, 0.3001136, 0.50962794, -0.09597639, -0.13577257, 0.02288129, -0.62172246, 0.2233473, -0.027296012, 0.3107101) * inp_0_1_1;
+    result2 += M4(-0.1822321, -0.019152636, -0.03883703, 0.06758995, -0.32357153, 0.010696737, -0.20381221, -0.14015651, 0.04149892, 0.08667886, 0.052319348, -0.028778236, -0.08863007, -0.1016996, -0.026162509, 0.21760902) * inp_0_2_1;
+    result2 += M4(-0.019655038, 0.01048052, 0.014871437, 0.0047376687, -0.05845112, -0.027396418, 0.0135491295, -0.01598734, 0.010417036, -0.027401034, 0.041378684, 0.10007943, -0.0045745275, -0.03977022, -0.06537003, -0.05988692) * inp_0_0_2;
+    result2 += M4(0.051048204, 0.112982355, 0.030450165, -0.11833691, -0.22066031, -0.020368785, 0.07926755, -0.14934708, 0.1024632, 0.05717762, 0.07574149, 0.037296783, -0.108641684, -0.14161289, -0.18493624, -0.097702526) * inp_0_1_2;
+    result2 += M4(0.022333367, -0.035479385, -0.06719012, 0.072104804, -0.13920522, -0.06867922, 0.1834858, 0.09901816, -0.10181411, -0.011209808, -0.03838759, -0.079485156, 0.1112582, -0.04442816, -0.03244046, 0.17494577) * inp_0_2_2;
+    result3 += M4(-0.008458485, 0.559754, -0.1359481, -0.20492737, 0.010565355, 0.07826572, -0.04546082, -0.06438555, 0.044124458, 0.015091466, -0.039031394, 0.024674136, -0.015993683, -0.046678152, 0.038969137, 0.08587786) * inp_0_0_0;
+    result3 += M4(-0.12672317, 0.7919048, 0.09465808, -0.28959075, 0.17336527, 0.2023873, -0.07387402, -0.09773626, 0.21337758, -0.035826, -0.023157721, -0.026020411, -0.35271186, -0.004095575, -0.043581124, 0.092579946) * inp_0_1_0;
+    result3 += M4(-0.0762927, 0.6058523, 0.210049, -0.15095702, -0.12984839, 0.046832986, 0.003953526, -0.09747306, 0.07599791, 0.03548356, -0.052436605, 0.007820468, -0.013407755, 0.014487795, 0.04603643, 0.010825038) * inp_0_2_0;
+    result3 += M4(-0.039665997, -0.035092063, -0.06810712, 0.108950034, -0.000649656, 0.13788638, -0.015922725, -0.0054936605, 0.017050518, -0.23598951, -0.0052512363, 0.035469808, -0.026771294, 0.17689878, 0.026165131, 0.060948808) * inp_0_0_1;
+    result3 += M4(0.20632705, -0.16090605, -0.24408017, -0.053601943, -0.2055891, 0.5841354, -0.037936993, -0.042822365, 0.48433793, 0.15146664, -0.039210964, 0.2029982, -0.5239856, -0.14422977, 0.07044831, -0.02499571) * inp_0_1_1;
+    result3 += M4(-0.14769523, 0.030178303, 0.007047456, 0.10304811, 0.17505062, 0.3024603, 0.0046870145, -0.20263235, 0.09975853, 0.13236913, -0.11148928, 0.22456545, -0.2844659, -0.14753824, 0.21022335, -0.16320874) * inp_0_2_1;
+    result3 += M4(-0.021687089, 0.013914326, 0.005674425, -0.02157544, 0.06648613, 0.13842705, 0.010751784, -0.0279543, 0.09411157, 0.043079033, -0.0016886615, 0.053833924, -0.047202144, -0.04031651, -0.006346014, -0.06269334) * inp_0_0_2;
+    result3 += M4(0.010542784, -0.038660403, -0.027727835, 0.0442041, -0.058916762, 0.21794543, -0.0050698183, -0.03180731, 0.29513338, -0.21027178, -0.030230556, 0.12158278, -0.059518564, 0.16094229, 0.092587315, -0.17798163) * inp_0_1_2;
+    result3 += M4(-0.01876096, -0.033373438, 0.013868456, -0.06437974, 0.10535872, 0.2320939, -0.041797537, -0.03412653, 0.042804, -0.019821629, 0.017664902, 0.02014612, -0.008958272, -0.04446397, -0.04071955, -0.08878301) * inp_0_2_2;
+    const V4 inp_1_0_0 = inp[1][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_1_1_0 = inp[1][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_1_2_0 = inp[1][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_1_0_1 = inp[1][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_1_1_1 = inp[1][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_1_2_1 = inp[1][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_1_0_2 = inp[1][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_1_1_2 = inp[1][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_1_2_2 = inp[1][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.01583359, 0.06754533, -0.01712357, -0.03930749, 0.019515904, 0.0476419, -0.04839703, 0.099027, -0.02762645, -0.07761426, -0.14227375, 0.005808833, 0.062241603, 0.032665376, -0.10276744, 0.0037447736) * inp_1_0_0;
+    result0 += M4(0.176867, 0.074107334, -0.16574392, -0.06600555, -0.17686988, 0.40425017, 0.5451527, 0.13584052, -0.17639911, -0.19718716, 0.2380433, 0.040593807, 0.10853866, 0.046141937, -0.2325924, 0.007987454) * inp_1_1_0;
+    result0 += M4(0.0772586, 0.12861234, 0.08976759, 0.03701837, 0.19125976, 0.10426821, -0.040152878, -0.07515106, -0.14654006, -0.20254305, -0.13209806, 0.07523701, 0.03458956, -0.012815592, -0.028856799, 0.029668355) * inp_1_2_0;
+    result0 += M4(0.019110488, 0.060465347, 0.12735324, 0.029926497, 0.020046815, 0.08939445, -0.010156248, -0.0047141416, 0.009727405, -0.030973857, -0.07694125, -0.0052544693, -0.0875518, -0.080452956, -0.05976568, -0.096559025) * inp_1_0_1;
+    result0 += M4(0.42901465, 0.2590428, 0.13991387, 0.07037277, 0.36930072, 0.10277632, 0.35448986, 0.0075549292, 0.3952787, -0.24613738, 0.39837205, -0.077002235, 0.63838506, -0.36808252, 0.0059239357, 0.23111042) * inp_1_1_1;
+    result0 += M4(0.02320368, 0.10004724, 0.0126293525, -0.090640485, -0.067141384, 0.019517098, -0.01910994, -0.08992004, -0.015479739, -0.039290965, 0.058866188, 0.023926063, -0.08454309, -0.10365931, 0.0992991, -0.01995878) * inp_1_2_1;
+    result0 += M4(0.017662264, 0.048447046, -0.009959364, -0.04590219, 0.015489817, 0.07478854, 0.0035829754, -0.044818107, -0.020652944, 1.7518421e-06, 0.024685964, 0.012436587, -0.009526269, -0.0948704, 0.23454551, -0.00925439) * inp_1_0_2;
+    result0 += M4(0.10283008, -0.003436092, 0.12427426, 0.086562015, 0.204189, -0.042327147, 0.064794585, 0.015408602, 0.07648754, 0.08140967, 0.14045514, -0.025799247, -0.04064487, -0.2135315, 0.069888115, -0.020488435) * inp_1_1_2;
+    result0 += M4(0.062685005, -0.0087055005, -0.049382843, -0.014352606, 0.028499393, -0.027238736, 0.09515428, -0.023900118, -0.071811944, -0.03655884, -0.04257451, -0.010197308, 0.029228672, -0.005827241, -0.12256195, -0.029949382) * inp_1_2_2;
+    result1 += M4(-0.07721696, 0.019634021, -0.065468505, -0.0538411, 0.15386713, 0.105303764, -0.05682918, 0.014476583, 0.21499005, 0.09528613, -0.035307407, -0.0109019205, -0.017080473, 0.06655509, -0.14565326, 0.021859277) * inp_1_0_0;
+    result1 += M4(-0.08070917, 0.014726409, 0.07630219, -0.1974782, -0.045234982, -0.10786042, -0.20062084, 0.00798719, 0.2289415, 0.15024285, -0.24757579, -0.11945095, -0.06408308, 0.023932865, 0.13997374, -0.08553081) * inp_1_1_0;
+    result1 += M4(-0.103800066, -0.0119613, -0.0497909, -0.13598542, -0.090290286, 0.13484626, 0.29374337, -0.085325494, 0.13760795, 0.09128403, 0.10423313, -0.022034246, 0.0075501916, 0.033313587, 0.08877397, -0.06258862) * inp_1_2_0;
+    result1 += M4(-0.19667187, 0.07910811, 0.14975567, 0.11546245, -0.007856336, 0.05762079, -0.026586441, -0.047359627, 0.0952913, -0.0048787566, 0.009396981, 0.07306324, -0.05333312, -0.092696056, 0.1484569, -0.014510268) * inp_1_0_1;
+    result1 += M4(-0.4483713, -0.08914751, -0.06830535, 0.22022808, -0.02908167, 0.19700284, -0.23201343, 0.100948244, 0.10150403, 0.36964548, 0.3682474, 0.38162547, -0.07337941, 0.32787672, 0.22884098, -0.17473112) * inp_1_1_1;
+    result1 += M4(-0.11851422, -0.1997371, -0.09265734, -0.068350844, 0.027532142, 0.0598685, 0.20098667, 0.19505432, -0.0071426006, 0.122263566, 0.09087172, 0.14061768, -0.068963185, -0.22508137, -0.27521184, 0.05226415) * inp_1_2_1;
+    result1 += M4(-0.08752191, -0.035636704, -0.026970783, -0.0063899173, -0.06535668, -0.0097355945, 0.0016719002, -0.028427562, 0.04458897, -0.008972722, 0.0011736943, -0.040193666, 0.06178452, 0.09981747, 0.13165061, 0.066930525) * inp_1_0_2;
+    result1 += M4(-0.08367123, -0.05284521, 0.027751574, 0.05405288, -0.013956896, 0.13211827, 0.02718628, 0.04126972, 0.013591151, 0.05696284, 0.021740496, -0.06569428, -0.13156594, -0.2217979, 0.12002505, 0.081010014) * inp_1_1_2;
+    result1 += M4(-0.09057673, -0.065086775, 0.052175682, 0.040668074, -0.0011252841, 0.033768404, 0.055707283, 0.1775509, 0.024380935, -0.0029724136, 0.011439569, -0.036639195, -0.034154296, -0.040933546, -0.04963123, -0.27177313) * inp_1_2_2;
+    result2 += M4(-0.07619493, 0.015114808, 0.12194339, -0.05388546, 0.122937895, 0.06766423, 0.08985467, -0.0026659921, 0.16911712, -0.12348506, 0.10205851, 0.0040722685, -0.08778425, -0.04494511, 0.13364732, -0.05704994) * inp_1_0_0;
+    result2 += M4(0.067183, -0.08808697, 0.061798133, 0.026947606, -0.2520032, 0.27808714, -0.12131742, -0.073309034, 0.10515911, -0.05996287, -0.10040219, -0.3855947, 0.09427887, -0.040533386, -0.11460287, -0.11597825) * inp_1_1_0;
+    result2 += M4(-0.19422445, -0.044388153, 0.030549884, -0.022434473, -0.052113403, -0.03193732, 0.058239404, -0.095854744, 0.20687638, 0.091036074, 0.040095903, -0.12101788, 0.029437194, -0.009060895, -0.091376856, -0.08326711) * inp_1_2_0;
+    result2 += M4(-0.033702653, 0.062329434, 0.056782924, 0.1510267, 0.10268749, -0.0012141394, 0.028026294, 0.06589578, 0.07167968, 0.0382477, -0.036623612, -0.05445876, 0.061408594, -0.007828243, 0.08684674, 0.061775405) * inp_1_0_1;
+    result2 += M4(0.18673033, -0.010594418, 0.11519751, -0.015496185, -0.060910117, 0.17213313, 0.10663717, -0.23498611, -0.11552151, 0.12067305, -0.11170714, -0.006541151, 0.41895327, -0.13074741, -0.12857904, -0.28355864) * inp_1_1_1;
+    result2 += M4(-0.16524398, -0.055524822, -0.0810091, -0.029351775, 0.05192384, -0.032889236, 0.038031064, -0.058420878, 0.061196484, 0.009064973, 0.0010509911, 0.03512171, -0.15589699, -0.004647887, 0.021679884, 0.044907816) * inp_1_2_1;
+    result2 += M4(-0.044117562, -0.019335665, 0.03378335, -0.027249482, -0.055734895, -0.007945039, -0.0096593145, -0.043825258, 0.00033283542, 0.00740868, -0.008989796, 0.011453801, -0.0032866534, -0.03677149, 0.08357763, 0.13552722) * inp_1_0_2;
+    result2 += M4(-0.056846637, 0.06251862, 0.10164459, -0.049285304, 0.013761074, 0.044591248, 0.08373373, 0.05985056, -0.08572338, -0.023269488, 0.038841605, -0.015587152, 0.021170331, 0.11302778, 0.11370839, -0.32551986) * inp_1_1_2;
+    result2 += M4(-0.05821609, 0.004350518, -0.047714118, -0.026734909, 0.010570952, 0.0018678942, -0.017686881, 0.03402182, 0.030670093, 0.0034491834, 0.046588063, 0.023750719, -0.018057328, 0.01436053, -0.016733939, -0.0806178) * inp_1_2_2;
+    result3 += M4(0.024148023, -0.056969013, -0.007182248, -0.06978146, -0.18521935, 0.049342513, -0.1059268, -0.010528267, -0.13987224, -0.046478126, 0.011630029, 0.03975061, 0.028102472, -0.015797462, 0.041665286, -0.052644428) * inp_1_0_0;
+    result3 += M4(0.23887786, -0.03063249, -0.0078508025, -0.110535435, -0.47775343, 0.31345952, 0.037840076, 0.1917282, -0.4675718, 0.18246669, -0.071136154, 0.07569014, 0.3363767, -0.05939815, 0.03330824, -0.1149139) * inp_1_1_0;
+    result3 += M4(-0.03199022, -0.027461693, -0.017600277, -0.01040416, -0.3335923, -0.16069661, -0.0011826943, -0.14604628, -0.10750828, -0.031318568, -0.11515191, 0.14961019, 0.01875921, -0.05859786, 0.0062334435, -0.026974274) * inp_1_2_0;
+    result3 += M4(0.16624868, 0.08622376, 0.013066398, -0.013561043, -0.14781322, 0.06166629, -0.01690182, 0.03240959, -0.19101089, -0.23269162, 0.023481557, 0.039373416, 0.10989115, -0.33205244, 0.06563763, -0.03763514) * inp_1_0_1;
+    result3 += M4(0.763446, -0.36806998, -0.054857958, -0.054847606, -0.6365203, 0.124305926, -0.11834348, 0.012177892, -0.41701862, -0.12154834, 0.19443808, 0.23409277, 0.74961615, -0.14717795, 0.08279371, 0.010061856) * inp_1_1_1;
+    result3 += M4(0.3890335, 0.11852343, 0.06878882, -0.106771834, 0.0013103477, 0.036700066, 0.061958365, -0.23648676, -0.13740712, -0.031022822, -0.005026855, -0.0040705674, 0.3481052, 0.21652177, 0.13818942, 0.14510764) * inp_1_2_1;
+    result3 += M4(0.024962775, -0.00930012, 0.016999796, -0.007042678, -0.049675427, 0.0561294, 0.010110364, -0.020104202, -0.027516196, 0.02439481, -0.018409938, -0.015501763, 0.07540284, 0.080506206, 0.0070816637, 0.019382445) * inp_1_0_2;
+    result3 += M4(0.18482067, 0.02875042, -0.028305996, 0.056233536, -0.25161085, -0.07676187, -0.030247726, 0.031174812, -0.16452968, 0.17400448, -0.05394027, -0.11061602, 0.5713144, -0.07015428, 0.0838255, 0.13299061) * inp_1_1_2;
+    result3 += M4(0.066211306, 0.086373925, 0.025565708, -0.018157946, 0.023741372, 0.08362605, 0.034379553, 0.005279233, -0.03009191, -0.006536514, -0.0043627736, -0.026205579, 0.032223664, -0.11968535, 0.0042308527, -0.02536624) * inp_1_2_2;
+    const V4 inp_2_0_0 = inp[2][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_2_1_0 = inp[2][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_2_2_0 = inp[2][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_2_0_1 = inp[2][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_2_1_1 = inp[2][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_2_2_1 = inp[2][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_2_0_2 = inp[2][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_2_1_2 = inp[2][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_2_2_2 = inp[2][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.020806601, 0.0011769276, -0.06854966, 0.06404834, 0.010257402, 0.09078626, -0.09029915, -0.038121767, -0.08009543, 0.024868483, 0.33892182, 0.02145583, 0.054771744, 0.049150817, -0.011070969, -0.028411673) * inp_2_0_0;
+    result0 += M4(-0.038379848, -0.008772784, 0.029454285, 0.043145403, -0.028629266, -0.008691371, -0.040970787, -0.06477745, -0.1791925, 0.003425941, -0.14729068, 0.16579328, 0.13128689, -0.002635605, -0.13834825, 0.05271074) * inp_2_1_0;
+    result0 += M4(-0.091530494, -0.014356574, 0.03452029, 0.058324084, -0.047370777, 0.042062152, 0.052640617, 0.08313879, 0.011118099, -0.019573802, -0.05845368, -0.027856722, 0.1666636, 0.10776295, -0.053498384, -0.035426028) * inp_2_2_0;
+    result0 += M4(-0.07106617, -0.12926805, 0.11532138, -0.025411379, -0.02660926, -0.011154649, -0.0171705, 0.013136738, -0.65104634, 0.24976598, 0.12305868, -0.6479581, 0.24736935, -0.21200751, 0.08362573, -0.07467725) * inp_2_0_1;
+    result0 += M4(-0.033144828, -0.2901839, 0.19474508, -0.018116087, -0.0337689, -0.0077542337, 0.022090381, 0.011201993, 0.0003965253, 0.10669989, -0.06420536, 0.21434414, -0.025104653, 0.25331414, -0.094278105, 0.015236804) * inp_2_1_1;
+    result0 += M4(0.054170903, -0.03878034, 0.023502445, -0.04763652, 0.0436261, 0.02125075, -0.07865895, 0.008801445, -0.03805679, 0.017889298, 0.08710609, 0.028471842, 0.1409927, 0.24610753, 0.18868911, -0.0038281744) * inp_2_2_1;
+    result0 += M4(-0.024401257, 0.029200602, -0.037531514, 0.020089343, 0.0031562252, -0.015761279, 0.08060079, 0.07492363, -0.75374854, 0.069819294, -0.6806557, -0.22842103, -0.01784711, -0.0015924854, -0.02660206, 0.06682451) * inp_2_0_2;
+    result0 += M4(-0.18408458, 0.04495705, -0.27017567, -0.04060905, -0.060091477, 0.04199921, 0.042240314, -0.05247994, 0.01244936, -0.11446392, 0.012699051, 0.19231313, 0.16377899, -0.0021420936, 0.20178908, 0.022177307) * inp_2_1_2;
+    result0 += M4(-0.076426975, 0.060788747, -0.12581491, -0.026730899, 0.078445174, 0.031476885, -0.018560112, -0.027070913, 0.032900266, -0.012133513, -0.06886763, 0.048137616, 0.32230917, -0.11296064, 0.15351215, -0.010818085) * inp_2_2_2;
+    result1 += M4(0.06736406, 0.075990364, 0.0043325764, 0.043084458, 0.066263326, 0.08283939, 0.01714942, -0.043197032, -0.034201793, -0.19740304, -0.028645728, -0.42067948, -0.17401718, -0.10356778, -0.21782434, -0.1368192) * inp_2_0_0;
+    result1 += M4(0.121906675, 0.040143315, -0.06954, 0.029039154, -0.064667046, 0.00652776, -0.016123066, -0.042725384, 0.076855555, 0.10874429, 0.057248183, 0.1804212, -0.024840739, -0.001273071, 0.20704693, -0.25340644) * inp_2_1_0;
+    result1 += M4(0.053181823, 0.010691048, -0.041441515, -0.020986209, 0.07976909, -0.08821121, -0.028313044, 0.08507492, -0.015487181, -0.010594703, 0.04398618, 0.10098527, -0.10889402, -0.0034516156, 0.08802651, 0.039294768) * inp_2_2_0;
+    result1 += M4(0.122033805, 0.02009872, 0.11733401, -0.01198582, 0.0035701713, 0.085737005, 0.0051125716, -0.08456334, 0.121365964, -0.4063034, -0.073627055, -0.8934959, 0.07101478, -0.0012460023, -0.13605523, 0.4156497) * inp_2_0_1;
+    result1 += M4(0.09683759, -0.22955927, 0.10484432, -0.26306942, -0.084963664, -0.054211535, 0.0077070566, -0.030115092, 0.05744336, 0.25544357, -0.22682056, -0.22863898, 0.034472905, 0.31963208, -0.19928747, 0.9492331) * inp_2_1_1;
+    result1 += M4(0.070213765, -0.0038610063, 0.0033997372, 0.06119504, -0.047582276, -0.09507793, -0.083675615, 0.08001755, 0.040334526, 0.037215024, -0.068379946, -0.018164538, -0.0459578, 0.09890098, -0.13228115, -0.16900617) * inp_2_2_1;
+    result1 += M4(-0.036349338, 0.03735424, -0.013125493, -0.04058556, 0.04095882, -0.011006372, -0.09501445, 0.009363677, -0.13656218, -0.39543343, -0.08865905, -1.3125815, 0.09805664, -0.108527824, -0.039054662, -0.06415699) * inp_2_0_2;
+    result1 += M4(0.13630877, -0.095158935, -0.10042646, -0.3309934, 0.010858195, -0.07095434, 0.045891337, -0.067784145, 0.009857397, 0.14819881, 0.054163657, 0.04177505, -0.15756398, 0.24096744, 0.013504479, 0.39090788) * inp_2_1_2;
+    result1 += M4(0.0065320977, -0.014341278, -0.023192916, -0.05885387, -0.046773493, -0.035404146, 0.0049495073, -0.04104518, -0.0531538, -0.012901377, 0.077806786, -0.05745816, -0.21440023, -0.019557446, 0.20342024, 0.27739877) * inp_2_2_2;
+    result2 += M4(0.057360508, 0.014503564, 0.059143994, 0.010198468, -0.02674482, 0.0022251438, 0.06575039, -0.008726433, -0.09188913, -0.12177862, 0.2584525, 0.1557489, -0.33377033, -0.037951965, 0.1340623, -0.07428824) * inp_2_0_0;
+    result2 += M4(0.15755674, -0.027416268, 0.031757925, 0.030080441, -0.092128694, -0.05288516, 0.07390179, 0.070589304, 0.042379964, 0.05825198, 0.097974725, -0.07958051, 0.026712047, 0.021791503, -0.19539036, -0.13505116) * inp_2_1_0;
+    result2 += M4(0.06732846, 0.02477517, 0.047421448, -0.0350228, -0.026210636, -0.07957982, 0.06680819, 0.090554416, 0.003016353, 0.002736857, -0.06721213, 0.016317641, -0.1511062, -0.03932932, -0.0411404, 0.037391737) * inp_2_2_0;
+    result2 += M4(0.044398054, -0.0039024032, -0.039489146, 0.015305246, 0.085481696, -0.031782832, -0.048250176, -0.04576736, 0.056205854, -0.34265697, 0.3497672, 0.015577426, -0.053595997, -0.056706756, -0.110979, 0.0770339) * inp_2_0_1;
+    result2 += M4(-0.17363448, 0.109652765, 0.194541, -0.1697986, 0.0554414, 0.027986523, 0.09817557, 0.08573731, -0.13382511, -0.059311867, -0.3453238, 0.2896559, 0.62732804, 0.21806855, -0.0051348326, -0.074557506) * inp_2_1_1;
+    result2 += M4(-0.0042801355, -0.0034563097, -0.012686132, 0.13073713, -0.033048425, 0.08372879, -0.091064066, -0.085343346, 0.033698123, 0.0035512336, -0.015234775, 0.026158987, -0.022497516, -0.04325933, -0.08212852, -0.010965832) * inp_2_2_1;
+    result2 += M4(0.01627358, 0.0012432971, 0.03353438, 0.020683315, 0.025408963, -0.059527367, 0.0027960425, 0.027919134, -0.09517613, -0.38686842, 0.17250046, 0.2563248, -0.031954054, -0.032314193, -0.073108226, 0.002805501) * inp_2_0_2;
+    result2 += M4(0.11107625, 0.0020363845, -0.060272653, 0.17112932, -0.060560506, 0.08849239, -0.042447433, 0.04453629, -0.19810289, -0.030767849, 0.054445386, -0.36024103, -0.043574344, -0.0359943, 0.08719419, 0.11635041) * inp_2_1_2;
+    result2 += M4(0.01508289, -0.03601694, -0.04689985, 0.06605909, 0.08663423, -0.019983027, 0.04276954, -0.05810252, -0.049331795, -0.011382104, 0.047108665, -0.035963446, -0.15027761, 0.04916842, 0.046085328, -0.3091649) * inp_2_2_2;
+    result3 += M4(-0.01954963, -0.05955776, 0.0366114, 0.03241877, 0.0811955, -0.08231828, -0.017435858, -0.08624713, -0.19084726, -0.00130446, -0.0041784286, 0.36175868, 0.07715551, -0.020533009, 0.027846111, -0.05263875) * inp_2_0_0;
+    result3 += M4(0.038249742, 0.05213642, 0.022535365, 0.07490527, 0.08845503, -0.0865709, -0.06229371, 0.043499216, -0.034865715, 0.00839816, -0.10632363, 0.15028821, 0.22725908, -0.21485256, 0.059532907, -0.100963406) * inp_2_1_0;
+    result3 += M4(0.036063094, 0.0029133533, -0.030805418, 0.07174674, -0.02426538, -0.051893298, 0.10046242, 0.05046725, 0.021173801, 0.032548554, 0.035410833, -0.017246148, -0.047212694, -0.0019793957, 0.05575738, -0.07261234) * inp_2_2_0;
+    result3 += M4(-0.01674299, -0.008884916, 0.010768661, -0.01639755, -0.08142729, -0.0053191427, -0.036633592, 0.07607754, -0.7825981, -0.43916854, 0.038573936, 0.37393776, -0.08752398, 0.12226086, -0.0039705704, -0.10482764) * inp_2_0_1;
+    result3 += M4(-0.16088066, -0.121415704, 0.07007931, 0.1544625, -0.08467529, 0.018081093, 0.049794823, 0.04264284, 0.16043149, -0.032744974, -0.23247649, 0.19149105, 0.22916554, 0.4088795, -0.22852364, 0.07474784) * inp_2_1_1;
+    result3 += M4(-0.09823339, -0.04523368, 0.13438235, 0.05503274, 0.094729334, 0.025204461, -0.010783659, 0.040687785, -0.0020735054, -0.035414696, -0.028707825, 0.009774318, 0.13749972, -0.007978513, -0.10437224, -0.16205452) * inp_2_2_1;
+    result3 += M4(0.03452105, -0.0019801871, -0.008515022, 0.042908445, 0.023343097, -0.039268777, -0.05582678, -0.01785084, 0.1909139, 0.30671456, -0.09177103, -0.18535422, 0.03572424, 0.096279085, -0.052728545, -0.0008020096) * inp_2_0_2;
+    result3 += M4(0.04167784, -0.09262971, -0.034826137, -0.04459923, -0.034247838, -0.087677866, -0.077725075, -0.059959635, -0.083735585, -0.08568067, 0.0026664583, 0.38268802, -0.21485022, -0.18185435, 0.031202722, 0.118082285) * inp_2_1_2;
+    result3 += M4(-0.01308469, -0.039964344, 0.02419818, -0.051316794, -0.045073602, -0.07852878, -0.0641165, 0.10274802, -0.03722715, 0.016585138, -0.01557483, 0.054411575, 0.058821086, 0.17634773, 0.09275543, 0.16511928) * inp_2_2_2;
+    const V4 inp_3_0_0 = inp[3][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_3_1_0 = inp[3][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_3_2_0 = inp[3][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_3_0_1 = inp[3][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_3_1_1 = inp[3][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_3_2_1 = inp[3][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_3_0_2 = inp[3][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_3_1_2 = inp[3][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_3_2_2 = inp[3][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.16157526, 0.0708418, -0.17742826, 0.037568346, 0.1363335, -0.039198983, -0.12991804, 0.12523568, -0.0315292, 0.066681534, 0.019297564, -0.045476478, 0.050666958, 0.0070537156, -0.0741803, 0.043249052) * inp_3_0_0;
+    result0 += M4(-0.09018603, -0.049359206, 0.18229158, -0.014263066, -0.26950583, -0.22213577, 0.18419883, 0.07491064, 0.107961394, 0.21241283, -0.011421013, 0.004667217, -0.136152, -0.13793777, 0.17264098, -0.025761813) * inp_3_1_0;
+    result0 += M4(0.010441085, 0.034229126, 0.10410884, 0.0007140697, -0.035234306, -0.20281972, -0.08954763, -0.04823551, -0.024772387, 0.11774257, 0.08591761, 0.03018245, -0.08788433, 0.018554667, -0.034182277, 0.059270818) * inp_3_2_0;
+    result0 += M4(-0.046677265, 0.17860901, 0.226423, -0.004706376, 0.19468129, -0.20464435, 0.2005496, -0.08843481, -0.17709897, 0.21608044, -0.09500188, -0.0014078907, -0.0823845, -0.008207487, 0.11033482, 0.039437946) * inp_3_0_1;
+    result0 += M4(0.39077276, -0.63461953, 0.1270757, -0.0005488689, -0.35906503, -0.65365374, -0.42657968, -0.28447995, 0.3077801, 0.5133355, 0.31003663, 0.22172691, -0.3231345, -0.11029882, -0.25303665, 0.17490047) * inp_3_1_1;
+    result0 += M4(-0.2731292, 0.000310414, -0.15897174, 0.058956403, -0.09936814, -0.07022474, 0.08290902, 0.07600689, 0.17877856, 0.10775786, -0.04695605, -0.03202572, -0.23459665, -0.69781375, -0.27533895, -0.15403226) * inp_3_2_1;
+    result0 += M4(-0.042978965, -0.054180793, 0.1954828, -0.08684577, -0.13747977, -0.20742784, 0.18355459, 0.11388488, 0.11764892, 0.069994465, -0.21684092, -0.051016156, 0.033618942, -0.036646932, -0.1297882, 0.023407396) * inp_3_0_2;
+    result0 += M4(0.20020427, -0.22712614, 0.10650477, -0.005730161, -0.24823771, -0.1734196, -0.27462947, -0.0036915976, 0.17370144, 0.11744064, 0.21179977, -0.044981353, -0.0793401, 0.08837848, 0.09162515, 0.030376406) * inp_3_1_2;
+    result0 += M4(-0.1309085, 0.015177464, 0.017351935, -0.006943054, 0.20613031, -0.07015381, 0.12872961, 0.055942796, -0.010101874, 0.054767746, 0.073140666, -0.003368886, -0.03311943, 0.018623969, -0.1904025, -0.07601106) * inp_3_2_2;
+    result1 += M4(0.09109263, 0.24044237, -0.07368503, 0.09128383, 0.08638873, 0.066008195, 0.017524574, 0.14434199, -0.05134559, 0.016527405, 0.028160872, -0.009478669, -0.021720985, -0.0031434142, 0.055661436, 0.011320767) * inp_3_0_0;
+    result1 += M4(0.03140381, -0.12361954, -0.2105949, -0.05841093, 0.20608658, -0.0043003242, -0.32436752, 0.108572416, 0.0137622375, 0.123948485, 0.08976507, -0.0005934278, 0.19517872, -0.09666256, 0.27647632, 0.10041602) * inp_3_1_0;
+    result1 += M4(-0.00084548816, -0.029597878, -0.069973126, -0.15951297, 0.09769574, -0.059322637, -0.034474894, 0.05295799, 0.035118338, 0.07830424, -0.010667201, -0.04336969, 0.12945734, 0.1678381, 0.23533249, 0.19315714) * inp_3_2_0;
+    result1 += M4(0.09013079, 0.15298937, 0.009327142, -0.33564213, 0.37823164, 0.02959889, -0.20432287, 0.045236036, -0.2741461, -0.046541527, 0.20261943, -0.10205416, 0.14046308, -0.0027450805, 0.21283917, 0.06460282) * inp_3_0_1;
+    result1 += M4(-0.18491924, -0.21789634, 0.15175304, -0.887086, 0.71517575, 0.22929609, 0.1805253, 0.11580503, -0.68914616, -0.1291275, -0.012994776, -0.47681156, 0.4985886, 0.004125866, 0.11798174, -0.68233013) * inp_3_1_1;
+    result1 += M4(0.07321497, -0.14313735, -0.105816804, -0.080761194, -0.06267719, 0.044976983, -0.042560253, -0.074202426, -0.112595245, -0.0060367524, 0.06645215, 0.022692902, 0.45074677, -0.31013855, 0.018929806, -0.080830745) * inp_3_2_1;
+    result1 += M4(-0.1182609, 0.15505335, 0.14059931, -0.010010356, 0.2792563, 0.021148562, 0.21544349, -0.09246091, -0.19237362, -0.019413901, -0.19110642, 0.15954247, -0.03959726, 0.038067605, -0.06587343, 0.10105769) * inp_3_0_2;
+    result1 += M4(0.086048566, -0.03875393, -0.010399113, -0.087426275, 0.06872017, -0.06801751, -0.1554103, -0.046588384, -0.072060585, 0.17145237, 0.16459806, 0.2941966, 0.24843049, 0.10976179, 0.0616643, 0.028753892) * inp_3_1_2;
+    result1 += M4(0.14644687, 0.19136189, -0.012354268, -0.053453315, -0.118824765, 0.007956001, 0.14581923, 0.120377615, 0.08550302, 0.10488886, -0.049412593, 0.04564864, 0.041706, -0.22091928, -0.18077254, -0.07200271) * inp_3_2_2;
+    result2 += M4(0.12742214, -0.019949354, 0.22852126, 0.009229048, 0.07179215, -0.035888027, -0.06847325, 0.075466916, 0.05451231, 0.04447139, -0.007379507, -0.038457163, 0.0069804247, -0.022739582, 0.015290603, 0.058539122) * inp_3_0_0;
+    result2 += M4(0.033414926, 0.0688454, -0.01154317, 0.04373435, 0.02220928, 0.07399258, -0.018638128, -0.09049976, 0.14270648, -0.04456102, 0.09852033, 0.095695525, 0.048654117, 0.03194091, -0.2506061, 0.22547816) * inp_3_1_0;
+    result2 += M4(-0.029927028, -0.018085415, 0.19878025, 0.0600148, 0.15179572, 0.043493457, -0.08094291, 0.05803879, -0.010909439, -0.014285486, 0.15604655, 0.008313019, 0.19220084, -0.024658643, -0.12223889, -0.044626527) * inp_3_2_0;
+    result2 += M4(0.002232593, -0.117187135, 0.271499, -0.1504283, -0.12024035, -0.15202788, 0.07508506, -0.069154665, 0.14663363, 0.10095183, -0.079744, -0.027517907, 0.12171369, 0.04201386, -0.18390292, -0.08800392) * inp_3_0_1;
+    result2 += M4(-0.39752677, -0.106147856, 0.31427163, -0.6602043, 0.36713195, 0.1565504, 0.659634, 0.054854617, -0.38186052, -0.14849813, -0.40023437, -0.28087738, -0.28679487, 0.10423841, 0.03607786, -0.32230294) * inp_3_1_1;
+    result2 += M4(0.075212725, 0.05711698, 0.07420369, -0.15664868, 0.1286679, 0.12669285, 0.25749606, -0.3583118, -0.10613531, -0.07323004, -0.27757177, 0.08621346, 0.1296691, -0.031802166, 0.07022488, 0.22773924) * inp_3_2_1;
+    result2 += M4(-0.068505526, -0.026667738, 0.12101492, 0.070010714, 0.039327346, -0.05554568, -0.10054333, 0.18232317, 0.09161801, 0.073988214, 0.07982679, -0.101606384, 0.1132725, 0.05208842, 0.033680618, 0.0011496624) * inp_3_0_2;
+    result2 += M4(0.077517726, 0.10946592, 0.118573286, -0.19028679, 0.09755006, -0.044249807, -0.15750827, 0.061594304, -0.034222055, 0.0128054945, -0.03952524, -0.102706864, 0.25461313, 0.10715616, -0.14800839, 0.18352498) * inp_3_1_2;
+    result2 += M4(0.112083696, -0.026794339, 0.0014270544, 0.2073605, -0.11959005, 0.03181029, 0.07840882, -0.18645816, 0.03743027, -0.03183679, -0.043347996, 0.13866818, 0.12204855, 0.03666218, -0.121538706, 0.057100873) * inp_3_2_2;
+    result3 += M4(-0.10662995, 0.05697544, -0.10548284, -0.11210752, 0.047840722, 0.123951785, 0.009479878, 0.078141965, 0.011802129, -0.0045969826, -0.022849994, -0.067880586, 0.042395536, -0.0083619, -0.008202702, 0.06660749) * inp_3_0_0;
+    result3 += M4(0.19675933, 0.052384473, 0.013265036, 0.098756306, -0.018376395, -0.07318726, 0.06631346, 0.10931116, -0.07211753, 0.08561086, -0.058432173, -0.018883526, -0.2426171, -0.10608711, -7.214139e-05, 0.07174066) * inp_3_1_0;
+    result3 += M4(-0.10734781, -0.029677497, -0.0359158, 0.019730724, 0.12103277, 0.050042972, 0.047522116, 0.037930418, -0.12674676, -0.085192285, -0.10322901, -0.028011028, -0.23943996, -0.08027147, 0.035006125, -0.05514018) * inp_3_2_0;
+    result3 += M4(-0.19616649, 0.15140127, -0.09350769, -0.12153282, -0.2692576, 0.17027298, -0.09067922, -0.099699005, 0.23312636, -0.08758269, 0.0017002, 0.01240649, 0.011466379, -0.07665326, -0.009166553, 0.1272778) * inp_3_0_1;
+    result3 += M4(-0.10554337, -0.28817138, 0.039271317, 0.041808035, -0.44556034, 0.76822776, -0.30355525, 0.2162305, 0.33683625, -0.52597344, 0.24986169, -0.14621596, 0.18584943, -0.18752898, 0.1542312, -0.032974835) * inp_3_1_1;
+    result3 += M4(0.16487968, 0.07279231, 0.03802793, 0.10356195, -0.07914432, 0.060889, -0.23647681, 0.08861426, 0.14644763, 0.039211847, 0.08409845, -0.13739991, 0.021675752, -0.1462796, 0.20126085, 0.04228552) * inp_3_2_1;
+    result3 += M4(0.04344281, 0.1361205, 0.043024268, 0.022378847, 0.14772795, 0.25472307, -0.06886387, 0.036575425, -0.10773756, -0.46079612, 0.0655881, 0.045242745, -0.011777071, -0.31816006, 0.03709428, 0.083959974) * inp_3_0_2;
+    result3 += M4(-0.105607435, 0.0121534355, -0.076223634, 0.15062469, 0.010016192, -0.03524558, 0.045847397, 0.061889775, 0.016607437, -0.05810039, 0.09952769, -0.03271708, 0.10818878, -0.1336954, 0.0047579217, -0.118375205) * inp_3_1_2;
+    result3 += M4(-0.14107881, -0.1570039, -0.0175814, -0.0017515017, 0.029902417, 0.11668936, 0.00097337883, 0.14668427, -0.11713396, -0.12998298, -0.0028004094, -0.07370321, 0.014416133, -0.06064584, -0.014360191, -0.18469594) * inp_3_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(2, 2);
+    imageStore(out_image, output_base + ivec2(0, 0), result0);
+    imageStore(out_image, output_base + ivec2(1, 0), result1);
+    imageStore(out_image, output_base + ivec2(0, 1), result2);
+    imageStore(out_image, output_base + ivec2(1, 1), result3);
+}
+
+//!DESC ArtCNN C4F16 (Conv2D-6)
+//!COMPUTE 12 16 12 16
+//!HOOK LUMA
+//!BIND conv2d
+//!BIND conv2d_5
+//!SAVE conv2d_6
+//!WIDTH LUMA.w 1.0 *
+//!HEIGHT LUMA.h 1.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+const ivec2 ksize = ivec2(3, 3);
+const ivec2 offset = ksize / 2;
+const ivec2 wg_size = ivec2(gl_WorkGroupSize);
+const ivec2 isize = wg_size + ksize - 1;
+shared V4 inp[4][isize.y][isize.x];
+void hook() {
+    const uvec2 local_xy = gl_LocalInvocationID.xy;
+    ivec2 base = ivec2(gl_WorkGroupID) * wg_size;
+    for (uint y = local_xy.y; y < isize.y; y += wg_size.y) {
+        for (uint x = local_xy.x; x < isize.x; x += wg_size.x) {
+            const ivec2 input_base = (base + ivec2(x,y) - offset) * ivec2(2, 2);
+            inp[0][y][x] = V4(conv2d_5_mul * texelFetch(conv2d_5_raw, input_base + ivec2(0, 0), 0) + conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(0, 0), 0));
+            inp[1][y][x] = V4(conv2d_5_mul * texelFetch(conv2d_5_raw, input_base + ivec2(1, 0), 0) + conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(1, 0), 0));
+            inp[2][y][x] = V4(conv2d_5_mul * texelFetch(conv2d_5_raw, input_base + ivec2(0, 1), 0) + conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(0, 1), 0));
+            inp[3][y][x] = V4(conv2d_5_mul * texelFetch(conv2d_5_raw, input_base + ivec2(1, 1), 0) + conv2d_mul * texelFetch(conv2d_raw, input_base + ivec2(1, 1), 0));
+        }
+    }
+
+    barrier();
+    V4 result0 = V4(0.08412104, 0.07971554, 0.08434169, 0.076244);
+    const V4 inp_0_0_0 = inp[0][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_0_1_0 = inp[0][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_0_2_0 = inp[0][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_0_0_1 = inp[0][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_0_1_1 = inp[0][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_0_2_1 = inp[0][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_0_0_2 = inp[0][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_0_1_2 = inp[0][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_0_2_2 = inp[0][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.079171985, -0.0069937697, -0.0210708, -0.033105504, -0.023817735, -0.011238646, -0.043035787, -0.02440147, 0.016872514, 0.03719572, -0.0036019788, 0.012509292, 0.1484504, 0.10084735, 0.06727001, 0.09289472) * inp_0_0_0;
+    result0 += M4(-0.090545304, -0.16164127, 0.019691145, 0.045617487, 0.0029133197, -0.011457896, -0.1087185, -0.022287082, 0.007693777, -0.1557534, 0.119432844, 0.048796117, 0.01886607, 0.13466214, 0.055788144, 0.011069647) * inp_0_1_0;
+    result0 += M4(0.019721841, -0.04018983, -0.010603011, -0.041139323, -0.013923174, -0.0069041494, -0.03181753, -0.07459869, -0.032918666, 0.004894833, -0.01307685, 0.038587816, 0.092926815, 0.04549454, 0.06285106, 0.03428836) * inp_0_2_0;
+    result0 += M4(0.1622716, -0.07768257, -0.013204322, 0.026763849, 0.0012736389, -0.09754597, 0.13953719, -0.07492267, 0.016014466, 0.055583894, 0.07073988, 0.007828915, 0.17086188, 0.109315015, 0.16700633, 0.119697236) * inp_0_0_1;
+    result0 += M4(0.079182394, 0.2656691, -0.13238232, -0.17505214, -0.23513712, 0.16317949, -0.18635502, 0.3353578, -0.10498728, 0.011073413, -0.10075553, -0.17032194, 0.19368632, 0.19305302, 0.15070842, 0.23248452) * inp_0_1_1;
+    result0 += M4(-0.002185805, 0.11091493, 0.051263936, 0.041181523, 0.062277913, -0.062091295, 0.03607194, -0.10375673, -0.010489046, -0.01102331, -0.041805126, 0.065893725, 0.15395595, 0.18233144, 0.15172338, 0.21679255) * inp_0_2_1;
+    result0 += M4(-0.030508783, -0.004990037, 0.0329664, 0.010637486, 0.005623188, -0.003358061, 0.0080712475, 0.00046784236, 0.040540207, 0.004353267, 0.0534382, -0.010169058, 0.10396432, 0.025561178, 0.18441953, 0.004519026) * inp_0_0_2;
+    result0 += M4(-0.04412904, -0.07338797, 0.06732339, 0.061310094, 0.08977347, 0.04197968, 0.10037899, -0.03313243, 0.029916203, 0.021829529, -0.08954633, 0.08445129, 0.035676997, 0.06716942, 0.06353302, 0.1767009) * inp_0_1_2;
+    result0 += M4(-0.016475134, -0.01597473, -0.006870764, 0.07254226, 0.052580874, 0.030486876, 0.078329995, 0.02920045, 0.024402283, 0.02916857, 0.008138189, -0.07570842, 0.061067346, 0.12795751, 0.07376389, 0.10487863) * inp_0_2_2;
+    const V4 inp_1_0_0 = inp[1][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_1_1_0 = inp[1][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_1_2_0 = inp[1][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_1_0_1 = inp[1][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_1_1_1 = inp[1][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_1_2_1 = inp[1][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_1_0_2 = inp[1][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_1_1_2 = inp[1][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_1_2_2 = inp[1][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.10219679, -0.0016633151, -0.08416798, -0.06091891, -0.023262773, -0.126822, 0.0497739, -0.001825667, -0.03078599, 0.04718741, 0.0043902365, -0.0053807287, 0.032797694, 0.06849138, -0.02102451, 0.0029395863) * inp_1_0_0;
+    result0 += M4(0.029171623, -0.119060196, -0.15731424, -0.010288389, 0.044039175, 0.03523954, 0.19108313, 0.0034680488, 0.022408625, -0.100109026, 0.013178398, 0.021233274, 0.02033905, -0.1076448, 0.05507044, 0.042807907) * inp_1_1_0;
+    result0 += M4(-0.058946244, 0.07518282, -0.0218126, -0.008712151, -0.076766334, 0.05434428, -0.022394644, 0.11280125, -0.07020608, 0.064211406, -0.01466337, 0.04543824, 0.04098286, -0.05094307, 0.017451143, -0.015480388) * inp_1_2_0;
+    result0 += M4(-0.050165318, -0.11767163, 0.037600912, -0.0783747, -0.04539349, -0.031150874, -0.08755638, -0.14933577, 0.07179043, -0.00836788, -0.08889254, 0.024585087, -0.08558388, 0.006760057, 0.05268061, 0.03279828) * inp_1_0_1;
+    result0 += M4(0.194146, 0.026081745, 0.22553095, 0.055226117, 0.09558362, 0.056916, -0.14006428, 0.009533805, -0.048172764, 0.06694457, 0.016996864, 0.010374402, 0.1303292, -0.0043800916, -0.06218835, 0.15707439) * inp_1_1_1;
+    result0 += M4(0.035268318, 0.11117023, -0.0024920474, 0.053387403, 0.0001125205, 0.03284727, -0.041436322, -0.11381764, 0.036874335, -0.05483726, 0.01669829, 0.047346413, 0.01582249, 0.024571301, 0.03841291, 0.0001531784) * inp_1_2_1;
+    result0 += M4(-0.039766025, -0.013582949, -0.047067195, 0.019274479, -0.0064281444, -0.028889643, -0.03691507, -0.025142971, -0.009235927, -0.014399523, 0.0068894643, 0.018320393, -0.009533652, 0.0047507705, -0.051280286, -0.006059686) * inp_1_0_2;
+    result0 += M4(-0.008069688, 0.06869032, 0.06720618, -0.039600242, 0.01939327, -0.04401731, 0.16278408, 0.050619956, -0.011940157, -9.242871e-06, -0.005613433, -0.06478905, -0.04764991, -0.00894034, -0.023979772, -0.14476714) * inp_1_1_2;
+    result0 += M4(0.034411438, -0.023818584, 0.036871288, 0.0619627, -0.02687395, -0.024658777, -0.009806786, 0.098166026, 0.04545056, -0.0035166715, 0.04391233, -0.09520481, -0.022824388, -0.02932159, -0.019960575, -0.013126476) * inp_1_2_2;
+    const V4 inp_2_0_0 = inp[2][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_2_1_0 = inp[2][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_2_2_0 = inp[2][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_2_0_1 = inp[2][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_2_1_1 = inp[2][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_2_2_1 = inp[2][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_2_0_2 = inp[2][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_2_1_2 = inp[2][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_2_2_2 = inp[2][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(0.042513143, 0.036193915, 0.009267334, 0.02318279, -0.08882127, -0.06790481, -0.025598435, -0.055786755, 0.003923015, 0.08367141, -0.02124261, -0.0036895827, 0.0665154, -0.061491456, -0.010962831, 0.016966973) * inp_2_0_0;
+    result0 += M4(-0.08984092, 0.014150137, 0.0010094845, -0.0013944331, -0.05288092, 0.014116327, 0.035593804, 0.020797336, 0.04860784, -0.100140445, 0.043347888, 0.03942333, -0.06728835, 0.14273663, 0.026525293, -0.07449118) * inp_2_1_0;
+    result0 += M4(0.037428003, -0.08130763, -0.010963262, -0.066873446, 0.05335851, 0.13654499, 0.032492008, 0.045801986, 0.009653935, 0.021689994, 0.025831793, 0.03277937, -0.025519112, 0.043301772, -0.0030657381, 0.046498533) * inp_2_2_0;
+    result0 += M4(0.0417986, 0.08424531, 0.04000319, 0.09104747, -0.16142552, -0.021476395, -0.19967215, -0.037973598, -0.048555277, 0.032703213, -0.033633802, 0.10496307, 0.057205033, -0.055697214, 0.097497426, -0.08111985) * inp_2_0_1;
+    result0 += M4(-0.061038256, -0.24523515, -0.3324259, -0.2994336, -0.41386676, -0.3934725, -0.2869577, -0.27902487, -0.053344678, -0.14278612, -0.15018024, -0.20823519, -0.034474645, -0.116564386, -0.0512445, 0.043638732) * inp_2_1_1;
+    result0 += M4(-0.11793706, -0.024524925, -0.07900098, -0.06977263, 0.4436866, 0.095661, 0.44399175, 0.16541167, 0.017248677, 0.017089522, 0.0531066, 0.044330012, 0.0172881, 0.015262031, 0.06628099, 0.11591024) * inp_2_2_1;
+    result0 += M4(0.034315176, 0.012758982, 0.098702334, 0.017511975, -0.06429503, 0.010301114, -0.1138796, 0.018430594, -0.011578993, 0.0050334428, 0.022777617, 0.036444314, -0.021219404, 0.022264466, -0.036809668, -0.015400894) * inp_2_0_2;
+    result0 += M4(0.018624214, -0.04151733, 0.14313662, 0.023933941, 0.12591304, 0.046684355, -0.065231994, -0.067107506, 0.017609427, 0.10223146, 0.07743975, -0.12169869, 0.009158939, -0.025597682, -0.08834877, -0.079456866) * inp_2_1_2;
+    result0 += M4(-0.0021108948, 0.014920775, 0.00642783, -0.022019196, 0.12250748, 0.1506987, 0.16710696, 0.15760566, -0.01257941, 0.0050026863, -0.00019434035, 0.066300645, -0.00047425524, 0.03707401, 0.001639517, 0.026377758) * inp_2_2_2;
+    const V4 inp_3_0_0 = inp[3][local_xy.y + 0][local_xy.x + 0];
+    const V4 inp_3_1_0 = inp[3][local_xy.y + 0][local_xy.x + 1];
+    const V4 inp_3_2_0 = inp[3][local_xy.y + 0][local_xy.x + 2];
+    const V4 inp_3_0_1 = inp[3][local_xy.y + 1][local_xy.x + 0];
+    const V4 inp_3_1_1 = inp[3][local_xy.y + 1][local_xy.x + 1];
+    const V4 inp_3_2_1 = inp[3][local_xy.y + 1][local_xy.x + 2];
+    const V4 inp_3_0_2 = inp[3][local_xy.y + 2][local_xy.x + 0];
+    const V4 inp_3_1_2 = inp[3][local_xy.y + 2][local_xy.x + 1];
+    const V4 inp_3_2_2 = inp[3][local_xy.y + 2][local_xy.x + 2];
+    result0 += M4(-0.03845043, 0.008121379, -0.04463431, -0.021435143, -0.0154112475, 0.008068699, 0.005275401, -0.008412226, 0.011113799, -0.0042059543, 0.021885974, 0.0046847453, -0.097053245, -0.07207643, -0.016230254, -0.057805564) * inp_3_0_0;
+    result0 += M4(0.020068355, -0.059013963, 0.042093556, 0.007965266, 0.006641936, 0.0053823865, -0.04869122, -0.023604743, -0.05277748, -0.08194451, -0.059982788, -0.052345853, -0.033831976, -0.07052958, 0.027305871, 0.022747202) * inp_3_1_0;
+    result0 += M4(-0.03663662, 0.027668301, -0.005128969, 0.04180462, -0.07902732, 0.07694945, -0.037715025, 0.025260974, 0.017048629, 0.05412875, 0.029637456, 0.04848225, -0.055232473, -0.090560995, -0.052049804, -0.053691596) * inp_3_2_0;
+    result0 += M4(-0.041993283, -0.06591007, 0.06993194, -0.014823973, -0.029537756, 0.02038244, -0.05351582, 0.07256843, 0.01772454, -0.04179623, 0.019432299, 0.023107331, -0.03684704, 0.012458426, -0.06536513, 0.03873883) * inp_3_0_1;
+    result0 += M4(0.19751841, 0.2748706, -0.24543872, -0.079816476, 0.11848018, -0.26794544, 0.11034708, -0.16498065, -0.51390487, -0.41391793, -0.39137235, -0.3589357, 0.37141094, 0.3205968, 0.35281453, 0.25800362) * inp_3_1_1;
+    result0 += M4(0.03477724, 0.005542787, 0.0653558, -0.0044532754, -0.06219415, 0.13614522, -0.113096826, 0.04641227, 0.047544006, -0.011667869, 0.0035703634, 0.006406095, -0.10998655, -0.14912339, -0.102509305, -0.1656886) * inp_3_2_1;
+    result0 += M4(-0.015407814, -0.016495913, -0.036472354, -0.009568684, -0.0074188295, 0.021021923, 0.011698857, 0.019404247, 0.09597954, 0.059281915, 0.2022051, 0.05709749, -0.034792032, 0.014734844, -0.041519232, 0.02060852) * inp_3_0_2;
+    result0 += M4(-0.026737554, -0.05625069, 0.069094196, 0.013394634, 0.06341689, -0.005378102, 0.101725005, -0.05227663, 0.18010192, 0.17765583, 0.042139824, 0.15793523, 0.14893357, 0.057833694, 0.09549699, -0.004848631) * inp_3_1_2;
+    result0 += M4(-0.015824724, -0.022639401, -0.011159335, -0.0022217152, 0.0025551994, 0.0073573054, 0.011508081, 0.09528377, 0.09761966, 0.17366165, 0.11282759, 0.1593583, -0.014511227, -0.007068555, -0.021812135, -0.03897337) * inp_3_2_2;
+    const ivec2 output_base = ivec2(gl_GlobalInvocationID) * ivec2(1, 1);
+    imageStore(out_image, output_base + ivec2(0, 0), result0);
+}
+
+//!DESC ArtCNN C4F16 (Depth-To-Space)
+//!COMPUTE 12 16 12 16
+//!HOOK LUMA
+//!BIND conv2d_6
+//!WIDTH LUMA.w 2.0 *
+//!HEIGHT LUMA.h 2.0 *
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+
+void hook() {
+    vec4 result = vec4(0.0, 0.0, 0.0, 1.0);
+    vec2 f0 = fract(conv2d_6_pos * conv2d_6_size);
+    ivec2 i0 = ivec2(f0 * vec2(2.0));
+    result.x = conv2d_6_tex((vec2(0.5) - f0) * conv2d_6_pt + conv2d_6_pos)[i0.y * 2 + i0.x];
+    imageStore(out_image, ivec2(gl_GlobalInvocationID), clamp(result, 0.0, 1.0));
+}
+`;function g4(t,e,o){let n=o?"vec4h":"vec4f",_=o?"mat4x4<f16>":"mat4x4<f32>",x=e===6,l=[o?"enable f16;":"",`
+ @group(0) @binding(0) var src:texture_2d<f32>;
+ @group(0) @binding(1) var dst:texture_storage_2d<rgba16float,write>;
+ ${e===5?"@group(0) @binding(2) var residual:texture_2d<f32>;":""}
+ @compute @workgroup_size(8,8)
+ fn main(@builtin(global_invocation_id) id:vec3u){
+ let p=vec2i(id.xy);
+ let size=vec2i(textureDimensions(src))/${e?2:1};
+ if(any(p>=size)){return;}
+ `],i=new Map;for(let[,u,s]of t.matchAll(/V4 result(\d) = V4\(([^)]+)\)/g))l.push(`var r${u}=${n}(${s});`);for(let[,u,s,f,c,p]of t.matchAll(/result(\d) \+= [VM]4\(([^)]+)\) \* inp_(\d)_(\d)_(\d);/g)){let a=f+c+p;i.has(a)||i.set(a,[]),i.get(a).push(`r${u}+=${e?_:n}(${s})*a;`)}if(i.size!==(e?36:9))throw Error("ArtCNN weights");for(let[u,s]of i){let[f,c,p]=u.split("").map(Number),a=`clamp(p+vec2i(${c-1},${p-1}),vec2i(0),size-vec2i(1))`,V=e?`${n}(textureLoad(src,${a}*2+vec2i(${f%2},${f>>1}),0))`:`${o?"f16":"f32"}(dot(textureLoad(src,${a},0).rgb,vec3f(.2126,.7152,.0722)))`;l.push(`{let a=${V};${s.join("")}}`)}for(let u=0;u<(x?1:4);u++){let s=x?"p":`p*2+vec2i(${u%2},${u>>1})`,f=`vec4f(r${u})`;e>0&&e<5&&(f=`max(${f},vec4f(0))`),e===5&&(f+=`+textureLoad(residual,${s},0)`),l.push(`textureStore(dst,${s},${f});`)}return l.join(`
+`)+"}"}async function q(t,e,o){let{width:n,height:_}=e,x=p=>t.createTexture({size:[n*p,_*p],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}),l=x(2),i=x(2),u=x(2),s=x(1),f=[e,l,i,u,i,u,i,s],c=await Promise.all(j.split("//!DESC").slice(1,8).map(async(p,a)=>{let V=t.createShaderModule({code:g4(p,a,o),label:"ArtCNN "+a}),T=await t.createComputePipelineAsync({layout:"auto",compute:{module:V,entryPoint:"main"}}),K=f.slice(a,a+2);a===5&&K.push(l);let v4=t.createBindGroup({layout:T.getBindGroupLayout(0),entries:K.map((d4,m4)=>({binding:m4,resource:d4.createView()}))});return{pipeline:T,group:v4}}));return{getOutputTexture:()=>s,record(p){let a=p.beginComputePass();for(let{pipeline:V,group:T}of c)a.setPipeline(V),a.setBindGroup(0,T),a.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(_/8));a.end()}}}var Y=`
+ let xy = min(vec2u(sampleUV * vec2f(textureDimensions(original)) * 2.0), textureDimensions(original)*2u-vec2u(1));
+ let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];
+ let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));`;var y4=`#version 300 es
+out vec2 uv;
+void main(){
+ vec2 p=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);
+ uv=vec2(p.x,1.-p.y);
+ gl_Position=vec4(p*2.-1.,0.,1.);
+}`,h4=`#version 300 es
+precision highp float;
+uniform sampler2D frame;
+uniform vec2 size;
+uniform vec4 params;
+in vec2 uv;
+out vec4 color;
+vec4 cubic(float t){
+ return vec4(0.,1.,0.,0.) + t*(vec4(-.5,0.,.5,0.)+t*(vec4(1.,-2.5,2.,-.5)+t*vec4(-.5,1.5,-1.5,.5)));
+}
+vec3 readAt(vec2 xy){return textureLod(frame,xy,0.).rgb;}
+void main(){
+ vec2 st=uv; float split=params.y;
+ if(params.z>.5){
+   st=vec2(fract(uv.x*2.),(uv.y-.25)*2.);
+   if(st.y<0.||st.y>1.){color=vec4(.06,.06,.09,1.);return;}
+   split=.5;
+ }
+ if(split>0. && split<1. && abs(uv.x-split)<1./params.w){color=vec4(.81,.75,1.,1.);return;}
+ vec3 base=readAt(st);
+ if(uv.x<split || params.x==0.){color=vec4(base,1.);return;}
+ vec2 pixel=st*size-.5, f=fract(pixel);
+ vec4 a=cubic(f.x), b=cubic(f.y);
+ vec2 p=floor(pixel)+.5;
+ vec3 lo=vec3(1.),hi=vec3(0.),v=vec3(0.);
+ for(int j=0;j<4;j++){
+  vec3 row=vec3(0.);
+  for(int i=0;i<4;i++){
+   vec3 c=readAt((p+vec2(i-1,j-1))/size);
+   row+=a[i]*c;
+   if(i>0&&i<3&&j>0&&j<3){lo=min(lo,c);hi=max(hi,c);}
+  }
+  v+=row*b[j];
+ }
+ float contrast=dot(hi-lo,vec3(.2126,.7152,.0722));
+ vec3 sharp=v+(v-base)*(.85*smoothstep(.03,.25,contrast));
+ color=vec4(mix(base,clamp(sharp,lo,hi),params.x),1.);
+}`,S=class{constructor(e,o){let n=this.gl=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1});if(!n)throw Error("WEBGL_UNAVAILABLE");e.addEventListener("webglcontextlost",()=>o(Error("GPU_LOST")),{once:!0});let _=n.createProgram();for(let[x,l]of[[n.VERTEX_SHADER,y4],[n.FRAGMENT_SHADER,h4]]){let i=n.createShader(x);if(n.shaderSource(i,l),n.compileShader(i),!n.getShaderParameter(i,n.COMPILE_STATUS))throw Error(n.getShaderInfoLog(i));n.attachShader(_,i),n.deleteShader(i)}if(n.linkProgram(_),!n.getProgramParameter(_,n.LINK_STATUS))throw Error(n.getProgramInfoLog(_));n.useProgram(_),n.bindTexture(n.TEXTURE_2D,n.createTexture());for(let x of[n.TEXTURE_WRAP_S,n.TEXTURE_WRAP_T])n.texParameteri(n.TEXTURE_2D,x,n.CLAMP_TO_EDGE);for(let x of[n.TEXTURE_MAG_FILTER,n.TEXTURE_MIN_FILTER])n.texParameteri(n.TEXTURE_2D,x,n.LINEAR);n.uniform2f(n.getUniformLocation(_,"size"),e.width/2,e.height/2),this.params=n.getUniformLocation(_,"params"),n.viewport(0,0,e.width,e.height)}render(e,o,n){let _=this.gl;if(n&&_.texImage2D(_.TEXTURE_2D,0,_.RGBA,_.RGBA,_.UNSIGNED_BYTE,e),_.uniform4fv(this.params,o),_.drawArrays(_.TRIANGLES,0,3),!this.ready&&_.getError()!==_.NO_ERROR)throw Error("WEBGL_FRAME");this.ready=!0;let x=_.fenceSync(_.SYNC_GPU_COMMANDS_COMPLETE,0);return _.flush(),new Promise((l,i)=>{let u=()=>{if(!this.gl)return l();let s=_.clientWaitSync(x,0,0);if(s===_.TIMEOUT_EXPIRED)return setTimeout(u,2);_.deleteSync(x),s===_.WAIT_FAILED?i(Error("GPU_LOST")):l()};setTimeout(u,1)})}dispose(){this.gl?.getExtension("WEBGL_lose_context")?.loseContext(),this.gl=null}},Z=`
+ let dim=vec2f(textureDimensions(enhanced));
+ let px=sampleUV*dim-.5;
+ let t=fract(px);
+ let wx=cubic(t.x);
+ let wy=cubic(t.y);
+ let center=floor(px)+.5;
+ var lo=vec3f(1);
+ var hi=vec3f(0);
+ var v=vec3f(0);
+ for(var j=0;j<4;j++){
+   var row=vec3f(0);
+   for(var i=0;i<4;i++){
+     let c=textureSampleLevel(enhanced,imageSampler,(center+vec2f(f32(i-1),f32(j-1)))/dim,0).rgb;
+     row+=wx[i]*c;
+     if(i>0&&i<3&&j>0&&j<3){lo=min(lo,c);hi=max(hi,c);}
+   }
+   v+=row*wy[j];
+ }
+ let contrast=dot(hi-lo,vec3f(.2126,.7152,.0722));
+ let processed=clamp(v+(v-source)*(.85*smoothstep(.03,.25,contrast)),lo,hi);`,J=`fn cubic(t:f32)->vec4f{
+ return vec4f(0,1,0,0)+t*(vec4f(-.5,0,.5,0)+t*(vec4f(1,-2.5,2,-.5)+t*vec4f(-.5,1.5,-1.5,.5)));
+}`;h();h();var I=class{constructor({device:t,inputTexture:e}){this.deferredFactories=[],this.resolvedDeferred=null,this.resolvedDeferredTail=null,this.device=t,this.pipelines=[],this.currentTexture=e}add(t,e){let o=new t({device:this.device,inputTexture:this.currentTexture,...e??{}});return this.append(o),o}append(t){if(t==null)return null;if(this.pipelines.push(t),this.currentTexture=t.getOutputTexture(),typeof t.getDeferredPipeline=="function"){let e=t.getDeferredPipeline.bind(t);this.deferredFactories.push(o=>e(o)),this.resolvedDeferred=null,this.resolvedDeferredTail=null}return t}getTailTexture(){return this.currentTexture}resolveDeferred(){if(this.deferredFactories.length===0)return Object.freeze([]);if(this.resolvedDeferred&&this.resolvedDeferredTail===this.currentTexture)return this.resolvedDeferred;let t=[],e=this.currentTexture;for(let o=0;o<this.deferredFactories.length;o+=1){let n=this.deferredFactories[o](e);n!=null&&(t.push(n),e=n.getOutputTexture())}return this.resolvedDeferred=Object.freeze(t),this.resolvedDeferredTail=this.currentTexture,this.resolvedDeferred}getOutputTexture(){let t=this.resolveDeferred();return t.length>0?t[t.length-1].getOutputTexture():this.currentTexture}get outputTexture(){return this.getOutputTexture()}getExecutionOrder(){return[...this.pipelines,...this.resolveDeferred()]}async pass(t){await v(t,this.getExecutionOrder())}updateParam(t,e){let o=this.getExecutionOrder();for(let n=0;n<o.length;n+=1)try{o[n].updateParam(t,e)}catch{}}};v0();E0();q0();C1();X1();T2();u4();async function s4(t){let e=[],o=()=>Object.fromEntries(["setPipeline","setBindGroup","dispatchWorkgroups","draw","end"].map(n=>[n,(..._)=>e.push([n,_])]));return await v({beginComputePass:n=>(e.push(["beginComputePass",[n]]),o()),beginRenderPass:n=>(e.push(["beginRenderPass",[n]]),o())},[t]),n=>{let _;for(let[x,l]of e)x==="beginComputePass"||x==="beginRenderPass"?_=n[x](...l):_[x](...l)}}function b4(t,e,o){let n="",_=0,x=new RegExp(`\\b${e}\\(`,"g");for(let l;l=x.exec(t);){let i=x.lastIndex,u=1;for(;u&&i<t.length;)t[i]==="("&&u++,t[i]===")"&&u--,i++;n+=t.slice(_,l.index)+o(t.slice(l.index,i)),_=x.lastIndex=i}return n+t.slice(_)}function M4(t){return!t.includes("// Layer: Anime4K")||!t.includes("var result: vec4f")?t:(t=t.replace(/\bvec4f\b/g,"vec4h").replace(/mat4x4<f32>/g,"mat4x4<f16>").replace(/value: f32/g,"value: f16"),t=b4(t,"textureLoad",e=>`vec4h(${e})`),t=t.replace(/textureStore\(([^;]+), result\);/g,"textureStore($1, vec4f(result));"),`enable f16;
+${t}`)}function f4(t,e){return e?new Proxy(t,{get(o,n){if(n==="createShaderModule")return x=>o.createShaderModule({...x,code:M4(x.code)});let _=Reflect.get(o,n,o);return typeof _=="function"?_.bind(o):_}}):t}var F=`
 struct VertexOutput { @builtin(position) position: vec4f, @location(0) uv: vec2f }
 @vertex fn vertexMain(@builtin(vertex_index) index: u32) -> VertexOutput {
   let p = array(vec2f(-1, -1), vec2f(3, -1), vec2f(-1, 3));
@@ -4339,36 +7345,52 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
   let source = textureSampleLevel(original, imageSampler, sampleUV, 0).rgb;
   if (before) { return vec4f(source, 1); }
   let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;
-  if (divider >= 0.0 && abs(uv.x - divider) < 1.0 / params.width) { return vec4f(0.47, 0.9, 0.81, 1); }
+  if (divider >= 0.0 && abs(uv.x - divider) < 1.0 / params.width) { return vec4f(0.81, 0.75, 1.0, 1); }
   return vec4f(clamp(mix(source, processed, params.strength), vec3f(0), vec3f(1)), 1);
-}`,N=class{constructor(e,x,n,{onStats:o,onError:i,onFirstFrame:f}){Object.assign(this,{video:e,canvas:x,settings:n,onStats:o,onError:i,onFirstFrame:f}),this.disposed=!1,this.busy=!1,this.active=!1,this.firstFrame=!1,this.frames=0,this.skipped=0,this.pendingFrame=!1,this.totalMs=0,this.paramData=new Float32Array(4),this.needsComposite=!1,this.sourceVersion=0,this.statsStart=performance.now(),this.refresh=()=>{!this.active||document.hidden||(this.video.paused&&this.lastStats&&this.onStats({...this.lastStats,paused:!0}),this.draw().catch(u=>this.fail(u)))},this.seek=()=>{this.sourceVersion++,this.refresh()},this.resume=()=>{this.frames=this.totalMs=this.skipped=0,this.statsStart=performance.now(),this.refresh()},this.visibility=()=>{document.hidden||this.resume()}}async initialize(){if(!navigator.gpu)throw new Error("WEBGPU_UNAVAILABLE");if(this.video.readyState<2||!this.video.videoWidth)throw new Error("VIDEO_NOT_READY");let e=document.createElement("canvas");e.width=e.height=1;let x=e.getContext("2d",{willReadFrequently:!0});x.drawImage(this.video,0,0,1,1),x.getImageData(0,0,1,1);let n=await navigator.gpu.requestAdapter({powerPreference:"high-performance"});if(!n)throw new Error("GPU_UNAVAILABLE");if(this.disposed)return;if(this.settings.precision==="f16"&&!n.features.has("shader-f16"))throw new Error("FP16_UNAVAILABLE");if(this.device=await n.requestDevice({requiredFeatures:this.settings.precision==="f16"?["shader-f16"]:[]}),this.disposed){this.device.destroy();return}this.device.lost.then(_=>{this.disposed||this.fail(new Error(`GPU_LOST: ${_.message}`))}),this.device.addEventListener("uncapturederror",_=>{this.disposed||this.fail(_.error)});let o=this.device;this.width=this.video.videoWidth,this.height=this.video.videoHeight;let[i,f]=$(this.width,this.height,this.settings.mode,o.limits.maxTextureDimension2D);if(this.canvas.width=i,this.canvas.height=f,this.context=this.canvas.getContext("webgpu"),!this.context)throw new Error("GPU_CONTEXT_UNAVAILABLE");let u=navigator.gpu.getPreferredCanvasFormat();this.context.configure({device:o,format:u,alphaMode:"opaque",colorSpace:"srgb"}),o.pushErrorScope("validation"),this.input=o.createTexture({label:"Anime Enhance: decoded frame",size:[this.width,this.height],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT}),this.sampler=o.createSampler({magFilter:"linear",minFilter:"linear"}),this.chain=new M({device:m2(o,this.settings.precision==="f16"),inputTexture:this.input}),this.chain.add(k),this.settings.mode!=="fast"&&this.chain.add(this.settings.mode==="soft"?P:this.settings.mode==="hq"?E:T),this.settings.mode!=="soft"&&this.chain.add(this.settings.mode==="hq"?U:A);let l=o.createShaderModule({label:"Anime Enhance: compare and blend",code:b2});if(this.pipeline=await o.createRenderPipelineAsync({layout:"auto",vertex:{module:l,entryPoint:"vertexMain"},fragment:{module:l,entryPoint:"fragmentMain",targets:[{format:u}]},primitive:{topology:"triangle-list"}}),this.disposed)return;this.params=o.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.bindGroup=o.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.input.createView()},{binding:2,resource:this.chain.getOutputTexture().createView()},{binding:3,resource:{buffer:this.params}}]}),this.record=await v2(this.chain);let a=await o.popErrorScope();if(a)throw a;if(!this.disposed){this.active=!0,this.statsStart=performance.now();for(let _ of["seeked","loadeddata"])this.video.addEventListener(_,this.seek);this.video.addEventListener("pause",this.refresh),this.video.addEventListener("play",this.resume),document.addEventListener("visibilitychange",this.visibility),await this.draw(),this.schedule()}}update(e){this.settings=e,this.needsComposite=!0,this.refresh()}schedule(){!this.active||this.disposed||(this.video.requestVideoFrameCallback?this.callback=this.video.requestVideoFrameCallback(()=>{this.sourceVersion++,this.schedule(),!document.hidden&&this.draw().catch(e=>this.fail(e))}):this.callback=requestAnimationFrame(()=>{this.schedule(),!document.hidden&&!this.video.paused&&this.lastTime!==this.video.currentTime&&(this.lastTime=this.video.currentTime,this.sourceVersion++,this.draw().catch(e=>this.fail(e)))}))}async draw(){if(this.disposed||!this.active||this.video.readyState<2)return;if(this.busy){this.pendingFrame&&this.skipped++,this.pendingFrame=!0;return}if(this.width!==this.video.videoWidth||this.height!==this.video.videoHeight)return;let e=!this.firstFrame||this.renderedVersion!==this.sourceVersion;if(!e&&!this.needsComposite)return;this.busy=!0,this.pendingFrame=!1,this.needsComposite=!1,this.renderedVersion=this.sourceVersion;let x=performance.now();try{let{device:n,settings:o}=this;this.paramData.set([o.strength/100,o.compare?o.split/100:-1,o.compare&&o.comparison==="side"?1:0,this.canvas.width]),n.queue.writeBuffer(this.params,0,this.paramData);let i=n.createCommandEncoder();if(e&&(n.queue.copyExternalImageToTexture({source:this.video},{texture:this.input},[this.width,this.height]),this.record(i)),this.disposed)return;let f=i.beginRenderPass({colorAttachments:[{view:this.context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});if(f.setPipeline(this.pipeline),f.setBindGroup(0,this.bindGroup),f.draw(3),f.end(),n.queue.submit([i.finish()]),await n.queue.onSubmittedWorkDone(),this.disposed)return;this.firstFrame?e&&(this.frames++,this.totalMs+=performance.now()-x):(this.firstFrame=!0,this.onFirstFrame(),this.statsStart=performance.now());let u=performance.now()-this.statsStart;u>=1e3&&this.frames&&(this.lastStats={fps:Math.round(this.frames*1e3/u),ms:Math.round(this.totalMs/this.frames),precision:this.settings.precision,paused:this.video.paused,skipped:this.skipped,input:[this.width,this.height],output:[this.canvas.width,this.canvas.height]},this.onStats(this.lastStats),this.frames=this.skipped=this.totalMs=0,this.statsStart=performance.now())}finally{this.busy=!1,this.pendingFrame&&!this.disposed&&!document.hidden&&(this.pendingFrame=!1,queueMicrotask(()=>this.refresh()))}}fail(e){this.disposed||(this.dispose(),this.onError(e))}dispose(){if(!this.disposed){this.disposed=!0,this.active=!1,this.callback!==void 0&&(this.video.cancelVideoFrameCallback?this.video.cancelVideoFrameCallback(this.callback):cancelAnimationFrame(this.callback));for(let e of["seeked","loadeddata"])this.video.removeEventListener(e,this.seek);this.video.removeEventListener("pause",this.refresh),this.video.removeEventListener("play",this.resume),document.removeEventListener("visibilitychange",this.visibility),this.canvas.hidden=!0,this.canvas.style.visibility="hidden",this.context?.unconfigure(),this.device?.destroy()}}};var L2=`
-:host{all:initial;position:absolute;top:12px;right:12px;z-index:1500;pointer-events:none;color:#eff9f8;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;cursor:auto}
-*{box-sizing:border-box}button,input,select{font:inherit}button,select,input{pointer-events:auto}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #70e4cf;outline-offset:3px}
-.pill{display:flex;align-items:center;gap:8px;height:34px;margin-left:auto;padding:0 11px;color:#f0fbf9;background:#111c22ed;border:1px solid #ffffff24;border-radius:10px;box-shadow:0 3px 15px #0003;backdrop-filter:blur(16px);font-size:12px;font-weight:600}
-.pill svg{color:#77e5d0}.badge{font-size:10px;font-weight:700;letter-spacing:.03em;color:#95a9ac;border-left:1px solid #ffffff20;padding-left:8px}.pill[data-active=true] .badge{color:#83ecd4}
-.panel{pointer-events:auto;width:310px;max-width:calc(100vw - 36px);margin-top:8px;background:#0c151bf5;border:1px solid #ffffff21;border-radius:16px;box-shadow:0 18px 60px #0007;backdrop-filter:blur(22px);padding:18px;color:#ebf5f4}
-[hidden]{display:none!important}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.wordmark{font-size:17px;font-weight:700;letter-spacing:-.6px}.wordmark span{color:#78e6ce}.close{background:none;border:0;color:#8aa0a4;font-size:22px;padding:0 2px;line-height:1}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.toggle-row{padding-bottom:16px;border-bottom:1px solid #ffffff12;margin-bottom:15px}.switch{width:38px;height:22px;padding:3px;border:0;border-radius:20px;background:#334249;transition:background .15s}.switch:before{content:"";display:block;width:16px;height:16px;background:#cad4d4;border-radius:100%;transition:transform .15s}.switch[aria-checked=true]{background:#78e6ce}.switch[aria-checked=true]:before{transform:translateX(16px);background:#112e2a}
-label{display:block;color:#a6b8bb;font-size:11px;font-weight:600}.select-wrap{position:relative}.select-wrap:after{content:"";position:absolute;right:13px;top:21px;width:7px;height:7px;border-right:1.5px solid #c3d8d4;border-bottom:1.5px solid #c3d8d4;transform:rotate(45deg);pointer-events:none}.select{appearance:none;width:100%;margin-top:7px;padding:10px 34px 10px 10px;border:1px solid #ffffff1b;border-radius:9px;background:#19262d;color:#eaf7f4;color-scheme:dark}.hint{min-height:31px;font-size:11px;color:#81979c;margin-top:7px;line-height:1.45}
-.range-label{display:flex;justify-content:space-between;margin-top:14px}.value{color:#b1cec8;font-size:11px;font-variant-numeric:tabular-nums}input[type=range]{accent-color:#79e6d0;width:100%;height:20px;margin:5px 0 0}.compare-row{margin-top:14px;padding-top:14px;border-top:1px solid #ffffff12}.check{display:flex;align-items:center;gap:8px;color:#d5e4e3;font-size:12px;font-weight:400}.check input{accent-color:#79e6d0;margin:0}.split-label{display:flex;justify-content:space-between;color:#80979c;font-size:10px;margin-top:7px}
-.status{margin-top:16px;padding:10px;border-radius:9px;background:#ffffff06;border:1px solid #ffffff0b;font-size:11px;color:#97b0b2}.status[data-state=active]{border-color:#77e6ce24;color:#a5e2d4}.status[data-state=error]{color:#efbfaa;border-color:#efbfaa24}.stats{display:block;margin-top:4px;font-variant-numeric:tabular-nums;font-size:10px;color:#77959a}.chart{margin-top:9px}.chart-head{display:flex;justify-content:space-between;font-size:9px;color:#7e9ca1}.chart svg{display:block;width:100%;height:42px;margin-top:3px;overflow:hidden}.chart path{fill:none;stroke:#79e6d0;stroke-width:1.3;vector-effect:non-scaling-stroke}.chart line{stroke:#ffffff10;stroke-width:1}.advanced{margin-top:12px}.advanced summary{cursor:pointer;font-size:10px;color:#8da5aa}.advanced .check{margin-top:9px;font-size:11px}.advanced p{font-size:10px;color:#7e969c;margin:5px 0 0}.comparison-controls{margin-top:8px}.diag{font-size:10px;color:#738c92;margin-top:8px}.diag summary{cursor:pointer}.diag pre{max-height:90px;overflow:auto;white-space:pre-wrap;word-break:break-word}
-@media(max-width:500px){:host{top:8px;right:8px}.panel{width:280px;padding:14px}.pill{height:30px}}
-:host([data-compact]) .panel{padding:12px}:host([data-compact]) .top{margin-bottom:8px}:host([data-compact]) .toggle-row{padding-bottom:8px;margin-bottom:8px}:host([data-compact]) .hint{min-height:0;margin-top:5px;font-size:10px}:host([data-compact]) .range-label{margin-top:8px}:host([data-compact]) .compare-row{margin-top:8px;padding-top:8px}:host([data-compact]) .status{margin-top:8px;padding:8px}:host([data-compact]) .chart svg{height:28px}:host([data-compact]) .advanced{margin-top:8px}:host([data-compact]) .select{padding-top:8px;padding-bottom:8px}:host([data-compact]) .select-wrap:after{top:19px}
-`,C=class{constructor(e,x,n){this.onChange=n,this.history=[],this.host=document.createElement("anime-enhance-ui"),this.root=this.host.attachShadow({mode:"open"}),this.root.innerHTML=`<style>${L2}</style>
-      <button class="pill" aria-expanded="false" title="\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0443\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2Z" stroke="currentColor" stroke-width="1.6"/></svg>
-        \u0418\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435 <span class="badge">\u0412\u042B\u041A\u041B</span>
-      </button>
-      <section class="panel" hidden aria-label="Anime Enhance \u2014 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F">
-        <div class="top"><div><div class="wordmark">Anime <span>Enhance</span></div></div><button class="close" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438">\xD7</button></div>
-        <div class="row toggle-row"><span>\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F</span><button class="switch" role="switch" aria-label="\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F" aria-checked="false"></button></div>
-        <label for="mode">\u0420\u0435\u0436\u0438\u043C \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438</label><div class="select-wrap"><select class="select" id="mode">${Object.entries(y).map(([o,i])=>`<option value="${o}">${i.title}</option>`).join("")}</select></div>
-        <div class="hint"></div>
-        <div class="range-label"><label for="strength">\u0421\u0438\u043B\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438</label><span class="value" id="strengthValue"></span></div>
-        <input id="strength" type="range" min="0" max="100" step="5" aria-label="\u0421\u0438\u043B\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438">
-        <div class="compare-row"><label class="check"><input id="compare" type="checkbox">\u0414\u043E / \u043F\u043E\u0441\u043B\u0435</label></div>
-        <div class="comparison-controls" hidden><label for="comparison">\u0412\u0438\u0434 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F</label><div class="select-wrap"><select class="select" id="comparison"><option value="wipe">\u041F\u043E\u0434\u0432\u0438\u0436\u043D\u0430\u044F \u0433\u0440\u0430\u043D\u0438\u0446\u0430</option><option value="side">\u0414\u0432\u0430 \u043A\u0430\u0434\u0440\u0430 \u0440\u044F\u0434\u043E\u043C</option></select></div></div><div class="split" hidden><div class="split-label"><span>\u041E\u0440\u0438\u0433\u0438\u043D\u0430\u043B \u0441\u043B\u0435\u0432\u0430</span><span>\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0441\u043F\u0440\u0430\u0432\u0430</span></div><input id="split" type="range" min="0" max="100" step="1" aria-label="\u0413\u0440\u0430\u043D\u0438\u0446\u0430 \u0441\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u044F"></div>
-        <div class="status" role="status" data-state="off"><span class="message">\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430</span><span class="stats"></span><div class="chart" hidden><div class="chart-head"><span>\u0412\u0440\u0435\u043C\u044F \u043A\u0430\u0434\u0440\u0430 \xB7 \u043C\u0441</span><span class="chart-scale"></span></div><svg viewBox="0 0 268 42" role="img" aria-label="\u0412\u0440\u0435\u043C\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438: \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 60 \u0437\u0430\u043C\u0435\u0440\u043E\u0432"><line x1="0" y1="40" x2="268" y2="40"/><line x1="0" y1="20" x2="268" y2="20"/><path/></svg></div></div>
-        <details class="advanced"><summary>\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E</summary><label class="check"><input id="fp16" type="checkbox">\u0412\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F FP16</label><p>\u041C\u0435\u043D\u044C\u0448\u0435 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0432\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0439, \u0442\u0435 \u0436\u0435 \u043C\u043E\u0434\u0435\u043B\u0438 \u0438 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435. \u0422\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0430 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B.</p></details>
-        <details class="diag" hidden><summary>\u0422\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u0438\u0435 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F</summary><pre></pre></details>
-      </section>`,this.$=o=>this.root.querySelector(o),this.$(".pill").addEventListener("click",()=>this.open(this.$(".panel").hidden)),this.$(".close").addEventListener("click",()=>this.open(!1)),this.$(".switch").addEventListener("click",()=>n({enabled:!this.settings.enabled})),this.$("#mode").addEventListener("change",o=>n({mode:o.target.value})),this.$("#strength").addEventListener("input",o=>n({strength:Number(o.target.value)})),this.$("#compare").addEventListener("change",o=>n({compare:o.target.checked})),this.$("#comparison").addEventListener("change",o=>n({comparison:o.target.value})),this.$("#fp16").addEventListener("change",o=>n({precision:o.target.checked?"f16":"f32"})),this.$("#split").addEventListener("input",o=>n({split:Number(o.target.value)}));for(let o of["click","dblclick","mousedown","mouseup","pointerdown","pointerup","touchstart","touchend","keydown","keyup","wheel"])this.host.addEventListener(o,i=>{i.stopPropagation(),o==="keydown"&&i.key==="Escape"&&this.open(!1)});e.append(this.host),this.update(x)}open(e=!0){this.$(".panel").hidden=!e,this.$(".pill").setAttribute("aria-expanded",String(e)),e&&this.drawChart()}layout(e){this.host.toggleAttribute("data-compact",e<600),this.$(".panel").style.maxHeight=`${Math.max(150,e-66)}px`,this.$(".panel").style.overflowY="auto",this.$(".panel").style.scrollbarWidth="thin"}update(e){this.settings=e,this.$(".switch").setAttribute("aria-checked",String(e.enabled)),this.$("#mode").value=e.mode,this.$(".hint").textContent=y[e.mode].hint,this.$("#strength").value=e.strength,this.$("#strengthValue").textContent=`${e.strength}%`,this.$("#compare").checked=e.compare,this.$(".comparison-controls").hidden=!e.compare,this.$("#comparison").value=e.comparison,this.$(".split").hidden=!e.compare||e.comparison==="side",this.$("#fp16").checked=e.precision==="f16",this.$("#split").value=e.split}status(e,x,n=""){this.host.dataset.state=e,this.$(".status").dataset.state=e,this.$(".message").textContent=x,this.$(".pill").dataset.active=String(e==="active"),this.$(".badge").textContent=e==="active"?y[this.settings.mode].scale===2?"\xD72":"\u0412\u041A\u041B":e==="loading"?"\u2026":e==="error"?"!":"\u0412\u042B\u041A\u041B",this.$(".diag").hidden=!n,this.$(".diag pre").textContent=n,e!=="active"&&(this.$(".stats").textContent="",this.history=[],this.$(".chart").hidden=!0)}stats({fps:e,ms:x,skipped:n,input:o,output:i,precision:f="f32",paused:u=!1}){this.$(".stats").textContent=`${o.join("\xD7")} \u2192 ${i.join("\xD7")} \xB7 ${u?"\u043F\u0430\u0443\u0437\u0430":`${e} \u043A\u0430\u0434\u0440/\u0441`} \xB7 ${x} \u043C\u0441 \xB7 ${f==="f16"?"FP16":"FP32"}${n>2?" \xB7 \u0432\u044B\u0441\u043E\u043A\u0430\u044F \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430":""}`,this.$(".stats").title="\u0421\u0440\u0435\u0434\u043D\u0435\u0435 \u0432\u0440\u0435\u043C\u044F \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0438 \u043A\u0430\u0434\u0440\u0430 \u0437\u0430 \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B, \u0432\u043A\u043B\u044E\u0447\u0430\u044F \u043E\u0442\u043F\u0440\u0430\u0432\u043A\u0443 \u0438 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 GPU",u||(this.history.push(x),this.history.length>60&&this.history.shift()),this.$(".panel").hidden||this.drawChart()}drawChart(){if(this.$(".chart").hidden=!this.history.length,!this.history.length)return;let e=Math.max(50,...this.history)*1.1,x=this.history.map((n,o)=>`${o?"L":"M"}${(o*268/59).toFixed(1)},${(40-Math.min(n/e,1)*38).toFixed(1)}`).join(" ");this.$(".chart path").setAttribute("d",x),this.$(".chart-scale").textContent=`0\u2013${Math.ceil(e)} \xB7 60 \u0437\u0430\u043C\u0435\u0440\u043E\u0432`}destroy(){this.host.remove()}};var w="animeEnhanceSettings",g2=typeof chrome<"u"?chrome.storage?.local:void 0,I=location.hostname==="localhost"&&document.documentElement.hasAttribute("data-ae-demo"),w2=I||D({hostname:location.hostname,topFrame:window.top===window,ancestors:Array.from(location.ancestorOrigins||[]),referrer:document.referrer});function O2(t){let e=t?.message||String(t);return t?.name==="SecurityError"||/cross.origin|taint|origin.clean/i.test(e)?"\u041F\u043B\u0435\u0435\u0440 \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E":/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(e)?"WebGPU \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u0438\u043B\u0438 \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435":/VIDEO_NOT_READY/.test(e)?"\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043A\u0430\u0434\u0440\u0430":/RESOLUTION_LIMIT/.test(e)?"\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B":/GPU_LOST/.test(e)?"\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u043E\u0439 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438 \u0438 \u0432\u043A\u043B\u044E\u0447\u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443":/FP16_UNAVAILABLE/.test(e)?"\u0412\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 FP16. \u0421\u043D\u0438\u043C\u0438 \u0433\u0430\u043B\u043E\u0447\u043A\u0443 \u0432 \xAB\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\xBB":"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430. \u0418\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"}var B=class{constructor(e,x,n){this.video=e,this.parent=e.parentElement,this.settings=x,this.save=n,this.generation=0,this.changedPosition=getComputedStyle(this.parent).position==="static",this.changedPosition&&(this.oldPosition=this.parent.style.position,this.parent.style.position="relative"),this.ui=new C(this.parent,x,o=>this.save(o)),this.layout=()=>{if(this.ui.layout(this.video.offsetHeight),!this.canvas)return;let o=getComputedStyle(this.video);Object.assign(this.canvas.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`,objectFit:o.objectFit,objectPosition:o.objectPosition,borderRadius:o.borderRadius}),this.comparisonLabels&&Object.assign(this.comparisonLabels.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`})},this.restart=()=>this.scheduleStart(),this.clear=()=>{this.stop(),this.settings.enabled&&this.ui.status("loading","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0432\u0438\u0434\u0435\u043E\u2026")};for(let o of["loadedmetadata","loadeddata","resize"])e.addEventListener(o,this.restart);e.addEventListener("emptied",this.clear),this.resize=new ResizeObserver(this.layout),this.resize.observe(e),this.resize.observe(this.parent),this.visibility=()=>this.layout(),document.addEventListener("fullscreenchange",this.visibility),this.apply(x)}apply(e){let x=!this.renderer||e.mode!==this.settings.mode||e.precision!==this.settings.precision;if(this.settings=e,this.ui.update(e),this.updateComparison(),!e.enabled){this.stop(),this.ui.status("off","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430");return}x?this.scheduleStart():this.renderer.update(e)}scheduleStart(){clearTimeout(this.timer),this.timer=setTimeout(()=>this.start(),120)}async start(){if(!this.settings.enabled||!this.video.isConnected||this.renderer?.active&&this.renderer.width===this.video.videoWidth&&this.renderer.height===this.video.videoHeight&&this.renderer.settings.mode===this.settings.mode&&this.renderer.settings.precision===this.settings.precision)return;if(this.stop(),this.video.readyState<2||!this.video.videoWidth){this.ui.status("loading","\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0436\u0438\u0434\u0430\u044E \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0430\u0434\u0440");return}let e=++this.generation;this.canvas=document.createElement("canvas"),this.canvas.setAttribute("aria-hidden","true"),this.canvas.dataset.animeEnhance="",this.canvas.hidden=!0,Object.assign(this.canvas.style,{position:"absolute",zIndex:"0",pointerEvents:"none",background:"#000",visibility:"hidden"}),this.video.after(this.canvas),this.comparisonLabels=document.createElement("div"),this.comparisonLabels.setAttribute("aria-hidden","true"),Object.assign(this.comparisonLabels.style,{position:"absolute",pointerEvents:"none",zIndex:"1",display:"none"});for(let n of["\u0414\u043E","\u041F\u043E\u0441\u043B\u0435"]){let o=document.createElement("span");o.textContent=n,Object.assign(o.style,{position:"absolute",top:"12px",padding:"4px 8px",borderRadius:"5px",background:"#0c151bc9",color:"#eaf7f4",font:"11px system-ui"}),this.comparisonLabels.append(o)}this.canvas.after(this.comparisonLabels),this.layout(),this.ui.status("loading","\u041F\u043E\u0434\u0433\u043E\u0442\u0430\u0432\u043B\u0438\u0432\u0430\u044E \u0448\u0435\u0439\u0434\u0435\u0440\u044B\u2026");let x=()=>e===this.generation&&this.settings.enabled;this.renderer=new N(this.video,this.canvas,this.settings,{onFirstFrame:()=>{x()&&(this.canvas.hidden=!1,this.canvas.style.visibility="visible",this.updateComparison(),this.ui.status("active","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"))},onStats:n=>{x()&&this.ui.stats(n)},onError:n=>{x()&&this.showError(n)}});try{await this.renderer.initialize()}catch(n){x()&&this.showError(n)}}showError(e){this.stop(),this.ui.status("error",O2(e),`${e?.name||"Error"}: ${e?.message||String(e)}`),console.info("[Anime Enhance]",e)}updateComparison(){if(!this.comparisonLabels)return;this.comparisonLabels.style.display=this.settings.compare&&this.renderer?.firstFrame?"block":"none";let[e,x]=this.comparisonLabels.children;e.style.left="12px",x.style.left=`calc(${this.settings.comparison==="side"?50:this.settings.split}% + 12px)`,e.hidden=this.settings.comparison!=="side"&&this.settings.split<10,x.hidden=this.settings.comparison!=="side"&&this.settings.split>90}stop(){clearTimeout(this.timer),this.generation++,this.renderer?.dispose(),this.renderer=null,this.canvas?.remove(),this.canvas=null,this.comparisonLabels?.remove(),this.comparisonLabels=null}destroy(){this.stop();for(let e of["loadedmetadata","loadeddata","resize"])this.video.removeEventListener(e,this.restart);this.video.removeEventListener("emptied",this.clear),document.removeEventListener("fullscreenchange",this.visibility),this.resize.disconnect(),this.ui.destroy(),this.changedPosition&&this.parent.style.position==="relative"&&(this.parent.style.position=this.oldPosition)}};if(w2){let t={...g},e,x,n,o=a=>{t=G(a),e?.apply(t)},i=a=>{o({...t,...a}),clearTimeout(n),n=setTimeout(()=>{g2?.set({[w]:t}).catch(()=>{})},150)},f=()=>{let a=[...document.querySelectorAll("video")].filter(_=>{let c=_.getBoundingClientRect();return c.width>=160&&c.height>=90&&getComputedStyle(_).visibility!=="hidden"&&!_.closest(".creative-player, .vast-player, .preload-html")});return a.find(_=>_.classList.contains("zk_ar"))||a.sort((_,c)=>c.getBoundingClientRect().width*c.getBoundingClientRect().height-_.getBoundingClientRect().width*_.getBoundingClientRect().height)[0]},u=()=>{x=null;let a=/\/anime\/[^/]+\/watch\/?$/.test(location.pathname),_=I||location.hostname!=="animelib.org"||a?f():void 0;e?.video===_&&_?.isConnected||(e?.destroy(),e=_?new B(_,t,i):null)},l=()=>{x||(x=setTimeout(u,250))};g2?.get(w).then(a=>{o(a[w]),l()}).catch(()=>{}),typeof chrome<"u"&&chrome.storage?.onChanged&&chrome.storage.onChanged.addListener((a,_)=>{_==="local"&&a[w]&&o(a[w].newValue)}),typeof chrome<"u"&&chrome.runtime?.onMessage&&chrome.runtime.onMessage.addListener((a,_,c)=>{if(a?.type==="ANIME_ENHANCE_OPEN"){if(!e)return!1;e?.ui.open(),c({found:!!e,state:e?.ui.host.dataset.state})}}),new MutationObserver(l).observe(document,{childList:!0,subtree:!0}),window.addEventListener("resize",l),window.addEventListener("pagehide",()=>e?.destroy(),{once:!0}),I&&document.addEventListener("anime-enhance-demo-settings",a=>i(a.detail)),l()}})();
+}`,k=class{constructor(e,o,n,{onStats:_,onError:x,onFirstFrame:l}){Object.assign(this,{video:e,canvas:o,settings:n,onStats:_,onError:x,onFirstFrame:l}),this.disposed=!1,this.busy=!1,this.active=!1,this.firstFrame=!1,this.frames=0,this.skipped=0,this.pendingFrame=!1,this.totalMs=0,this.paramData=new Float32Array(4),this.needsComposite=!1,this.sourceVersion=0,this.statsStart=performance.now(),this.refresh=()=>{!this.active||document.hidden||(this.video.paused&&this.lastStats&&this.onStats({...this.lastStats,paused:!0}),this.draw().catch(i=>this.fail(i)))},this.seek=()=>{this.sourceVersion++,this.refresh()},this.resume=()=>{this.frames=this.totalMs=this.skipped=0,this.statsStart=performance.now(),this.refresh()},this.visibility=()=>{document.hidden||(this.sourceVersion++,this.resume())}}async initialize(){if(this.settings.mode!=="light"&&!navigator.gpu)throw new Error("WEBGPU_UNAVAILABLE");if(this.video.readyState<2||!this.video.videoWidth)throw new Error("VIDEO_NOT_READY");let e=document.createElement("canvas");e.width=e.height=1;let o=e.getContext("2d",{willReadFrequently:!0});o.drawImage(this.video,0,0,1,1),o.getImageData(0,0,1,1),this.width=this.video.videoWidth,this.height=this.video.videoHeight;let n=this.settings.mode==="light",_=await navigator.gpu?.requestAdapter({powerPreference:"high-performance"}).catch(()=>null);if(this.disposed)return;if(n&&!_)return[this.canvas.width,this.canvas.height]=A(this.width,this.height,"light",8192),this.light=new S(this.canvas,p=>this.fail(p)),this.begin();if(!_)throw new Error("GPU_UNAVAILABLE");if(this.disposed)return;if(!n&&this.settings.precision==="f16"&&!_.features.has("shader-f16"))throw new Error("FP16_UNAVAILABLE");if(this.device=await _.requestDevice({requiredFeatures:!n&&this.settings.precision==="f16"?["shader-f16"]:[]}),this.disposed){this.device.destroy();return}this.device.lost.then(p=>{this.disposed||this.fail(new Error(`GPU_LOST: ${p.message}`))}),this.device.addEventListener("uncapturederror",p=>{this.disposed||this.fail(p.error)});let x=this.device;this.width=this.video.videoWidth,this.height=this.video.videoHeight;let[l,i]=A(this.width,this.height,this.settings.mode,x.limits.maxTextureDimension2D);if(this.canvas.width=l,this.canvas.height=i,this.context=this.canvas.getContext("webgpu"),!this.context)throw new Error("GPU_CONTEXT_UNAVAILABLE");let u=navigator.gpu.getPreferredCanvasFormat();this.context.configure({device:x,format:u,alphaMode:"opaque",colorSpace:"srgb"}),x.pushErrorScope("validation"),this.input=x.createTexture({label:"Anime Enhance: decoded frame",size:[this.width,this.height],format:n?"rgba8unorm":"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT}),this.sampler=x.createSampler({magFilter:"linear",minFilter:"linear"});let s=this.settings.mode==="art";if(n)this.chain={getOutputTexture:()=>this.input,record:()=>{}};else if(s){if(this.chain=await q(x,this.input,this.settings.precision==="f16"),this.disposed)return}else this.chain=new I({device:f4(x,this.settings.precision==="f16"),inputTexture:this.input}),this.chain.add(P),this.settings.mode==="clean"?this.chain.add(R):this.settings.mode!=="fast"&&this.chain.add(this.settings.mode==="soft"?z:this.settings.mode==="hq"?D:U),["clean","soft"].includes(this.settings.mode)||this.chain.add(this.settings.mode==="hq"?B:G);let f=x.createShaderModule({label:"Anime Enhance: compare and blend",code:s||n?(n?J+F:F).replace("let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;",n?Z:Y):F});if(this.pipeline=await x.createRenderPipelineAsync({layout:"auto",vertex:{module:f,entryPoint:"vertexMain"},fragment:{module:f,entryPoint:"fragmentMain",targets:[{format:u}]},primitive:{topology:"triangle-list"}}),this.disposed)return;this.params=x.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.bindGroup=x.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.input.createView()},{binding:2,resource:this.chain.getOutputTexture().createView()},{binding:3,resource:{buffer:this.params}}]}),this.record=s||n?this.chain.record:await s4(this.chain);let c=await x.popErrorScope();if(c)throw c;if(!this.disposed)return this.begin()}async begin(){this.active=!0,this.statsStart=performance.now();for(let e of["seeked","loadeddata"])this.video.addEventListener(e,this.seek);this.video.addEventListener("pause",this.refresh),this.video.addEventListener("play",this.resume),document.addEventListener("visibilitychange",this.visibility),await this.draw(),this.schedule()}update(e){this.settings=e,this.needsComposite=!0,this.refresh()}schedule(){!this.active||this.disposed||(this.video.requestVideoFrameCallback?this.callback=this.video.requestVideoFrameCallback(()=>{this.sourceVersion++,this.schedule(),!document.hidden&&this.draw().catch(e=>this.fail(e))}):this.callback=requestAnimationFrame(()=>{this.schedule(),!document.hidden&&!this.video.paused&&this.lastTime!==this.video.currentTime&&(this.lastTime=this.video.currentTime,this.sourceVersion++,this.draw().catch(e=>this.fail(e)))}))}async draw(){if(this.disposed||!this.active||this.video.readyState<2)return;if(this.busy){this.pendingFrame&&this.skipped++,this.pendingFrame=!0;return}if(this.width!==this.video.videoWidth||this.height!==this.video.videoHeight)return;let e=!this.firstFrame||this.renderedVersion!==this.sourceVersion;if(!e&&!this.needsComposite)return;this.busy=!0,this.pendingFrame=!1,this.needsComposite=!1,this.renderedVersion=this.sourceVersion;let o=performance.now();try{let{device:n,settings:_}=this;if(this.paramData.set([_.strength/100,_.compare?_.split/100:-1,_.compare&&_.comparison==="side"?1:0,this.canvas.width]),this.light)await this.light.render(this.video,this.paramData,e);else{n.queue.writeBuffer(this.params,0,this.paramData);let l=n.createCommandEncoder();if(e&&(n.queue.copyExternalImageToTexture({source:this.video},{texture:this.input},[this.width,this.height]),this.record(l)),this.disposed)return;let i=l.beginRenderPass({colorAttachments:[{view:this.context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});i.setPipeline(this.pipeline),i.setBindGroup(0,this.bindGroup),i.draw(3),i.end(),n.queue.submit([l.finish()]),await n.queue.onSubmittedWorkDone()}if(this.disposed)return;this.firstFrame?e&&(this.frames++,this.totalMs+=performance.now()-o):(this.firstFrame=!0,this.onFirstFrame(),this.statsStart=performance.now());let x=performance.now()-this.statsStart;x>=1e3&&this.frames&&(this.lastStats={fps:Math.round(this.frames*1e3/x),ms:Math.round(this.totalMs/this.frames),precision:this.light?"gl":this.settings.mode==="light"?"gpu":this.settings.precision,paused:this.video.paused,skipped:this.skipped,input:[this.width,this.height],output:[this.canvas.width,this.canvas.height]},this.onStats(this.lastStats),this.frames=this.skipped=this.totalMs=0,this.statsStart=performance.now())}finally{this.busy=!1,this.pendingFrame&&!this.disposed&&!document.hidden&&(this.pendingFrame=!1,queueMicrotask(()=>this.refresh()))}}fail(e){this.disposed||(this.dispose(),this.onError(e))}dispose(){if(!this.disposed){this.disposed=!0,this.active=!1,this.callback!==void 0&&(this.video.cancelVideoFrameCallback?this.video.cancelVideoFrameCallback(this.callback):cancelAnimationFrame(this.callback));for(let e of["seeked","loadeddata"])this.video.removeEventListener(e,this.seek);this.video.removeEventListener("pause",this.refresh),this.video.removeEventListener("play",this.resume),document.removeEventListener("visibilitychange",this.visibility),this.canvas.hidden=!0,this.canvas.style.visibility="hidden",this.light?.dispose(),this.context?.unconfigure(),this.device?.destroy()}}};var a4=`
+:host{all:initial;position:absolute;top:12px;right:12px;z-index:2147483600;pointer-events:none;color-scheme:dark;--ink:#f6f5ff;--fade:#b2afc6;--lilac:#c4acff;--hair:#ffffff16;--base:#171620;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);cursor:default;letter-spacing:normal;text-align:left;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}button,input,select{font:inherit;color:inherit;cursor:pointer;margin:0}button{background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .16s,transform .15s,color .16s,border-color .16s}button:active{transform:scale(.965)}[hidden]{display:none!important}:focus-visible{outline:2px solid #e8dbff;outline-offset:3px}svg{display:block;flex:none}
+.pill{pointer-events:auto;background:#181624e8;box-shadow:0 3px 14px #0003;border:1px solid #ffffff2a;border-radius:20px;padding:0 11px;height:32px;margin-left:auto;transition:opacity .32s,background .2s,transform .18s}.pill:hover{background:#363048}.pill svg{color:var(--lilac)}.badge{font-size:11px;font-weight:650}.pill[data-active=true]{color:#ded0ff;border-color:#c8b3ff66}.pill[aria-expanded=true]{display:none}:host([data-idle]) .pill:not(:focus):not(:hover){opacity:0;pointer-events:none}
+.panel{pointer-events:auto;width:344px;max-width:var(--bound,calc(100vw - 24px));background:var(--base);border:1px solid #ffffff26;border-radius:20px;box-shadow:0 18px 56px #05031366;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#88829966 transparent;transform-origin:top right;animation:enter .24s cubic-bezier(.16,.82,.22,1)}
+@keyframes enter{from{opacity:0;transform:translateY(-5px) scale(.96)}}@keyframes show{from{opacity:0;transform:translateY(-4px)}}@keyframes rise{from{transform:translateY(10px);opacity:.2}}@keyframes blink{50%{opacity:.3}}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:18px 17px 0;height:100px;display:flex;align-items:flex-start;gap:10px;background:#28213d}.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.sun{animation:rise .75s ease-out}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#181625ef,transparent 90%),linear-gradient(0deg,#171620,transparent 23%)}.brand{font-size:18px;letter-spacing:-.65px;font-weight:700;line-height:24px}.brand span{color:#d6c3ff}.head{margin-right:auto}.message{font-size:11.5px;color:#ddd8ee;margin-top:3px;text-shadow:0 1px 5px #090713;max-width:190px}.switch{width:39px;height:23px;background:#484359;box-shadow:inset 0 0 0 1px #ffffff30;border-radius:20px;padding:3px;justify-content:start;flex-shrink:0}.switch:before{content:"";width:17px;height:17px;background:#fff;border-radius:100%;box-shadow:0 1px 4px #0002;transition:transform .24s cubic-bezier(.3,1.45,.5,1)}.switch[aria-checked=true]{background:var(--lilac)}.switch[aria-checked=true]:before{transform:translateX(16px);background:#241937}.close{background:#18142a77;width:24px;height:24px;border-radius:50%}.close:hover{background:#201c32}.body{padding:0 17px 13px}.row,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}.kicker{color:var(--fade);font-weight:550;font-size:12px}.res{font-size:11px;color:#cec7de}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.modes button{min-width:0;flex-direction:column;gap:4px;padding:9px 0 8px;border:1px solid #ffffff0d;border-radius:12px;color:#d9d6e5;background:#24232f;font-size:12px;font-weight:530;position:relative}.modes button svg{color:#b4aec9}.modes button:hover,.aux:hover,.open:hover{background:#32303e}.modes button[aria-pressed=true]{color:#f5edff;background:#392e51;border-color:#b396f6}.modes button[aria-pressed=true] svg{color:#d1bbff;animation:show .23s}.modes button[aria-pressed=true]:after{content:"";position:absolute;right:8px;top:8px;background:#cdb4ff;border-radius:9px;width:5px;height:5px}.hint{min-height:33px;font-size:11.5px;color:var(--fade);line-height:1.42}.strength{margin-top:12px;font-weight:530}.value{color:var(--lilac);font-weight:600}.track{display:block;width:100%;height:22px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,#ae90ff,var(--lilac) var(--fill),#393747 var(--fill)) center/100% 4px no-repeat;margin:4px 0 9px}.track::-webkit-slider-thumb{-webkit-appearance:none;border-radius:50%;width:14px;height:14px;background:#faf6ff;box-shadow:0 1px 6px #0005;transition:box-shadow .16s}.track:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #c4acff26}
+.tools{display:flex;gap:7px}.aux,.open,select{border:1px solid var(--hair);border-radius:10px;background:#24232f;font-size:12px;font-weight:500;height:34px}.aux{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;position:relative;transition:background .15s}.aux svg{color:var(--lilac)}.aux:has(:checked),.aux:active{background:#392e51;border-color:#b396f6}.aux:focus-within{outline:1px solid var(--lilac)}#compare{position:absolute;inset:0;opacity:0;width:100%;height:100%}.comparison-controls,.split,.inside,.diag{animation:show .2s ease-out}.comparison-controls{margin:11px 0 4px;color:var(--fade);font-size:12px}select{color:var(--ink);height:30px;padding:0 5px}.split{font-size:11px;color:var(--fade);margin-top:9px}.advanced{border-top:1px solid var(--hair);margin-top:14px}summary{cursor:pointer;list-style:none;padding:12px 0 1px;color:var(--fade);font-size:12px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}.summary-label{margin-right:auto}.inside{padding:12px 0 2px;font-size:12px}.inside label{display:flex;align-items:center;gap:6px}.inside input{accent-color:var(--lilac)}.reset{color:var(--lilac);padding:4px}.chart{margin:9px 0;color:var(--fade);font-size:10px}.chart svg{width:100%;height:38px}.chart path{fill:none;stroke:var(--lilac);stroke-width:1.6}.stats{font-size:11px;color:#cebddf;margin:6px 0}.diag{color:#ffcca9;margin:6px 0 12px;font-size:12px}.diag pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70px;overflow:auto;font:10px monospace}.open{width:100%;margin-top:14px;color:#d8c6ff}.note{font-size:12px;color:var(--fade);margin-top:8px}.note:empty{display:none}:host([data-state=loading]) .message{animation:blink 1s infinite}:host([data-state=error]) .message{color:#ffcfb1}
+:host([data-popup]){position:static;display:block;pointer-events:auto}:host([data-popup]) .panel{border:0;border-radius:0;box-shadow:none;width:100%;max-width:none;animation:none}:host([data-popup]) .close,:host([data-popup]) .pill{display:none}
+:host([data-compact]) .hero{height:74px;padding-top:12px}:host([data-compact]) .modes button{padding:6px 0;gap:2px}:host([data-compact]) .strength{margin-top:5px}:host([data-compact]) .modes{margin:6px 0}:host([data-compact]) .advanced{margin-top:9px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+`,p4=`<svg class="scene" viewBox="0 0 344 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#393066"/><stop offset=".48" stop-color="#ae79b1"/><stop offset=".77" stop-color="#ffac91"/><stop offset="1" stop-color="#ffdb9a"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H344V100H0z"/>
+<g fill="#fae8ff"><circle cx="189" cy="12" r="1"/><circle cx="215" cy="21" r=".8"/><circle cx="152" cy="28" r=".6"/><path d="M168 19l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>
+<circle class="sun" cx="239" cy="56" r="21" fill="#ffe1b5"/>
+<path fill="#ffc2be" opacity=".8" d="M169 51h67l-8-2-26-1-2-2-7-1-5 3-13 1zm74 9h70l-4-3-24-1-10 2h-19z"/>
+<path fill="#946496" d="M73 80l71-15 18-6 28 8 15-3 15 9 23-5 8-4 9 1 43-12 41 18v29H73z"/>
+<path fill="#5b417a" d="M79 85l65-10 24-9 13-6 11-2 8-6 10 5 8 9 13 7 11 2 29-8 39-9 34 8v34H79z"/>
+<path fill="#d79ac0" d="M175 65l18-9 7-5 9 5 11 11-14-6 1 3-7-7-5 4 1-3-13 6 3-3z"/>
+<path fill="#382c56" d="M0 63l138 8 23 6 13-2 31 6 27 2 15-4 20-5 14-7 12 1 51-19v51H0z"/>
+<g fill="#211c37"><path d="M255 86l16-7 14-1 9-5 9 1 24-12 17-3v41H0V71l138 11 56 7z"/><path d="M276 50h3l1 34h-4zm18 0h3v29h-4zM271 47q15 4 31-1l-2 5q-14 3-27 0zm2 9h27v2h-27zm12-5h3v6h-3z"/>
+<path d="M318 74V42h2v32zm-7-24h16v1h-16zm2-6h12v1h-12z"/></g>
+<path d="M312 45q-15 3-28-4m39 4q13 1 24-9M312 50q-14 2-26-2m39 2q11 0 21-7" fill="none" stroke="#282141" stroke-width=".8"/>
+<path stroke="#49345d" stroke-linecap="round" fill="none" d="M217 38q3-1 5 2 1-4 5-4m-21 7 3 1 2-2m18-13 3 1 2-2"/></svg>`;var L4={auto:"M12 2a10 10 0 1 1-9 6m5 8 4-10 4 10m-7-3h6M4 1v6M1 4h6",logo:"M12 2 3 12l9 10 9-10zM7 12l5-5 5 5-5 5z",art:"M4 20 16 3l5 4L7 21l-4 1zM14 6l5 4M3 4v5m-2-2.5h5m12 10v5m-2-2.5h5",light:"M4 19Q1 8 20 3q2 18-14 16m-3 3L15 10",fast:"M14 2 4 14h7l-1 8 10-12h-7z",anime:"m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",hq:"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 2v5m-2.5-2.5h5",clean:"M3 12h2m3-4v8m4-12v16m4-11v6m4-5v4",soft:"M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0",close:"M6 6l12 12M6 18 18 6",compare:"M12 3v18M9 5H4v14h5m6-14h5v14h-5",eye:"M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",arrow:"m6 9 6 6 6-6",open:"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"},L=(t,e=18)=>`<svg width="${e}" height="${e}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${L4[t]}"/></svg>`,E=class{constructor(e,o,n,_=!1){this.history=[],this.popup=_,this.host=document.createElement("anime-enhance-ui"),this.host.toggleAttribute("data-popup",_),this.root=this.host.attachShadow({mode:"open"}),this.root.innerHTML=`<style>${a4}
+  .modes{grid-template-columns:repeat(6,minmax(0,1fr))}.modes button{grid-column:span 2}.modes [data-mode=art],.modes [data-mode=auto]{grid-column:span 3;flex-direction:row;padding:8px;gap:8px}.tag{font-size:10px;color:#c5bbdc;font-weight:400}.peek{touch-action:none;user-select:none}.peek[aria-pressed=true]{color:#cebcff;background:#413459}
+  </style>
+  <button class="pill" aria-expanded="false" aria-label="\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Anime Enhance" title="Anime Enhance">${L("logo")}<span class="badge">AE</span></button>
+  <section class="panel" hidden aria-label="Anime Enhance">
+  <header class="hero">${p4}<div class="head"><div class="brand">Anime <span>Enhance</span></div><div class="message" role="status">\u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E</div></div><button class="switch" role="switch" aria-label="\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0432\u0438\u0434\u0435\u043E"></button><button class="close" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C">${L("close",16)}</button></header>
+  <div class="body">
+  <div class="diag" hidden><span></span><details><summary>\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438</summary><pre></pre></details></div>
+  <div class="row"><span class="kicker">\u0420\u0435\u0436\u0438\u043C</span><span class="res"></span></div>
+  <div class="modes" role="group" aria-label="\u0420\u0435\u0436\u0438\u043C">${Object.entries(g).map(([i,u])=>`<button data-mode="${i}" title="${u.hint}">${L(i)}${u.title}${i==="art"?'<span class="tag">C4F16</span>':""}</button>`).join("")}</div>
+  <select id="mode" hidden aria-label="\u0420\u0435\u0436\u0438\u043C">${Object.entries(g).map(([i,u])=>`<option value="${i}">${u.title}</option>`).join("")}</select>
+  <div class="hint"></div>
+  <label class="row strength" for="strength">\u0421\u0438\u043B\u0430 \u044D\u0444\u0444\u0435\u043A\u0442\u0430 <span class="value" id="strengthValue"></span></label>
+  <input class="track" id="strength" type="range" min="0" max="100" step="1">
+  <div class="tools"><label class="aux"><input id="compare" type="checkbox">${L("compare",16)}\u0414\u043E \u0438 \u043F\u043E\u0441\u043B\u0435</label>
+  <button class="aux peek" title="\u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0439, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u043A\u0430\u0434\u0440" hidden>${L("eye",16)}\u041E\u0440\u0438\u0433\u0438\u043D\u0430\u043B</button></div>
+  <label class="comparison-controls row" hidden>\u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435<select id="comparison"><option value="wipe">\u0413\u0440\u0430\u043D\u0438\u0446\u0430</option><option value="side">\u0414\u0432\u0430 \u043A\u0430\u0434\u0440\u0430</option></select></label>
+  <div class="split" hidden><div class="row"><span>\u041E\u0440\u0438\u0433\u0438\u043D\u0430\u043B</span><span>\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430</span></div><input class="track" id="split" type="range" min="0" max="100" aria-label="\u041F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0433\u0440\u0430\u043D\u0438\u0446\u044B"></div>
+  <details class="advanced"><summary><span class="summary-label">\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E</span><span class="brief"></span>${L("arrow",15)}</summary>
+  <div class="inside"><div class="row"><label title="\u0412\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F \u0441 \u043F\u043E\u043D\u0438\u0436\u0435\u043D\u043D\u043E\u0439 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u044E \u043D\u0430 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0445 GPU"><input type="checkbox" id="fp16">\u0423\u0441\u043A\u043E\u0440\u0435\u043D\u0438\u0435 FP16</label><button class="reset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C</button></div>
+  <div class="stats"></div><div class="chart" hidden><div class="row">\u0412\u0440\u0435\u043C\u044F \u043A\u0430\u0434\u0440\u0430, \u043C\u0441<span class="chart-scale"></span></div><svg viewBox="0 0 268 42"><path/></svg></div></div></details>
+  <button class="open" hidden>${L("open",16)}\u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C \u0432 \u043F\u043B\u0435\u0435\u0440\u0435</button><div class="note" role="status"></div>
+  </div></section>`;let x=this.$=i=>this.root.querySelector(i);x(".pill").onclick=()=>this.open(),x(".close").onclick=()=>this.open(!1),x(".switch").onclick=()=>n({enabled:!this.settings.enabled});for(let i of this.root.querySelectorAll("[data-mode]"))i.onclick=()=>n({mode:i.dataset.mode});x("#mode").onchange=i=>n({mode:i.target.value}),x("#strength").oninput=i=>n({strength:+i.target.value}),x("#split").oninput=i=>n({split:+i.target.value}),x("#compare").onchange=i=>n({compare:i.target.checked}),x("#comparison").onchange=i=>n({comparison:i.target.value}),x("#fp16").onchange=i=>n({precision:i.target.checked?"f16":"f32"}),x(".reset").onclick=()=>n({...y,enabled:this.settings.enabled}),x(".open").hidden=!_;let l=x(".peek");this.preview=i=>{l.setAttribute("aria-pressed",String(i)),this.onPeek?.(i)},l.onpointerdown=i=>{l.setPointerCapture(i.pointerId),this.preview(!0)},l.onkeydown=i=>{[" ","Enter"].includes(i.key)&&this.preview(!0)},l.onlostpointercapture=l.onpointerup=l.onpointercancel=l.onblur=l.onkeyup=()=>this.preview(!1);for(let i of["click","dblclick","mousedown","mouseup","pointerdown","pointerup","touchstart","touchend","keydown","keyup","wheel"])this.root.addEventListener(i,u=>{u.stopPropagation(),i==="keydown"&&u.key==="Escape"&&!_&&(this.open(!1),x(".pill").focus())});this.outside=i=>{!_&&!x(".panel").hidden&&!i.composedPath().includes(this.host)&&this.open(!1)},this.wake=()=>{clearTimeout(this.idle),this.host.removeAttribute("data-idle"),!_&&x(".panel").hidden&&e.querySelector("video")?.paused===!1&&(this.idle=setTimeout(()=>this.host.setAttribute("data-idle",""),2200))},_||(e.addEventListener("pointermove",this.wake),e.addEventListener("play",this.wake,!0),e.addEventListener("pause",this.wake,!0),document.addEventListener("pointerdown",this.outside,!0)),this.parent=e,e.append(this.host),this.update(o),this.open(_)}open(e=!0){this.$(".panel").hidden=!e,this.$(".pill").setAttribute("aria-expanded",String(e)),e?this.drawChart():this.preview(!1),this.wake()}layout(e,o){this.host.toggleAttribute("data-compact",e<535),this.host.style.setProperty("--bound",Math.max(145,o-24)+"px"),this.$(".panel").style.maxHeight=Math.max(70,e-26)+"px"}update(e){let o=this.$;this.settings=e,o(".switch").setAttribute("aria-checked",String(e.enabled));for(let n of this.root.querySelectorAll("[data-mode]"))n.setAttribute("aria-pressed",String(n.dataset.mode===e.mode));o("#mode").value=e.mode,o(".hint").textContent=g[e.mode].hint;for(let n of["strength","split"])o("#"+n).value=e[n],o("#"+n).style.setProperty("--fill",e[n]+"%");o("#strengthValue").textContent=e.strength+"%",o("#compare").checked=e.compare,o(".comparison-controls").hidden=!e.compare,o("#comparison").value=e.comparison,o(".split").hidden=!e.compare||e.comparison==="side",o("#fp16").checked=e.precision==="f16",o("#fp16").disabled=e.mode==="light",o("#fp16").parentElement.style.opacity=e.mode==="light"?".45":"1",this.resolution()}resolution(){let e=this.parent.querySelector("video"),o=g[this.settings.mode].scale;this.$(".res").textContent=e?.videoHeight?e.videoHeight+"p \u2192 "+e.videoHeight*o+"p":o===2?"\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 2\xD7":"\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440"}status(e,o,n=""){let _=this.$;this.host.dataset.state=e,_(".message").textContent=e==="error"?"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430":o,_(".pill").dataset.active=String(e==="active"),_(".badge").textContent=e==="active"?g[this.settings.mode].scale+"\xD7":e==="loading"?"\u2026":e==="error"?"!":"AE",_(".diag").hidden=e!=="error",_(".diag span").textContent=e==="error"?o:"",_(".diag pre").textContent=n,_(".peek").hidden=this.popup||e!=="active",e!=="active"&&(_(".stats").textContent=_(".brief").textContent="",this.history=[],_(".chart").hidden=!0),this.resolution()}stats({fps:e,ms:o,skipped:n,input:_,output:x,precision:l="f32",paused:i=!1}){let u=i?"\u041F\u0430\u0443\u0437\u0430":e+" \u043A\u0430\u0434\u0440/\u0441";this.$(".brief").textContent=u+" \xB7 "+o+" \u043C\u0441",this.$(".stats").textContent=_.join("\xD7")+" \u2192 "+x.join("\xD7")+" \xB7 "+{gpu:"WebGPU",gl:"WebGL 2",f16:"FP16",f32:"FP32"}[l]+(n>1?" \xB7 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E "+n:""),i||(this.history.push(o),this.history.length>60&&this.history.shift()),this.$(".panel").hidden||this.drawChart()}drawChart(){if(this.$(".chart").hidden=!this.history.length,!this.history.length)return;let e=Math.max(50,...this.history)*1.1,o=this.history.map((n,_)=>`${_?"L":"M"}${(_*268/59).toFixed(1)},${(40-Math.min(n/e,1)*38).toFixed(1)}`).join(" ");this.$(".chart path").setAttribute("d",o),this.$(".chart-scale").textContent=`0\u2013${Math.ceil(e)} \xB7 ${this.history.length}/60`}destroy(){clearTimeout(this.idle),this.parent.removeEventListener("pointermove",this.wake);for(let e of["play","pause"])this.parent.removeEventListener(e,this.wake,!0);this.host.ownerDocument.removeEventListener("pointerdown",this.outside,!0),this.host.remove()}};var O="animeEnhanceSettings",N=globalThis.browser??globalThis.chrome,c4=N?.storage?.local,$=location.hostname==="localhost"&&document.documentElement.hasAttribute("data-ae-demo"),w4=$||X({hostname:location.hostname,topFrame:window.top===window,ancestors:Array.from(location.ancestorOrigins||[]),referrer:document.referrer});function V4(t){let e=t?.message||String(t);return t?.name==="SecurityError"||/cross.origin|taint|origin.clean/i.test(e)?"\u041F\u043B\u0435\u0435\u0440 \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E":/WEBGL/.test(e)?"WebGL 2 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \u0440\u0435\u0436\u0438\u043C WebGPU":/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(e)?"WebGPU \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \xAB\u041B\u0451\u0433\u043A\u0438\u0439\xBB":/VIDEO_NOT_READY/.test(e)?"\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043A\u0430\u0434\u0440\u0430":/RESOLUTION_LIMIT/.test(e)?"\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B":/GPU_LOST/.test(e)?"\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u043E\u0439 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438 \u0438 \u0432\u043A\u043B\u044E\u0447\u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443":/FP16_UNAVAILABLE/.test(e)?"\u0412\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 FP16. \u0421\u043D\u0438\u043C\u0438 \u0433\u0430\u043B\u043E\u0447\u043A\u0443 \u0432 \xAB\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\xBB":"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430. \u0418\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"}var H=class{constructor(e,o,n){this.video=e,this.parent=e.parentElement,this.settings=o,this.save=n,this.generation=0,this.changedPosition=getComputedStyle(this.parent).position==="static",this.changedPosition&&(this.oldPosition=this.parent.style.position,this.parent.style.position="relative"),this.ui=new E(this.parent,o,x=>this.save(x)),this.ui.onPeek=x=>{this.canvas&&this.renderer?.firstFrame&&(this.canvas.style.visibility=x?"hidden":"visible",this.comparisonLabels&&(this.comparisonLabels.style.visibility=x?"hidden":"visible"))},this.layout=()=>{let x=location.hostname==="animelib.org",l=x&&this.video.offsetWidth>=480,i=l?106:12,u=x?l?12:62:window!==window.top&&!document.fullscreenElement?Math.min(68,Math.floor(this.video.offsetHeight*.18)):12;if(this.ui.host.style.top=u+"px",this.ui.host.style.right=i+"px",this.ui.layout(this.video.offsetHeight-u+12,this.video.offsetWidth-i+12),!this.canvas)return;let s=getComputedStyle(this.video),f=s.zIndex==="auto"?"0":s.zIndex;this.comparisonLabels.style.zIndex=f,Object.assign(this.canvas.style,{zIndex:f,left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`,objectFit:s.objectFit,objectPosition:s.objectPosition,borderRadius:s.borderRadius}),this.comparisonLabels&&Object.assign(this.comparisonLabels.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`})};let _=this.layout;this.layout=()=>{_(),this.updateComparison()},this.restart=()=>{this.layout(),this.settings.enabled&&this.scheduleStart()},this.clear=()=>{this.autoMode=null,this.stop(),this.settings.enabled&&this.ui.status("loading","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0432\u0438\u0434\u0435\u043E\u2026")};for(let x of["loadedmetadata","loadeddata","resize"])e.addEventListener(x,this.restart);e.addEventListener("emptied",this.clear),this.resize=new ResizeObserver(this.layout),this.resize.observe(e),this.resize.observe(this.parent),this.visibility=()=>this.layout(),document.addEventListener("fullscreenchange",this.visibility),this.apply(o)}apply(e){(e.mode!==this.settings.mode||!e.enabled)&&(this.autoMode=null);let o=!this.renderer||this.renderer.settings.mode!==(e.mode==="auto"?this.autoMode||(navigator.gpu?"anime":"light"):e.mode)||e.precision!==this.settings.precision,n=this.settings.mode!==e.mode;if(this.settings=e,this.ui.update(e),this.updateComparison(),!e.enabled){this.stop(),this.ui.status("off","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430");return}o?this.scheduleStart():(this.renderer.update(this.actual()),n&&this.renderer.firstFrame&&this.ui.status("active",e.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[this.actual().mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"))}actual(){return this.settings.mode!=="auto"?this.settings:{...this.settings,mode:this.autoMode||(navigator.gpu?"anime":"light")}}scheduleStart(){clearTimeout(this.timer),this.timer=setTimeout(()=>this.start(),120)}async start(){if(!this.settings.enabled||!this.video.isConnected)return;this.renderer&&(this.renderer.width!==this.video.videoWidth||this.renderer.height!==this.video.videoHeight)&&(this.autoMode=null);let e=this.actual();if(this.renderer?.active&&this.renderer.width===this.video.videoWidth&&this.renderer.height===this.video.videoHeight&&this.renderer.settings.mode===e.mode&&this.renderer.settings.precision===this.settings.precision)return;if(this.stop(),this.video.readyState<2||!this.video.videoWidth){this.ui.status("loading","\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0436\u0438\u0434\u0430\u044E \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0430\u0434\u0440");return}let o=++this.generation;this.canvas=document.createElement("canvas"),this.canvas.setAttribute("aria-hidden","true"),this.canvas.dataset.animeEnhance="",this.canvas.hidden=!0,Object.assign(this.canvas.style,{position:"absolute",zIndex:"0",pointerEvents:"none",background:"#000",visibility:"hidden"}),this.video.after(this.canvas),this.comparisonLabels=document.createElement("div"),this.comparisonLabels.setAttribute("aria-hidden","true"),Object.assign(this.comparisonLabels.style,{position:"absolute",pointerEvents:"none",zIndex:"1",display:"none"});for(let _ of["\u0414\u043E","\u041F\u043E\u0441\u043B\u0435"]){let x=document.createElement("span");x.textContent=_,Object.assign(x.style,{position:"absolute",top:"12px",padding:"4px 8px",borderRadius:"5px",background:"#171620dd",color:"#eaf7f4",font:"11px system-ui"}),this.comparisonLabels.append(x)}this.canvas.after(this.comparisonLabels),this.layout(),this.ui.status("loading","\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0448\u0435\u0439\u0434\u0435\u0440\u043E\u0432\u2026");let n=()=>o===this.generation&&this.settings.enabled;this.renderer=new k(this.video,this.canvas,e,{onFirstFrame:()=>{n()&&(this.canvas.hidden=!1,this.canvas.style.visibility="visible",this.updateComparison(),this.ui.status("active",this.settings.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[e.mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"),this.overload=0)},onStats:_=>{n()&&(this.ui.stats(_),!(this.settings.mode!=="auto"||_.paused||e.mode==="light")&&(this.overload=_.skipped>1?this.overload+1:0,this.overload>=2&&(this.autoMode=e.mode==="anime"?"fast":"light",this.scheduleStart())))},onError:_=>{n()&&this.showError(_)}});try{await this.renderer.initialize()}catch(_){n()&&this.showError(_)}}showError(e){if(this.settings.mode==="auto"&&this.actual().mode!=="light"&&e?.name!=="SecurityError"&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(e?.message)){this.autoMode="light",this.stop(),this.scheduleStart();return}this.stop(),this.ui.status("error",V4(e),`${e?.name||"Error"}: ${e?.message||String(e)}`),console.info("[Anime Enhance]",e)}updateComparison(){if(!this.comparisonLabels)return;let e=this.comparisonLabels.style;if(this.video.videoWidth&&this.video.offsetWidth&&getComputedStyle(this.video).objectFit==="contain"){let _=Math.min(this.video.offsetWidth/this.video.videoWidth,this.video.offsetHeight/this.video.videoHeight),x=_*this.video.videoWidth,l=_*this.video.videoHeight;Object.assign(e,{left:this.video.offsetLeft+(this.video.offsetWidth-x)/2+"px",top:this.video.offsetTop+(this.video.offsetHeight-l)/2+"px",width:x+"px",height:l+"px"})}this.comparisonLabels.style.display=this.settings.compare&&this.renderer?.firstFrame?"block":"none";let[o,n]=this.comparisonLabels.children;o.style.left="12px",o.style.top=n.style.top=this.settings.comparison==="side"?"calc(25% + 10px)":"12px",n.style.left=`calc(${this.settings.comparison==="side"?50:this.settings.split}% + 12px)`,o.hidden=this.settings.comparison!=="side"&&this.settings.split<10,n.hidden=this.settings.comparison!=="side"&&this.settings.split>90}stop(){clearTimeout(this.timer),this.generation++,this.renderer?.dispose(),this.renderer=null,this.canvas?.remove(),this.canvas=null,this.comparisonLabels?.remove(),this.comparisonLabels=null}destroy(){this.stop();for(let e of["loadedmetadata","loadeddata","resize"])this.video.removeEventListener(e,this.restart);this.video.removeEventListener("emptied",this.clear),document.removeEventListener("fullscreenchange",this.visibility),this.resize.disconnect(),this.ui.destroy(),this.changedPosition&&this.parent.style.position==="relative"&&(this.parent.style.position=this.oldPosition)}};if(w4){let t={...y},e,o,n,_=s=>{t=W(s),e?.apply(t)},x=s=>{_({...t,...s}),clearTimeout(n),n=setTimeout(()=>{c4?.set({[O]:t}).catch(()=>{})},150)},l=()=>{let s=[...document.querySelectorAll("video")].filter(f=>{let c=f.getBoundingClientRect();return c.width>=160&&c.height>=90&&getComputedStyle(f).visibility!=="hidden"&&!f.closest(".creative-player, .vast-player, .preload-html")});return s.find(f=>f.classList.contains("zk_ar"))||s.sort((f,c)=>c.getBoundingClientRect().width*c.getBoundingClientRect().height-f.getBoundingClientRect().width*f.getBoundingClientRect().height)[0]},i=()=>{o=null;let s=/\/anime\/[^/]+\/watch\/?$/.test(location.pathname),f=$||location.hostname!=="animelib.org"||s?l():void 0;e?.video===f&&f?.isConnected&&e.parent===f.parentElement&&e.ui.host.isConnected||(e?.destroy(),e=f?new H(f,t,x):null)},u=()=>{o||(o=setTimeout(i,250))};c4?.get(O).then(s=>{_(s[O]),u()}).catch(()=>{}),N?.storage?.onChanged&&N.storage.onChanged.addListener((s,f)=>{f==="local"&&s[O]&&_(s[O].newValue)}),N?.runtime?.onMessage&&N.runtime.onMessage.addListener((s,f,c)=>{if(s?.type==="ANIME_ENHANCE_OPEN"){if(!e)return!1;e?.ui.open(),c({found:!!e,state:e?.ui.host.dataset.state})}}),new MutationObserver(u).observe(document,{childList:!0,subtree:!0}),window.addEventListener("resize",u),window.addEventListener("pagehide",()=>{clearTimeout(o),o=null,e?.destroy(),e=null}),window.addEventListener("pageshow",u),$&&document.addEventListener("anime-enhance-demo-settings",s=>x(s.detail)),u()}})();

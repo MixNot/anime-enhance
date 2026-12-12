@@ -3,3 +3,6 @@ dist/
 .DS_Store
 .env
 .env.*
+
+src/weights.js
+build-meta.json

@@ -1,9 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Anime Enhance — шейдеры для аниме",
-  "version": "0.2.0",
-  "description": "Отдельное расширение для улучшения изображения в плеерах AnimeLib. Anime4K, ручной выбор режима и сравнение с оригиналом.",
-  "minimum_chrome_version": "113",
+  "name": "Anime Enhance",
+  "version": "1.0.0",
+  "description": "Улучшение видео на AnimeLib. Восемь режимов, шумоподавление и сравнение с оригиналом.",
   "permissions": [
     "storage"
   ],

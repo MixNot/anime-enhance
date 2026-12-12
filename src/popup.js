@@ -1,30 +1,55 @@
-import { DEFAULTS, MODES, normalizeSettings } from "./settings.js";
-
-const key = "animeEnhanceSettings";
-let settings = { ...DEFAULTS };
-const $ = selector => document.querySelector(selector);
-$("#mode").innerHTML = Object.entries(MODES).map(([id, mode]) => `<option value="${id}">${mode.title}</option>`).join("");
-function render() {
-  $("#enabled").checked = settings.enabled;
-  $("#mode").value = settings.mode;
-  $("#gpu").textContent = navigator.gpu ? "WebGPU доступен браузеру" : "В этом браузере WebGPU недоступен";
+import { DEFAULTS, normalizeSettings } from "./settings.js";
+import { EnhancementUI } from "./ui.js";
+const api = globalThis.browser ?? globalThis.chrome,
+  key = "animeEnhanceSettings";
+let settings = DEFAULTS;
+const panel = new EnhancementUI(
+  document.body,
+  settings,
+  (patch) => {
+    render({ ...settings, ...patch });
+    api?.storage?.local
+      .set({ [key]: settings })
+      .catch(() => note("Не удалось записать настройки."));
+  },
+  true,
+);
+function note(text) {
+  panel.$(".note").textContent = text;
 }
-async function change(patch) {
-  settings = normalizeSettings({ ...settings, ...patch });
-  await chrome.storage.local.set({ [key]: settings });
-  render();
+function render(value) {
+  settings = normalizeSettings(value);
+  panel.update(settings);
+  panel.status(
+    settings.enabled ? "active" : "off",
+    settings.enabled ? "Включено для AnimeLib" : "Выключено",
+  );
+  note(
+    !navigator.gpu && settings.mode !== "light"
+      ? "Нет WebGPU. Выбери «Лёгкий»."
+      : "",
+  );
 }
-$("#enabled").addEventListener("change", event => change({ enabled: event.target.checked }));
-$("#mode").addEventListener("change", event => change({ mode: event.target.value }));
-$("#open").addEventListener("click", async () => {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+panel.$(".open").onclick = async () => {
   try {
-    const response = await chrome.tabs.sendMessage(tab.id, { type: "ANIME_ENHANCE_OPEN" });
-    if (response?.found) window.close();
-    else $("#note").textContent = "Открой серию на AnimeLib и запусти видео. Кнопка настроек появится в плеере.";
-  } catch {
-    $("#note").textContent = "Открой серию на AnimeLib. После установки расширения перезагрузи вкладку сайта.";
-  }
+    const [tab] = await api.tabs.query({ currentWindow: true, active: true });
+    if (
+      (await api.tabs.sendMessage(tab.id, { type: "ANIME_ENHANCE_OPEN" }))
+        ?.found
+    ) {
+      window.close();
+      return;
+    }
+  } catch {}
+  note(
+    "Открой серию на AnimeLib и запусти видео. Если вкладка уже открыта, обнови её.",
+  );
+};
+render(settings);
+api?.storage?.local
+  .get(key)
+  .then((r) => render(r[key]))
+  .catch(() => note("Настройки недоступны."));
+api?.storage?.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes[key]) render(changes[key].newValue);
 });
-chrome.storage.local.get(key).then(result => { settings = normalizeSettings(result[key]); render(); });
-render();
