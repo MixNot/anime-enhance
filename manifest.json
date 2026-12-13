@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Anime Enhance",
-  "version": "1.0.0",
-  "description": "Улучшение видео на AnimeLib. Восемь режимов, шумоподавление и сравнение с оригиналом.",
+  "version": "1.1.0",
+  "description": "Увеличение в 2 раза, восстановление линий и подавление шума в плеерах AnimeLib и Kodik.",
   "permissions": [
     "storage"
   ],

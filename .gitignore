@@ -6,3 +6,5 @@ dist/
 
 src/weights.js
 build-meta.json
+
+src/cu-weights.js

@@ -98,7 +98,10 @@ export async function makeArt(device, input, half) {
     },
   };
 }
-export const artSample = `
+const subpixels = `
  let xy = min(vec2u(sampleUV * vec2f(textureDimensions(original)) * 2.0), textureDimensions(original)*2u-vec2u(1));
- let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];
- let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));`;
+ let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];`;
+export const cuSample = subpixels + "let processed = source + vec3f(y);";
+export const artSample =
+  subpixels +
+  `let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));`;

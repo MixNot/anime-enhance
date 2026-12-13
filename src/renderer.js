@@ -1,4 +1,5 @@
-import { makeArt, artSample } from "./art.js";
+import { makeCuNNy } from "./cunny.js";
+import { makeArt, artSample, cuSample } from "./art.js";
 import { LightPass, lightSample, cubic } from "./light.js";
 import {
   DenoiseCNNx2VL,
@@ -89,7 +90,7 @@ export class VideoRenderer {
     };
   }
 
-  async initialize() {
+  async initialize(forceGL = false) {
     if (this.settings.mode !== "light" && !navigator.gpu)
       throw new Error("WEBGPU_UNAVAILABLE");
     if (this.video.readyState < 2 || !this.video.videoWidth)
@@ -105,9 +106,12 @@ export class VideoRenderer {
     this.width = this.video.videoWidth;
     this.height = this.video.videoHeight;
     const lite = this.settings.mode === "light";
-    const adapter = await navigator.gpu
-      ?.requestAdapter({ powerPreference: "high-performance" })
-      .catch(() => null);
+    const adapter =
+      lite && forceGL
+        ? null
+        : await navigator.gpu
+            ?.requestAdapter({ powerPreference: "high-performance" })
+            .catch(() => null);
     if (this.disposed) return;
     if (lite && !adapter) {
       [this.canvas.width, this.canvas.height] = outputSize(
@@ -177,11 +181,12 @@ export class VideoRenderer {
       magFilter: "linear",
       minFilter: "linear",
     });
-    const art = this.settings.mode === "art";
+    const cu = this.settings.mode === "cu";
+    const luma = this.settings.mode === "art" || cu;
     if (lite) {
       this.chain = { getOutputTexture: () => this.input, record: () => {} };
-    } else if (art) {
-      this.chain = await makeArt(
+    } else if (luma) {
+      this.chain = await (cu ? makeCuNNy : makeArt)(
         device,
         this.input,
         this.settings.precision === "f16",
@@ -211,10 +216,10 @@ export class VideoRenderer {
     const shader = device.createShaderModule({
       label: "Anime Enhance: compare and blend",
       code:
-        art || lite
+        luma || lite
           ? (lite ? cubic + COMPOSITE : COMPOSITE).replace(
               "let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;",
-              lite ? lightSample : artSample,
+              lite ? lightSample : cu ? cuSample : artSample,
             )
           : COMPOSITE,
     });
@@ -244,7 +249,7 @@ export class VideoRenderer {
     });
     // Compile all model passes before replacing the visible original frame.
     this.record =
-      art || lite ? this.chain.record : await compilePlan(this.chain);
+      luma || lite ? this.chain.record : await compilePlan(this.chain);
     const error = await device.popErrorScope();
     if (error) throw error;
     if (this.disposed) return;
@@ -415,7 +420,15 @@ export class VideoRenderer {
     this.canvas.hidden = true;
     this.canvas.style.visibility = "hidden";
     this.light?.dispose();
-    this.context?.unconfigure();
-    this.device?.destroy();
+    // The final video copy can still be in flight after a mode switch.
+    // Wait for that submission before tearing down the old presentation surface.
+    const { device, context } = this;
+    if (device) {
+      const release = () => {
+        context?.unconfigure();
+        device.destroy();
+      };
+      device.queue.onSubmittedWorkDone().then(release, release);
+    }
   }
 }

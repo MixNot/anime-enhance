@@ -1,4 +1,4 @@
-(()=>{var r=(t,e,o)=>()=>{if(o)throw o[0];try{return t&&(e=t(t=0)),e}catch(n){throw o=[n],n}};async function v(t,e){let o=null,n=()=>{o&&(o.end(),o=null)},_=async x=>{for(let l=0;l<x.length;l+=1){let i=x[l],u=i.getExecutionOrder?.();u?await _(u):i.isCompute===!0&&typeof i.recordCompute=="function"?(o||(o=t.beginComputePass()),await i.recordCompute(o)):(n(),await i.pass(t))}};await _(e),n()}var h=r(()=>{});var d,b=r(()=>{d=class{constructor({device:t,inputTextures:e,shaderWGSL:o,name:n="conv2d"}){this.isCompute=!0,this.name=n;let _=e.length;if(_===0)throw Error(`${n}: 0 input textures for conv2d.`);if(o===void 0)throw Error(`${n}: shader not defined.`);this.outputTexture=t.createTexture({label:`${n}: conv2d_texture`,size:[e[0].width,e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let x=t.createShaderModule({label:`${n}: conv2dModule`,code:o}),l=[];for(let f=0;f<_;f+=1)l.push({binding:f,visibility:GPUShaderStage.COMPUTE,texture:{}});l.push({binding:_,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}});let i=t.createBindGroupLayout({label:`${n}: ${_} to 1 convolution bind group layout`,entries:l}),u=[];for(let f=0;f<_;f+=1)u.push({binding:f,resource:e[f].createView()});u.push({binding:_,resource:this.outputTexture.createView()}),this.bindGroup=t.createBindGroup({label:`${n}: bind group`,layout:i,entries:u});let s=t.createPipelineLayout({label:`${n}: pipeline layout`,bindGroupLayouts:[i]});this.pipeline=t.createComputePipelineAsync({label:`${n}: pipeline`,layout:s,compute:{module:x,entryPoint:"computeMain"}})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var Q,e0=r(()=>{Q=`@group(0) @binding(0) var tex_0: texture_2d<f32>;
+(()=>{var r=(t,e,_)=>()=>{if(_)throw _[0];try{return t&&(e=t(t=0)),e}catch(n){throw _=[n],n}};async function m(t,e){let _=null,n=()=>{_&&(_.end(),_=null)},o=async x=>{for(let l=0;l<x.length;l+=1){let i=x[l],s=i.getExecutionOrder?.();s?await o(s):i.isCompute===!0&&typeof i.recordCompute=="function"?(_||(_=t.beginComputePass()),await i.recordCompute(_)):(n(),await i.pass(t))}};await o(e),n()}var b=r(()=>{});var y,V=r(()=>{y=class{constructor({device:t,inputTextures:e,shaderWGSL:_,name:n="conv2d"}){this.isCompute=!0,this.name=n;let o=e.length;if(o===0)throw Error(`${n}: 0 input textures for conv2d.`);if(_===void 0)throw Error(`${n}: shader not defined.`);this.outputTexture=t.createTexture({label:`${n}: conv2d_texture`,size:[e[0].width,e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let x=t.createShaderModule({label:`${n}: conv2dModule`,code:_}),l=[];for(let f=0;f<o;f+=1)l.push({binding:f,visibility:GPUShaderStage.COMPUTE,texture:{}});l.push({binding:o,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}});let i=t.createBindGroupLayout({label:`${n}: ${o} to 1 convolution bind group layout`,entries:l}),s=[];for(let f=0;f<o;f+=1)s.push({binding:f,resource:e[f].createView()});s.push({binding:o,resource:this.outputTexture.createView()}),this.bindGroup=t.createBindGroup({label:`${n}: bind group`,layout:i,entries:s});let u=t.createPipelineLayout({label:`${n}: pipeline layout`,bindGroupLayouts:[i]});this.pipeline=t.createComputePipelineAsync({label:`${n}: pipeline`,layout:u,compute:{module:x,entryPoint:"computeMain"}})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var s0,u0=r(()=>{s0=`@group(0) @binding(0) var tex_0: texture_2d<f32>;
 @group(0) @binding(1) var tex_1: texture_2d<f32>;
 @group(0) @binding(2) var tex_2: texture_2d<f32>;
 @group(0) @binding(3) var tex_out: texture_storage_2d<rgba16float, write>;
@@ -25,7 +25,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
 
     textureStore(tex_out, pixel.xy, vec4f(c0, c1, c2, c3));
 }
-`});var w,C=r(()=>{e0();w=class{constructor({device:t,inputTextures:e,name:o="depth to space"}){if(this.isCompute=!0,e.length!==3)throw Error(`expect 3 textures for depth2Space, got ${e.length}`);this.name=o,this.outputTexture=t.createTexture({label:`${o}: depth_to_space_texture`,size:[2*e[0].width,2*e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let n=t.createShaderModule({label:`${o}: depthToSpace Module`,code:Q}),_=t.createBindGroupLayout({label:`${o}depth to space bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),x=t.createPipelineLayout({label:"depth to space pipeline layout",bindGroupLayouts:[_]});this.pipeline=t.createComputePipelineAsync({label:"depth to space pipeline",layout:x,compute:{module:n,entryPoint:"computeMain"}}),this.bindGroup=t.createBindGroup({layout:_,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:e[2].createView()},{binding:3,resource:this.outputTexture.createView()}]})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var t0,n0=r(()=>{t0=`struct VertexOutput {
+`});var N,I=r(()=>{u0();N=class{constructor({device:t,inputTextures:e,name:_="depth to space"}){if(this.isCompute=!0,e.length!==3)throw Error(`expect 3 textures for depth2Space, got ${e.length}`);this.name=_,this.outputTexture=t.createTexture({label:`${_}: depth_to_space_texture`,size:[2*e[0].width,2*e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let n=t.createShaderModule({label:`${_}: depthToSpace Module`,code:s0}),o=t.createBindGroupLayout({label:`${_}depth to space bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),x=t.createPipelineLayout({label:"depth to space pipeline layout",bindGroupLayouts:[o]});this.pipeline=t.createComputePipelineAsync({label:"depth to space pipeline",layout:x,compute:{module:n,entryPoint:"computeMain"}}),this.bindGroup=t.createBindGroup({layout:o,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:e[2].createView()},{binding:3,resource:this.outputTexture.createView()}]})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var f0,a0=r(()=>{f0=`struct VertexOutput {
   @builtin(position) Position : vec4<f32>,
   @location(0) fragUV : vec2<f32>,
 }
@@ -55,7 +55,7 @@ fn vert_main(@builtin(vertex_index) VertexIndex : u32) -> VertexOutput {
   output.fragUV = uv[VertexIndex];
   return output;
 }
-`});var o0,_0=r(()=>{o0=`@group(0) @binding(0) var mySampler: sampler;
+`});var p0,c0=r(()=>{p0=`@group(0) @binding(0) var mySampler: sampler;
 @group(0) @binding(1) var tex_diff: texture_2d<f32>;
 @group(0) @binding(2) var tex_origin: texture_2d<f32>;
 
@@ -65,7 +65,7 @@ fn main(@location(0) fragUV: vec2<f32>) -> @location(0) vec4<f32> {
     let color_addon: vec4f = textureSample(tex_diff, mySampler, fragUV);
     return clamp(color_bilinear + color_addon, vec4<f32>(0., 0., 0., 0.), vec4<f32>(1., 1., 1., 1.));
 }
-`});var x0,i0=r(()=>{x0=`@group(0) @binding(0) var tex_diff: texture_2d<f32>;
+`});var v0,d0=r(()=>{v0=`@group(0) @binding(0) var tex_diff: texture_2d<f32>;
 @group(0) @binding(1) var tex_origin: texture_2d<f32>;
 @group(0) @binding(2) var tex_out: texture_storage_2d<rgba16float, write>;
 
@@ -80,7 +80,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   let color_addon: vec4f = textureLoad(tex_diff, pixel.xy, 0);
   textureStore(tex_out, pixel.xy, clamp(color_origin + color_addon, vec4f(0.0), vec4f(1.0)));
 }
-`});var m,M=r(()=>{n0();_0();i0();m=class{constructor({device:t,inputTextures:e,outputTextureSize:o,fragmentWGSL:n=o0,name:_="overlay"}){this.isCompute=!1,this.computePipeline=null,this.computeBindGroup=null;let x=e.length;if(this.name=_,n===void 0)throw Error(`${_}: shader not defined.`);if(this.outputTexture=t.createTexture({label:`${_}: output texture`,size:[o[0],o[1],1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.STORAGE_BINDING}),e.length===2&&e.every(l=>l.width===o[0]&&l.height===o[1])){this.isCompute=!0;let l=t.createShaderModule({label:`${_}: compute module`,code:x0}),i=t.createBindGroupLayout({label:`${_}: compute bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),u=t.createPipelineLayout({label:`${_}: compute pipeline layout`,bindGroupLayouts:[i]});this.computePipeline=t.createComputePipelineAsync({label:`${_}: compute pipeline`,layout:u,compute:{module:l,entryPoint:"computeMain"}}),this.computeBindGroup=t.createBindGroup({label:`${_}: compute bind group`,layout:i,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:this.outputTexture.createView()}]})}else{let l=t.createShaderModule({label:`${_}: vertex module`,code:t0}),i=t.createShaderModule({label:`${_}: fragment module`,code:n}),u=[];u.push({binding:0,visibility:GPUShaderStage.FRAGMENT,sampler:{}});for(let a=1;a<=x;a+=1)u.push({binding:a,visibility:GPUShaderStage.FRAGMENT,texture:{}});let s=t.createBindGroupLayout({label:`${_}: bind group layout`,entries:u}),f=t.createPipelineLayout({label:`${_}: pipeline layout`,bindGroupLayouts:[s]});this.pipeline=t.createRenderPipelineAsync({layout:f,vertex:{module:l,entryPoint:"vert_main"},fragment:{module:i,entryPoint:"main",targets:[{format:"rgba16float"}]},primitive:{topology:"triangle-list"}});let c=t.createSampler({magFilter:"linear",minFilter:"linear"}),p=[];p.push({binding:0,resource:c});for(let a=1;a<=x;a+=1)p.push({binding:a,resource:e[a-1].createView()});this.bindGroup=t.createBindGroup({label:`${_}: bind group`,layout:s,entries:p})}}updateParam(t,e){throw new Error(`${this.constructor.name} has no param`)}async recordCompute(t){t.setPipeline(await this.computePipeline),t.setBindGroup(0,this.computeBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){if(this.isCompute){let e=t.beginComputePass();await this.recordCompute(e),e.end()}else{let e=t.beginRenderPass({colorAttachments:[{view:this.outputTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});e.setPipeline(await this.pipeline),e.setBindGroup(0,this.bindGroup),e.draw(6),e.end()}}getOutputTexture(){return this.outputTexture}}});var r0,l0=r(()=>{r0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // final frame (post-enhancement)
+`});var h,O=r(()=>{a0();c0();d0();h=class{constructor({device:t,inputTextures:e,outputTextureSize:_,fragmentWGSL:n=p0,name:o="overlay"}){this.isCompute=!1,this.computePipeline=null,this.computeBindGroup=null;let x=e.length;if(this.name=o,n===void 0)throw Error(`${o}: shader not defined.`);if(this.outputTexture=t.createTexture({label:`${o}: output texture`,size:[_[0],_[1],1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.STORAGE_BINDING}),e.length===2&&e.every(l=>l.width===_[0]&&l.height===_[1])){this.isCompute=!0;let l=t.createShaderModule({label:`${o}: compute module`,code:v0}),i=t.createBindGroupLayout({label:`${o}: compute bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),s=t.createPipelineLayout({label:`${o}: compute pipeline layout`,bindGroupLayouts:[i]});this.computePipeline=t.createComputePipelineAsync({label:`${o}: compute pipeline`,layout:s,compute:{module:l,entryPoint:"computeMain"}}),this.computeBindGroup=t.createBindGroup({label:`${o}: compute bind group`,layout:i,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:this.outputTexture.createView()}]})}else{let l=t.createShaderModule({label:`${o}: vertex module`,code:f0}),i=t.createShaderModule({label:`${o}: fragment module`,code:n}),s=[];s.push({binding:0,visibility:GPUShaderStage.FRAGMENT,sampler:{}});for(let a=1;a<=x;a+=1)s.push({binding:a,visibility:GPUShaderStage.FRAGMENT,texture:{}});let u=t.createBindGroupLayout({label:`${o}: bind group layout`,entries:s}),f=t.createPipelineLayout({label:`${o}: pipeline layout`,bindGroupLayouts:[u]});this.pipeline=t.createRenderPipelineAsync({layout:f,vertex:{module:l,entryPoint:"vert_main"},fragment:{module:i,entryPoint:"main",targets:[{format:"rgba16float"}]},primitive:{topology:"triangle-list"}});let p=t.createSampler({magFilter:"linear",minFilter:"linear"}),c=[];c.push({binding:0,resource:p});for(let a=1;a<=x;a+=1)c.push({binding:a,resource:e[a-1].createView()});this.bindGroup=t.createBindGroup({label:`${o}: bind group`,layout:u,entries:c})}}updateParam(t,e){throw new Error(`${this.constructor.name} has no param`)}async recordCompute(t){t.setPipeline(await this.computePipeline),t.setBindGroup(0,this.computeBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){if(this.isCompute){let e=t.beginComputePass();await this.recordCompute(e),e.end()}else{let e=t.beginRenderPass({colorAttachments:[{view:this.outputTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});e.setPipeline(await this.pipeline),e.setBindGroup(0,this.bindGroup),e.draw(6),e.end()}}getOutputTexture(){return this.outputTexture}}});var m0,y0=r(()=>{m0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // final frame (post-enhancement)
 @group(0) @binding(1) var tex_stats: texture_2d<f32>; // 5x5 local max luma stats
 @group(0) @binding(2) var samp_stats: sampler;
 @group(0) @binding(3) var tex_out: texture_storage_2d<rgba16float, write>; // output texture
@@ -111,7 +111,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
 
   textureStore(tex_out, vec2u(pixel.x, pixel.y), new_color);
 }
-`});var u0,s0=r(()=>{l0();u0=class{constructor({device:t,inputTexture:e,statsTexture:o,name:n="clamp highlights apply"}){this.isCompute=!0,this.name=n,this.outputTexture=t.createTexture({label:`${n}: clamp_highlights_apply_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let _=t.createSampler({label:`${n}: stats sampler`,magFilter:"linear",minFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"}),x=t.createBindGroupLayout({label:`${n} clamp bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,sampler:{type:"filtering"}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${n}: clamp Module`,code:r0}),i=t.createPipelineLayout({label:`${n} clamp pipeline layout`,bindGroupLayouts:[x]}),u=t.createComputePipelineAsync({label:`${n} clamp pipeline`,layout:i,compute:{module:l,entryPoint:"computeMain"}});this.pipelines={clampPipeline:u};let s=t.createBindGroup({label:`${n} clamp bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:o.createView()},{binding:2,resource:_},{binding:3,resource:this.outputTexture.createView()}]});this.bindGroups={clampBindGroup:s}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.clampPipeline),t.setBindGroup(0,this.bindGroups.clampBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var f0,a0=r(()=>{f0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // original frame
+`});var g0,h0=r(()=>{y0();g0=class{constructor({device:t,inputTexture:e,statsTexture:_,name:n="clamp highlights apply"}){this.isCompute=!0,this.name=n,this.outputTexture=t.createTexture({label:`${n}: clamp_highlights_apply_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=t.createSampler({label:`${n}: stats sampler`,magFilter:"linear",minFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"}),x=t.createBindGroupLayout({label:`${n} clamp bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,sampler:{type:"filtering"}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${n}: clamp Module`,code:m0}),i=t.createPipelineLayout({label:`${n} clamp pipeline layout`,bindGroupLayouts:[x]}),s=t.createComputePipelineAsync({label:`${n} clamp pipeline`,layout:i,compute:{module:l,entryPoint:"computeMain"}});this.pipelines={clampPipeline:s};let u=t.createBindGroup({label:`${n} clamp bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:_.createView()},{binding:2,resource:o},{binding:3,resource:this.outputTexture.createView()}]});this.bindGroups={clampBindGroup:u}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.clampPipeline),t.setBindGroup(0,this.bindGroups.clampBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var M0,b0=r(()=>{M0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // original frame
 @group(0) @binding(1) var tex_out: texture_storage_2d<rgba16float, write>; // luminationX
 
 fn colorAt(x: u32, y: u32) -> vec4f {
@@ -143,7 +143,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   }
   textureStore(tex_out, vec2u(pixel.x, pixel.y), vec4f(gmax, 0, 0, 1));
 }
-`});var p0,c0=r(()=>{p0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // lumination X
+`});var L0,w0=r(()=>{L0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // lumination X
 @group(0) @binding(1) var tex_out: texture_storage_2d<rgba16float, write>; // lumination Y
 
 fn lumaAt(x: u32, y: u32) -> vec4f {
@@ -170,7 +170,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   }
   textureStore(tex_out, vec2u(pixel.x, pixel.y), vec4f(gmax, 0, 0, 1));
 }
-`});var P,v0=r(()=>{a0();c0();s0();P=class{constructor({device:t,inputTexture:e,name:o="clamp highlights"}){this.isCompute=!0,this.name=o,this.device=t,this.outputTexture=e;let n=t.createTexture({label:`${o}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});this.statsYTexture=t.createTexture({label:`${o}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let _=this.statsYTexture,x=t.createBindGroupLayout({label:`${o} lumination bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${o}: luminationX Module`,code:f0}),i=t.createShaderModule({label:`${o}: luminationY Module`,code:p0}),u=t.createPipelineLayout({label:`${o} lumination pipeline layout`,bindGroupLayouts:[x]}),s=t.createComputePipelineAsync({label:`${o} luminationX pipeline`,layout:u,compute:{module:l,entryPoint:"computeMain"}}),f=t.createComputePipelineAsync({label:`${o} luminationY pipeline`,layout:u,compute:{module:i,entryPoint:"computeMain"}});this.pipelines={luminationXPipeline:s,luminationYPipeline:f};let c=t.createBindGroup({label:`${o} luminationX bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:n.createView()}]}),p=t.createBindGroup({label:`${o} luminationY bind group`,layout:x,entries:[{binding:0,resource:n.createView()},{binding:1,resource:_.createView()}]});this.bindGroups={luminationXBindGroup:c,luminationYBindGroup:p}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.luminationXPipeline),t.setBindGroup(0,this.bindGroups.luminationXBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8)),t.setPipeline(await this.pipelines.luminationYPipeline),t.setBindGroup(0,this.bindGroups.luminationYBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}getStatsTexture(){return this.statsYTexture}getDeferredPipeline(t){return new u0({device:this.device,inputTexture:t,statsTexture:this.statsYTexture,name:this.name})}}});var d0,m0=r(()=>{d0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x3
+`});var R,V0=r(()=>{b0();w0();h0();R=class{constructor({device:t,inputTexture:e,name:_="clamp highlights"}){this.isCompute=!0,this.name=_,this.device=t,this.outputTexture=e;let n=t.createTexture({label:`${_}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});this.statsYTexture=t.createTexture({label:`${_}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=this.statsYTexture,x=t.createBindGroupLayout({label:`${_} lumination bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${_}: luminationX Module`,code:M0}),i=t.createShaderModule({label:`${_}: luminationY Module`,code:L0}),s=t.createPipelineLayout({label:`${_} lumination pipeline layout`,bindGroupLayouts:[x]}),u=t.createComputePipelineAsync({label:`${_} luminationX pipeline`,layout:s,compute:{module:l,entryPoint:"computeMain"}}),f=t.createComputePipelineAsync({label:`${_} luminationY pipeline`,layout:s,compute:{module:i,entryPoint:"computeMain"}});this.pipelines={luminationXPipeline:u,luminationYPipeline:f};let p=t.createBindGroup({label:`${_} luminationX bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:n.createView()}]}),c=t.createBindGroup({label:`${_} luminationY bind group`,layout:x,entries:[{binding:0,resource:n.createView()},{binding:1,resource:o.createView()}]});this.bindGroups={luminationXBindGroup:p,luminationYBindGroup:c}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.luminationXPipeline),t.setBindGroup(0,this.bindGroups.luminationXBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8)),t.setPipeline(await this.pipelines.luminationYPipeline),t.setBindGroup(0,this.bindGroups.luminationYBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}getStatsTexture(){return this.statsYTexture}getDeferredPipeline(t){return new g0({device:this.device,inputTexture:t,statsTexture:this.statsYTexture,name:this.name})}}});var O0,N0=r(()=>{O0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -203,7 +203,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.061233472, 0.39222646, 0.029704979, 0.02586828);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var g0,y0=r(()=>{g0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var T0,S0=r(()=>{T0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -253,7 +253,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.018297346, -0.080951825, -0.062163066, -0.08050014);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var h0,b0=r(()=>{h0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var E0,C0=r(()=>{E0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -303,7 +303,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.008952847, -0.0058945753, -0.08097229, 0.020968592);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var M0,L0=r(()=>{M0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var k0,A0=r(()=>{k0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -353,7 +353,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.059377354, -0.02055341, 0.07234869, -0.015452986);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var w0,V0=r(()=>{w0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var U0,G0=r(()=>{U0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -403,7 +403,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.048888464, -0.0561434, 0.030690912, -0.030496685);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var O0,N0=r(()=>{O0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var I0,P0=r(()=>{I0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -453,7 +453,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.011169491, 0.032399546, 0.138099, 0.023857072);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var T0,S0=r(()=>{T0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var D0,z0=r(()=>{D0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -503,7 +503,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.013687534, -0.08185164, -0.04755438, 0.290178);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var C0,k0=r(()=>{C0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-3x1x1x56
+`});var B0,F0=r(()=>{B0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-3x1x1x56
 // Name: output
 // Inputs: ['MAIN', 'conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: output
@@ -603,7 +603,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.010478934, -0.008364784, -0.010246552, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var U,E0=r(()=>{h();b();M();m0();y0();b0();L0();V0();N0();S0();k0();U=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[d0,g0,h0,M0,w0,O0,T0];this.pipelines.push(new d({device:t,inputTextures:[e],shaderWGSL:o[0],name:"conv2d_tf"}));for(let _=1;_<o.length;_+=1)this.pipelines.push(new d({device:t,inputTextures:[this.pipelines[_-1].getOutputTexture()],shaderWGSL:o[_],name:`conv2d_${_}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new d({device:t,inputTextures:n,shaderWGSL:C0,name:"output"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var A0,I0=r(()=>{A0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x3
+`});var $,R0=r(()=>{b();V();O();N0();S0();C0();A0();G0();P0();z0();F0();$=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[O0,T0,E0,k0,U0,I0,D0];this.pipelines.push(new y({device:t,inputTextures:[e],shaderWGSL:_[0],name:"conv2d_tf"}));for(let o=1;o<_.length;o+=1)this.pipelines.push(new y({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:_[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new y({device:t,inputTextures:n,shaderWGSL:B0,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var $0,H0=r(()=>{$0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -636,7 +636,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.07697861, 0.41154122, 0.042374082, -0.087270625);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var P0,U0=r(()=>{P0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var K0,W0=r(()=>{K0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -686,7 +686,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.08458621, -0.023144595, -0.057707336, -0.081382714);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var z0,D0=r(()=>{z0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var X0,j0=r(()=>{X0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -736,7 +736,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0061747693, -0.029145364, -0.026801255, 0.027419873);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var G0,B0=r(()=>{G0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var Y0,q0=r(()=>{Y0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -786,7 +786,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022887055, 0.01521631, 0.17967467, -0.0131908795);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var R0,F0=r(()=>{R0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var Z0,J0=r(()=>{Z0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -836,7 +836,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.049844168, 0.02670437, 0.050967637, -0.10779561);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var $0,H0=r(()=>{$0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var Q0,e1=r(()=>{Q0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -886,7 +886,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.037546165, -0.015675364, 0.13989694, 0.027605768);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var K0,W0=r(()=>{K0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var t1,n1=r(()=>{t1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -936,7 +936,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.20554838, -0.10647836, -0.02824578, 0.08658529);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var X0,j0=r(()=>{X0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-3x1x1x56
+`});var _1,o1=r(()=>{_1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-3x1x1x56
 // Name: output
 // Inputs: ['MAIN', 'conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: output
@@ -1036,7 +1036,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0039074384, -0.0085585555, -0.0132283475, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var z,q0=r(()=>{h();b();M();I0();U0();D0();B0();F0();H0();W0();j0();z=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[A0,P0,z0,G0,R0,$0,K0];this.pipelines.push(new d({device:t,inputTextures:[e],shaderWGSL:o[0],name:"conv2d_tf"}));for(let _=1;_<o.length;_+=1)this.pipelines.push(new d({device:t,inputTextures:[this.pipelines[_-1].getOutputTexture()],shaderWGSL:o[_],name:`conv2d_${_}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new d({device:t,inputTextures:n,shaderWGSL:X0,name:"output"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var Y0,Z0=r(()=>{Y0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
+`});var H,x1=r(()=>{b();V();O();H0();W0();j0();q0();J0();e1();n1();o1();H=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[$0,K0,X0,Y0,Z0,Q0,t1];this.pipelines.push(new y({device:t,inputTextures:[e],shaderWGSL:_[0],name:"conv2d_tf"}));for(let o=1;o<_.length;o+=1)this.pipelines.push(new y({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:_[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new y({device:t,inputTextures:n,shaderWGSL:_1,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var i1,r1=r(()=>{i1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -1069,7 +1069,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.046043985, 0.055581126, -0.08791638, -0.13022089);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var J0,Q0=r(()=>{J0=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
+`});var l1,s1=r(()=>{l1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -1102,7 +1102,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0022791293, -0.024132347, -0.57621074, 0.028573977);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var e1,t1=r(()=>{e1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var u1,f1=r(()=>{u1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -1179,7 +1179,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.018166734, -0.11002478, -0.05554318, -0.0988193);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var n1,o1=r(()=>{n1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var a1,p1=r(()=>{a1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -1256,7 +1256,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022609137, -0.028548084, 0.024431901, 0.010504478);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var _1,x1=r(()=>{_1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var c1,v1=r(()=>{c1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -1333,7 +1333,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.022956269, 0.029688787, -0.070148066, -0.07163476);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var i1,r1=r(()=>{i1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var d1,m1=r(()=>{d1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -1410,7 +1410,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.103826486, 0.045373913, 0.11565896, -0.06568643);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var l1,u1=r(()=>{l1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var y1,g1=r(()=>{y1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -1487,7 +1487,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0001705175, -0.031081453, 0.010100773, -0.027214011);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var s1,f1=r(()=>{s1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var h1,M1=r(()=>{h1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -1564,7 +1564,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.012053958, -4.6962363e-05, 0.0020099226, -0.033494607);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var a1,p1=r(()=>{a1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var b1,L1=r(()=>{b1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -1641,7 +1641,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.034743138, 0.012946433, -0.082333155, 0.07721756);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var c1,v1=r(()=>{c1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var w1,V1=r(()=>{w1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -1718,7 +1718,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.08895955, -0.027667087, 0.20500831, 0.00037762933);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var d1,m1=r(()=>{d1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var O1,N1=r(()=>{O1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -1795,7 +1795,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.043347504, -0.20504741, -0.037821215, -0.014486937);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var g1,y1=r(()=>{g1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var T1,S1=r(()=>{T1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -1872,7 +1872,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.011865144, 0.11717201, -0.13823777, -0.059450272);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var h1,b1=r(()=>{h1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var E1,C1=r(()=>{E1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -1949,7 +1949,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.02981662, -0.26338395, -0.011632586, 0.15063232);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var M1,L1=r(()=>{M1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var k1,A1=r(()=>{k1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -2026,7 +2026,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.18765923, -0.07697714, 0.028134674, -0.060966115);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var w1,V1=r(()=>{w1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var U1,G1=r(()=>{U1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d7tf
 // Inputs: ['conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_7_tf
@@ -2103,7 +2103,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.19233678, 0.016725872, -0.008011114, -0.1977463);
   textureStore(conv2d_7_tf_tex, pixel.xy, result);
 }
-`});var O1,N1=r(()=>{O1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var I1,P1=r(()=>{I1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d7tf1
 // Inputs: ['conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_7_tf1
@@ -2180,7 +2180,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.26886886, 0.05874665, 0.10268232, 0.05833081);
   textureStore(conv2d_7_tf1_tex, pixel.xy, result);
 }
-`});var T1,S1=r(()=>{T1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-3x1x1x112
+`});var D1,z1=r(()=>{D1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-3x1x1x112
 // Name: output
 // Inputs: ['MAIN', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1', 'conv2d_7_tf', 'conv2d_7_tf1']
 // Output: output
@@ -2357,7 +2357,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.047567394, -0.02504617, -0.028163986, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var D,C1=r(()=>{h();b();M();Z0();Q0();t1();o1();x1();r1();u1();f1();p1();v1();m1();y1();b1();L1();V1();N1();S1();D=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[Y0,J0,e1,n1,_1,i1,l1,s1,a1,c1,d1,g1,h1,M1,w1,O1];this.pushPipeline(t,[e],o[0],"conv2d_tf"),this.pushPipeline(t,[e],o[1],"conv2d_tf_1");let n=[];for(let x=1;x<8;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,o[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,o[2*x+1],`conv2d_${x}_tf_1`);let _=[];this.fillOutputTextures(_,2,14),this.pipelines.push(new d({device:t,inputTextures:_,shaderWGSL:T1,name:"output"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var k1,E1=r(()=>{k1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x3
+`});var K,B1=r(()=>{b();V();O();r1();s1();f1();p1();v1();m1();g1();M1();L1();V1();N1();S1();C1();A1();G1();P1();z1();K=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[i1,l1,u1,a1,c1,d1,y1,h1,b1,w1,O1,T1,E1,k1,U1,I1];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<8;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);let o=[];this.fillOutputTextures(o,2,14),this.pipelines.push(new y({device:t,inputTextures:o,shaderWGSL:D1,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var F1,R1=r(()=>{F1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -2390,7 +2390,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.014463938, -0.0031906287, 0.007015422, -0.003888468);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var A1,I1=r(()=>{A1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var $1,H1=r(()=>{$1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -2440,7 +2440,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.032014452, -0.020821465, 0.0826416, -0.002838458);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var P1,U1=r(()=>{P1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var K1,W1=r(()=>{K1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -2490,7 +2490,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0766796, 0.08115133, -0.05703058, 0.14025708);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var z1,D1=r(()=>{z1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var X1,j1=r(()=>{X1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -2540,7 +2540,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.05101961, -0.060740646, -0.024465766, 0.058471628);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var G1,B1=r(()=>{G1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var Y1,q1=r(()=>{Y1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -2590,7 +2590,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0015292584, -0.043625206, -0.09429898, -0.06280405);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var R1,F1=r(()=>{R1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var Z1,J1=r(()=>{Z1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -2640,7 +2640,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.04400571, -0.04015565, 0.0140529545, 0.05474095);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var $1,H1=r(()=>{$1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var Q1,e2=r(()=>{Q1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -2690,7 +2690,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.02021373, 0.0014037411, 0.0012718709, 0.017278494);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var K1,W1=r(()=>{K1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x1x1x56
+`});var t2,n2=r(()=>{t2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x1x1x56
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: conv2d_last_tf
@@ -2790,7 +2790,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.016836504, 0.010161949, 0.021351453, 0.01278978);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var G,X1=r(()=>{h();b();C();M();E1();I1();U1();D1();B1();F1();H1();W1();G=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[k1,A1,P1,z1,G1,R1,$1,K1];this.pushPipeline(t,[e],o[0],"conv2d_tf");for(let _=1;_<o.length-1;_+=1)this.pushPipeline(t,[this.pipelines[_-1].getOutputTexture()],o[_],`conv2d_${_}_tf`);let n=[];this.fillOutputTextures(n,0,7),this.pushPipeline(t,n,o[o.length-1],"conv2d_last_tf"),n.length=0,n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),this.pipelines.push(new w({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var j1,q1=r(()=>{j1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
+`});var W,_2=r(()=>{b();V();I();O();R1();H1();W1();j1();q1();J1();e2();n2();W=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[F1,$1,K1,X1,Y1,Z1,Q1,t2];this.pushPipeline(t,[e],_[0],"conv2d_tf");for(let o=1;o<_.length-1;o+=1)this.pushPipeline(t,[this.pipelines[o-1].getOutputTexture()],_[o],`conv2d_${o}_tf`);let n=[];this.fillOutputTextures(n,0,7),this.pushPipeline(t,n,_[_.length-1],"conv2d_last_tf"),n.length=0,n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var o2,x2=r(()=>{o2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -2823,7 +2823,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0072128535, -0.05658625, 0.052939568, -0.1760861);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var Y1,Z1=r(()=>{Y1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
+`});var i2,r2=r(()=>{i2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -2856,7 +2856,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.007717166, -0.027800834, 0.0795002, 0.0053199283);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var J1,Q1=r(()=>{J1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var l2,s2=r(()=>{l2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -2933,7 +2933,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0216415, 0.09015036, -0.030761974, -0.26541537);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var e2,t2=r(()=>{e2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var u2,f2=r(()=>{u2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -3010,7 +3010,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.060742114, -0.037577342, 0.055704296, 0.03134311);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var n2,o2=r(()=>{n2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var a2,p2=r(()=>{a2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -3087,7 +3087,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.06427697, -0.00039365015, 0.011889719, 0.060232002);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var _2,x2=r(()=>{_2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var c2,v2=r(()=>{c2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -3164,7 +3164,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0063728676, -0.029053684, -0.052831043, 0.006475641);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var i2,r2=r(()=>{i2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var d2,m2=r(()=>{d2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -3241,7 +3241,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.056541316, 0.041788545, -0.036094554, -0.021763096);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var l2,u2=r(()=>{l2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var y2,g2=r(()=>{y2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -3318,7 +3318,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.07722432, -0.025165567, 0.034291282, -0.09902708);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var s2,f2=r(()=>{s2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var h2,M2=r(()=>{h2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -3395,7 +3395,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.04244928, -0.014280219, 0.017129054, -0.08807801);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var a2,p2=r(()=>{a2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var b2,L2=r(()=>{b2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -3472,7 +3472,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.14375664, -0.0056876075, 0.052177623, 0.07152566);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var c2,v2=r(()=>{c2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var w2,V2=r(()=>{w2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -3549,7 +3549,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.024455175, 0.01669877, -0.066231176, 0.036848705);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var d2,m2=r(()=>{d2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var O2,N2=r(()=>{O2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -3626,7 +3626,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.023832673, 0.03702965, -0.04749135, -0.10982549);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var g2,y2=r(()=>{g2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var T2,S2=r(()=>{T2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -3703,7 +3703,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.00590038, 0.03082865, 0.002111702, -0.03330112);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var h2,b2=r(()=>{h2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var E2,C2=r(()=>{E2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -3780,7 +3780,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.03573331, 0.032919675, 0.011109369, 0.008329268);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var M2,L2=r(()=>{M2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var k2,A2=r(()=>{k2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf
@@ -3957,7 +3957,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.10795144, -0.09953324, -0.055413827, -0.03875493);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var w2,V2=r(()=>{w2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var U2,G2=r(()=>{U2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf1
@@ -4134,7 +4134,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.06026231, 0.040204916, 0.037672628, 0.023496555);
   textureStore(conv2d_last_tf1_tex, pixel.xy, result);
 }
-`});var O2,N2=r(()=>{O2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var I2,P2=r(()=>{I2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf2
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf2
@@ -4311,7 +4311,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.069033325, 0.040207114, 0.027286075, 0.0065334598);
   textureStore(conv2d_last_tf2_tex, pixel.xy, result);
 }
-`});var B,T2=r(()=>{h();b();C();M();q1();Z1();Q1();t2();o2();x2();r2();u2();f2();p2();v2();m2();y2();b2();L2();V2();N2();B=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[j1,Y1,J1,e2,n2,_2,i2,l2,s2,a2,c2,d2,g2,h2,M2,w2,O2];this.pushPipeline(t,[e],o[0],"conv2d_tf"),this.pushPipeline(t,[e],o[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,o[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,o[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let _=o.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,o[_-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new w({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var S2,C2=r(()=>{S2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
+`});var X,D2=r(()=>{b();V();I();O();x2();r2();s2();f2();p2();v2();m2();g2();M2();L2();V2();N2();S2();C2();A2();G2();P2();X=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[o2,i2,l2,u2,a2,c2,d2,y2,h2,b2,w2,O2,T2,E2,k2,U2,I2];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=_.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,_[o-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var z2,B2=r(()=>{z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -4344,7 +4344,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.007907974, -0.035503313, 0.057224784, -0.19763541);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var k2,E2=r(()=>{k2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
+`});var F2,R2=r(()=>{F2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -4377,7 +4377,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.019286277, -0.033644073, 0.08196311, 0.0054393094);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var A2,I2=r(()=>{A2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var $2,H2=r(()=>{$2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -4454,7 +4454,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.044073943, 0.12072677, -0.0022342638, -0.24414532);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var P2,U2=r(()=>{P2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var K2,W2=r(()=>{K2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -4531,7 +4531,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.07235962, -0.019149294, 0.05072898, 0.03962245);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var z2,D2=r(()=>{z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var X2,j2=r(()=>{X2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -4608,7 +4608,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.079253934, 0.001511763, 0.100159355, 0.01585197);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var G2,B2=r(()=>{G2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var Y2,q2=r(()=>{Y2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -4685,7 +4685,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.019374544, -0.050425697, -0.005817216, -0.0059976326);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var R2,F2=r(()=>{R2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var Z2,J2=r(()=>{Z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -4762,7 +4762,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.052450567, 0.10404023, -0.059578225, 0.009724121);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var $2,H2=r(()=>{$2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var Q2,e4=r(()=>{Q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -4839,7 +4839,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022815697, 0.012251767, 0.045309987, -0.0879881);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var K2,W2=r(()=>{K2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var t4,n4=r(()=>{t4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -4916,7 +4916,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.08911729, -0.027969634, -0.010653148, -0.08001697);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var X2,j2=r(()=>{X2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var _4,o4=r(()=>{_4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -4993,7 +4993,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.04928105, -0.003357327, -0.03886671, 0.076106146);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var q2,Y2=r(()=>{q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var x4,i4=r(()=>{x4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -5070,7 +5070,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0095873345, 0.04959374, -0.15246227, 0.0044831373);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var Z2,J2=r(()=>{Z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var r4,l4=r(()=>{r4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -5147,7 +5147,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.001935585, 0.05018077, -0.0154469935, -0.034524206);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var Q2,e4=r(()=>{Q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var s4,u4=r(()=>{s4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -5224,7 +5224,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.036374483, 0.029420665, 0.04437756, -0.04474691);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var t4,n4=r(()=>{t4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var f4,a4=r(()=>{f4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -5301,7 +5301,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.010602045, 0.053976092, 0.008913503, 0.0011945717);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var o4,_4=r(()=>{o4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+`});var p4,c4=r(()=>{p4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf
@@ -5478,7 +5478,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.11952045, -0.10779418, -0.0626279, -0.042614873);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var x4,i4=r(()=>{x4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+`});var v4,d4=r(()=>{v4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf1
@@ -5655,7 +5655,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.05825913, 0.051491056, 0.038389463, 0.03321517);
   textureStore(conv2d_last_tf1_tex, pixel.xy, result);
 }
-`});var r4,l4=r(()=>{r4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+`});var m4,y4=r(()=>{m4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf2
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf2
@@ -5832,7 +5832,462 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.06614842, 0.045779686, 0.032838725, 0.017085627);
   textureStore(conv2d_last_tf2_tex, pixel.xy, result);
 }
-`});var R,u4=r(()=>{h();b();C();M();C2();E2();I2();U2();D2();B2();F2();H2();W2();j2();Y2();J2();e4();n4();_4();i4();l4();R=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let o=[S2,k2,A2,P2,z2,G2,R2,$2,K2,X2,q2,Z2,Q2,t4,o4,x4,r4];this.pushPipeline(t,[e],o[0],"conv2d_tf"),this.pushPipeline(t,[e],o[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,o[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,o[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let _=o.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,o[_-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new w({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new m({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await v(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,o,n){this.pipelines.push(new d({device:t,inputTextures:e,shaderWGSL:o,name:n}))}fillOutputTextures(t,e,o){for(let n=e;n<e+o;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var g=Object.freeze({auto:{title:"\u0410\u0432\u0442\u043E",scale:2,hint:"\u041D\u0430\u0447\u0438\u043D\u0430\u0435\u0442 \u0441 \xAB\u0411\u0430\u043B\u0430\u043D\u0441\u0430\xBB \u0438 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443, \u0435\u0441\u043B\u0438 GPU \u043D\u0435 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442."},art:{title:"ArtCNN",scale:2,hint:"ArtCNN C4F16 \xB7 \u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442 \u0442\u043E\u043D\u043A\u0438\u0435 \u043B\u0438\u043D\u0438\u0438 \u043F\u043E \u044F\u0440\u043A\u043E\u0441\u0442\u0438, \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044F \u0446\u0432\u0435\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u0438\u043A\u0430."},light:{title:"\u041B\u0451\u0433\u043A\u0438\u0439",scale:2,hint:"\u0427\u0451\u0442\u043A\u0438\u0435 \u043A\u0440\u0430\u044F \u0431\u0435\u0437 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438. \u041C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 GPU."},fast:{title:"\u0411\u044B\u0441\u0442\u0440\u044B\u0439",scale:2,hint:"Anime4K M \xB7 \u041E\u0434\u0438\u043D \u043F\u0440\u043E\u0445\u043E\u0434 \u043C\u043E\u0434\u0435\u043B\u0438 \u0434\u043B\u044F \u0447\u0438\u0441\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E."},anime:{title:"\u0411\u0430\u043B\u0430\u043D\u0441",scale:2,hint:"Anime4K M \xB7 \u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u043D\u0442\u0443\u0440\u043E\u0432 \u0438 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 \u0432\u0434\u0432\u043E\u0435."},hq:{title:"\u0414\u0435\u0442\u0430\u043B\u0438",scale:2,hint:"Anime4K VL \xB7 \u0414\u043B\u044F \u0442\u043E\u043D\u043A\u0438\u0445 \u043B\u0438\u043D\u0438\u0439. \u0412\u044B\u0441\u043E\u043A\u0430\u044F \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u043D\u0430 GPU."},clean:{title:"\u0411\u0435\u0437 \u0448\u0443\u043C\u0430",scale:2,hint:"Denoise VL \xB7 \u0421\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u0435\u0442 \u0448\u0443\u043C \u0441\u0436\u0430\u0442\u0438\u044F. \u041C\u043E\u0436\u0435\u0442 \u0441\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0442\u0435\u043A\u0441\u0442\u0443\u0440\u044B."},soft:{title:"\u041C\u044F\u0433\u043A\u0438\u0439",scale:1,hint:"Anime4K Soft \xB7 \u0421\u043C\u044F\u0433\u0447\u0430\u0435\u0442 \u043A\u043E\u043D\u0442\u0443\u0440\u044B \u0431\u0435\u0437 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u044F \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u044F."}}),y=Object.freeze({enabled:!1,mode:"anime",strength:100,compare:!1,comparison:"wipe",split:50,precision:"f32"});function W(t={}){(!t||typeof t!="object")&&(t={});let e=(o,n)=>Number.isFinite(Number(o))?Math.min(100,Math.max(0,Number(o))):n;return{enabled:typeof t.enabled=="boolean"?t.enabled:y.enabled,mode:t.mode==="sharp"?"soft":Object.hasOwn(g,t.mode)?t.mode:y.mode,strength:e(t.strength,y.strength),compare:typeof t.compare=="boolean"?t.compare:y.compare,comparison:t.comparison==="side"?"side":"wipe",split:e(t.split,y.split),precision:t.precision==="f16"?"f16":"f32"}}function X({hostname:t,topFrame:e,ancestors:o=[],referrer:n=""}){return t==="animelib.org"?!0:t!=="kodikplayer.com"&&!t.endsWith(".kodikplayer.com")||e?!1:[...o,n].some(_=>{try{return new URL(_).hostname==="animelib.org"}catch{return!1}})}function A(t,e,o,n){let _=g[o]?.scale??1,x=[t*_,e*_];if(!t||!e)throw new Error("VIDEO_NOT_READY");if(Math.max(...x)>n)throw new Error("RESOLUTION_LIMIT");return x}var j=`// MIT License
+`});var j,g4=r(()=>{b();V();I();O();B2();R2();H2();W2();j2();q2();J2();e4();n4();o4();i4();l4();u4();a4();c4();d4();y4();j=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[z2,F2,$2,K2,X2,Y2,Z2,Q2,t4,_4,x4,r4,s4,f4,p4,v4,m4];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=_.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,_[o-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var g=Object.freeze({auto:{title:"\u041F\u043E\u0434\u043E\u0431\u0440\u0430\u0442\u044C \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438",hint:"\u0421\u043D\u0438\u0437\u0438\u0442 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443, \u0435\u0441\u043B\u0438 \u043A\u0430\u0434\u0440\u044B \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u044E\u0442\u0441\u044F",scale:2,engine:"\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0432\u044B\u0431\u043E\u0440"},fast:{title:"\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0440\u0438\u0441\u0443\u043D\u043E\u043A",hint:"\u0414\u043B\u044F \u0447\u0451\u0442\u043A\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E \u0431\u0435\u0437 \u0448\u0443\u043C\u0430",scale:2,engine:"Anime4K CNNx2M",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},anime:{title:"\u0421\u0434\u0435\u043B\u0430\u0442\u044C \u043B\u0438\u043D\u0438\u0438 \u0447\u0451\u0442\u0447\u0435",hint:"\u041F\u043E\u0434\u0447\u0435\u0440\u043A\u043D\u0451\u0442 \u0440\u0430\u0437\u043C\u044B\u0442\u044B\u0435 \u043A\u043E\u043D\u0442\u0443\u0440\u044B",scale:2,engine:"Anime4K CNNM + CNNx2M",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},cu:{title:"\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C \u0448\u0443\u043C",hint:"\u0421\u0433\u043B\u0430\u0434\u0438\u0442 \u0437\u0435\u0440\u043D\u043E \u0438 \u0432\u044B\u0434\u0435\u043B\u0438\u0442 \u043A\u0440\u0430\u044F",scale:2,engine:"CuNNy-fast-DS",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},light:{title:"\u0421\u043D\u0438\u0437\u0438\u0442\u044C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443",hint:"\u0415\u0441\u043B\u0438 \u0432\u0438\u0434\u0435\u043E \u0438\u0434\u0451\u0442 \u0440\u044B\u0432\u043A\u0430\u043C\u0438",scale:2,engine:"\u041A\u0443\u0431\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0444\u0438\u043B\u044C\u0442\u0440",cost:"\u043D\u0438\u0437\u043A\u0430\u044F"},art:{title:"\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u0442\u043E\u043D\u043A\u0438\u0435 \u043B\u0438\u043D\u0438\u0438",hint:"\u0414\u043B\u044F \u043C\u0435\u043B\u043A\u0438\u0445 \u0434\u0435\u0442\u0430\u043B\u0435\u0439 \u0432 480p \u0438 720p",scale:2,engine:"ArtCNN C4F16",cost:"\u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},clean:{title:"\u0421\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0441\u043B\u0435\u0434\u044B \u0441\u0436\u0430\u0442\u0438\u044F",hint:"\u0415\u0441\u043B\u0438 \u0432\u0438\u0434\u043D\u044B \u043A\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u043A\u0438",scale:2,engine:"Anime4K DenoiseCNNx2VL",cost:"\u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},hq:{title:"\u0423\u0441\u0438\u043B\u0438\u0442\u044C \u043C\u0435\u043B\u043A\u0438\u0435 \u0434\u0435\u0442\u0430\u043B\u0438",hint:"\u0414\u043B\u044F \u043C\u043E\u0449\u043D\u044B\u0445 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442",scale:2,engine:"Anime4K CNNVL + CNNx2VL",cost:"\u043E\u0447\u0435\u043D\u044C \u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},soft:{title:"\u0421\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0440\u0435\u0437\u043A\u0438\u0435 \u043A\u0440\u0430\u044F",hint:"\u041E\u0441\u0442\u0430\u0432\u0438\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u0430\u0434\u0440\u0430",scale:1,engine:"Anime4K CNNSoftM",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F",extra:!0}});function S(t,e,_){return t*e>=3840*2160?"original":!_||t*e>1920*1080||t>2730?"light":"cu"}var M=Object.freeze({enabled:!1,mode:"auto",strength:100,compare:!1,comparison:"wipe",split:50,precision:"f32"});function J(t={}){(!t||typeof t!="object")&&(t={});let e=(_,n)=>Number.isFinite(Number(_))?Math.min(100,Math.max(0,Number(_))):n;return{enabled:typeof t.enabled=="boolean"?t.enabled:M.enabled,mode:t.mode==="sharp"?"soft":Object.hasOwn(g,t.mode)?t.mode:M.mode,strength:e(t.strength,M.strength),compare:typeof t.compare=="boolean"?t.compare:M.compare,comparison:t.comparison==="side"?"side":"wipe",split:e(t.split,M.split),precision:t.precision==="f16"?"f16":"f32"}}function Q({hostname:t,topFrame:e,ancestors:_=[],referrer:n=""}){return t==="animelib.org"?!0:t!=="kodikplayer.com"&&!t.endsWith(".kodikplayer.com")||e?!1:[..._,n].some(o=>{try{return new URL(o).hostname==="animelib.org"}catch{return!1}})}function B(t,e,_,n){let o=g[_]?.scale??1,x=[t*o,e*o];if(!t||!e)throw new Error("VIDEO_NOT_READY");if(Math.max(...x)>n)throw new Error("RESOLUTION_LIMIT");return x}var e0=`// CuNNy fast DS
+// Copyright (c) 2024 funnyplanter
+
+// This program is free software; you can redistribute it and/or
+// modify it under the terms of the GNU Lesser General Public
+// License as published by the Free Software Foundation; either
+// version 3.0 of the License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public
+// License along with this program.  If not, see <https://www.gnu.org/licenses/>.
+/* ------------------------------------------------------------------- */
+
+
+//!DESC CuNNy-fast-DS-in
+//!HOOK LUMA
+//!COMPUTE 24 8 8 8
+//!BIND LUMA
+//!SAVE in
+//!WIDTH LUMA.w 3 *
+//!HEIGHT LUMA.h
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+#define l0(x, y) F((LUMA_mul * texelFetch(LUMA_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(1, 1) + ivec2(0, 0), 0)).r)
+shared F G[1][10][10];
+void hook() {
+	ivec2 xy = ivec2(gl_LocalInvocationID.xy);
+	ivec2 pos = ivec2(gl_WorkGroupID.xy) * ivec2(8, 8) + xy;
+	ivec2 opos = pos * ivec2(3, 1);
+	ivec2 sz = ivec2(LUMA_size) - ivec2(1);
+	for (int y = 0; y < 10; y += 8) {
+		int ay = xy.y + y;
+		if (ay >= 10) break;
+		for (int x = 0; x < 10; x += 8) {
+			int ax = xy.x + x;
+			if (ax >= 10) break;
+			G[0][ay][ax] = l0(x - 1, y - 1);
+		}
+	}
+	barrier();
+	F s0_0_0, s0_0_1, s0_0_2, s0_1_0, s0_1_1, s0_1_2, s0_2_0, s0_2_1, s0_2_2;
+	V4 r0, r1, r2;
+	r0 = V4(0.0); r1 = V4(0.0); r2 = V4(0.0);
+	s0_0_0 = G[0][xy.y+0][xy.x+0]; s0_0_1 = G[0][xy.y+0][xy.x+1];
+	s0_0_2 = G[0][xy.y+0][xy.x+2]; s0_1_0 = G[0][xy.y+1][xy.x+0];
+	s0_1_1 = G[0][xy.y+1][xy.x+1]; s0_1_2 = G[0][xy.y+1][xy.x+2];
+	s0_2_0 = G[0][xy.y+2][xy.x+0]; s0_2_1 = G[0][xy.y+2][xy.x+1];
+	s0_2_2 = G[0][xy.y+2][xy.x+2];
+	r0 += V4(4.041e-02, 9.762e-02, 2.171e-02, 8.674e-02) * s0_0_0;
+	r1 += V4(1.336e-02, -5.773e-02, -9.529e-02, 7.143e-02) * s0_0_0;
+	r2 += V4(8.325e-02, 1.928e-02, -9.564e-02, -5.571e-01) * s0_0_0;
+	r0 += V4(-6.575e-02, -1.562e-02, 1.012e+00, 3.738e-01) * s0_0_1;
+	r1 += V4(-5.832e-02, 3.951e-01, -2.196e-01, -8.078e-02) * s0_0_1;
+	r2 += V4(2.241e-01, 1.606e-01, 2.095e-01, -1.899e-01) * s0_0_1;
+	r0 += V4(2.574e-02, -8.587e-02, 5.164e-02, -7.524e-02) * s0_0_2;
+	r1 += V4(9.939e-01, 5.512e-01, 5.513e-03, 8.552e-04) * s0_0_2;
+	r2 += V4(-3.983e-02, -2.604e-01, -1.028e-01, 1.299e-01) * s0_0_2;
+	r0 += V4(9.906e-01, 3.528e-02, -6.959e-02, 2.416e-01) * s0_1_0;
+	r1 += V4(-2.832e-02, 1.157e-01, -2.183e-01, -8.136e-02) * s0_1_0;
+	r2 += V4(3.729e-01, -4.742e-03, -6.080e-02, 2.169e-01) * s0_1_0;
+	r0 += V4(-9.435e-01, 8.926e-01, -8.849e-01, 4.545e-03) * s0_1_1;
+	r1 += V4(-7.676e-01, -9.239e-01, 7.246e-01, -9.115e-01) * s0_1_1;
+	r2 += V4(-1.050e-01, 7.291e-01, 7.910e-01, 8.643e-01) * s0_1_1;
+	r0 += V4(-4.442e-02, -2.619e-02, -1.304e-01, -3.640e-01) * s0_1_2;
+	r1 += V4(-1.055e-01, -6.269e-01, 1.415e-02, 3.846e-02) * s0_1_2;
+	r2 += V4(4.092e-02, -6.295e-01, -1.182e-01, -1.678e-01) * s0_1_2;
+	r0 += V4(-3.576e-02, -9.187e-01, 5.371e-02, -1.712e-01) * s0_2_0;
+	r1 += V4(-1.685e-03, 5.898e-02, 5.844e-03, 8.580e-03) * s0_2_0;
+	r2 += V4(1.522e-02, -5.661e-02, -2.173e-01, 1.233e-01) * s0_2_0;
+	r0 += V4(2.638e-02, -9.028e-02, -1.191e-01, -5.175e-02) * s0_2_1;
+	r1 += V4(-3.072e-02, 3.127e-01, -6.369e-02, 9.259e-02) * s0_2_1;
+	r2 += V4(-5.195e-02, 7.929e-02, -2.329e-01, -7.104e-02) * s0_2_1;
+	r0 += V4(9.126e-03, 1.058e-01, 6.688e-02, 2.216e-02) * s0_2_2;
+	r1 += V4(1.929e-03, 1.770e-01, 2.155e-02, 8.600e-01) * s0_2_2;
+	r2 += V4(2.261e-02, -2.613e-02, -1.607e-02, -3.508e-01) * s0_2_2;
+	r0 += V4(-3.838e-03, -7.199e-04, -1.880e-03, 1.684e-02);
+	r0 = max(r0, V4(0.0));
+	imageStore(out_image, opos + ivec2(0, 0), vec4(r0));
+	r1 += V4(3.019e-03, 1.704e-02, 1.492e-02, -4.056e-03);
+	r1 = max(r1, V4(0.0));
+	imageStore(out_image, opos + ivec2(1, 0), vec4(r1));
+	r2 += V4(4.259e-04, 1.454e-02, 1.021e-02, -2.542e-03);
+	r2 = max(r2, V4(0.0));
+	imageStore(out_image, opos + ivec2(2, 0), vec4(r2));
+}
+
+//!DESC CuNNy-fast-DS-conv1
+//!HOOK LUMA
+//!COMPUTE 24 8 8 8
+//!BIND in
+//!BIND LUMA
+//!SAVE conv1
+//!WIDTH LUMA.w 3 *
+//!HEIGHT LUMA.h
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+#define l0(x, y) V4((in_mul * texelFetch(in_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(3, 1) + ivec2(0, 0), 0)))
+#define l1(x, y) V4((in_mul * texelFetch(in_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(3, 1) + ivec2(1, 0), 0)))
+#define l2(x, y) V4((in_mul * texelFetch(in_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(3, 1) + ivec2(2, 0), 0)))
+shared V4 G[3][10][10];
+void hook() {
+	ivec2 xy = ivec2(gl_LocalInvocationID.xy);
+	ivec2 pos = ivec2(gl_WorkGroupID.xy) * ivec2(8, 8) + xy;
+	ivec2 opos = pos * ivec2(3, 1);
+	ivec2 sz = ivec2(LUMA_size) - ivec2(1);
+	for (int y = 0; y < 10; y += 8) {
+		int ay = xy.y + y;
+		if (ay >= 10) break;
+		for (int x = 0; x < 10; x += 8) {
+			int ax = xy.x + x;
+			if (ax >= 10) break;
+			G[0][ay][ax] = l0(x - 1, y - 1);
+			G[1][ay][ax] = l1(x - 1, y - 1);
+			G[2][ay][ax] = l2(x - 1, y - 1);
+		}
+	}
+	barrier();
+	V4 s0_0_0, s0_0_1, s0_0_2, s0_1_0, s0_1_1, s0_1_2, s0_2_0, s0_2_1, s0_2_2, s1_0_0, s1_0_1, s1_0_2, s1_1_0, s1_1_1, s1_1_2, s1_2_0, s1_2_1, s1_2_2;
+	V4 r0, r1, r2;
+	r0 = V4(0.0); r1 = V4(0.0); r2 = V4(0.0);
+	s0_0_0 = G[0][xy.y+0][xy.x+0]; s0_0_1 = G[0][xy.y+0][xy.x+1];
+	s0_0_2 = G[0][xy.y+0][xy.x+2]; s0_1_0 = G[0][xy.y+1][xy.x+0];
+	s0_1_1 = G[0][xy.y+1][xy.x+1]; s0_1_2 = G[0][xy.y+1][xy.x+2];
+	s0_2_0 = G[0][xy.y+2][xy.x+0]; s0_2_1 = G[0][xy.y+2][xy.x+1];
+	s0_2_2 = G[0][xy.y+2][xy.x+2]; s1_0_0 = G[1][xy.y+0][xy.x+0];
+	s1_0_1 = G[1][xy.y+0][xy.x+1]; s1_0_2 = G[1][xy.y+0][xy.x+2];
+	s1_1_0 = G[1][xy.y+1][xy.x+0]; s1_1_1 = G[1][xy.y+1][xy.x+1];
+	s1_1_2 = G[1][xy.y+1][xy.x+2]; s1_2_0 = G[1][xy.y+2][xy.x+0];
+	s1_2_1 = G[1][xy.y+2][xy.x+1]; s1_2_2 = G[1][xy.y+2][xy.x+2];
+	r0 += M4(-5.793e-02, 1.437e-01, -5.624e-02, -2.114e-01, 1.239e-02, -7.931e-02, 3.517e-01, -7.483e-02, -7.817e-02, 8.176e-02, 1.107e-01, -1.419e-01, 1.799e-01, -1.982e-02, -3.271e-01, 3.269e-01) * s0_0_0;
+	r1 += M4(-2.583e-01, 1.209e-01, 2.470e-01, 4.268e-01, 9.781e-02, -1.306e-01, 7.007e-02, -1.492e-01, -6.958e-02, 1.060e-01, 1.642e-01, 3.573e-01, 1.628e-02, 5.359e-02, -7.962e-02, -2.816e-02) * s0_0_0;
+	r2 += M4(-6.912e-02, -3.226e-01, 1.221e-01, -2.013e-02, 1.068e-01, -4.246e-01, -2.715e-02, -1.831e-01, -3.174e-01, -3.733e-01, 1.941e-01, -6.484e-02, 7.920e-01, 1.910e-01, -2.347e-01, -3.281e-02) * s0_0_0;
+	r0 += M4(-9.144e-01, -2.551e-01, 8.270e-01, -2.224e-01, -5.791e-01, 6.883e-02, 4.215e-01, 2.881e-01, -3.261e-01, -1.897e-01, -1.381e-01, 1.788e-02, -2.375e-01, 1.929e-01, -7.566e-01, 1.873e-02) * s0_0_1;
+	r1 += M4(-6.167e-01, 8.290e-03, -1.164e+00, 5.918e-01, -7.962e-02, -6.844e-01, -2.755e-01, -1.369e-01, -2.666e-01, -1.141e-01, -7.363e-01, 1.719e-01, 2.205e-01, -5.678e-02, -2.590e-01, -1.307e-01) * s0_0_1;
+	r2 += M4(-1.740e-02, -4.053e-01, 6.158e-01, -1.900e-01, 2.660e-02, -6.230e-01, -2.625e-01, -5.552e-01, -1.060e-01, 4.696e-02, 5.771e-02, 7.125e-02, 1.742e-01, -7.998e-02, -5.895e-01, 9.429e-02) * s0_0_1;
+	r0 += M4(-7.630e-01, -2.434e-01, -7.545e-02, 3.426e-01, -7.594e-01, -6.681e-02, 4.800e-01, 3.129e-01, -3.156e-01, -2.881e-01, -5.194e-01, -1.130e-01, 3.195e-01, -1.436e-02, 1.365e-01, -8.451e-02) * s0_0_2;
+	r1 += M4(-7.848e-02, -2.095e-01, -8.613e-01, 2.246e-01, 1.924e-01, -6.884e-01, 8.730e-01, 2.739e-01, -1.938e-01, -5.877e-02, 1.743e-01, 1.052e-01, 1.864e-01, 1.143e-01, 5.163e-01, -1.273e-01) * s0_0_2;
+	r2 += M4(8.928e-01, -8.917e-03, 7.071e-03, -2.401e-02, 7.466e-01, -2.662e-01, 8.652e-01, -3.864e-01, -1.192e-01, 5.422e-02, 9.368e-03, 2.023e-01, -4.098e-01, 3.408e-01, 1.175e-01, -5.626e-02) * s0_0_2;
+	r0 += M4(-1.674e-01, 4.093e-01, -3.985e-01, -3.958e-02, -7.056e-02, 2.259e-02, 3.918e-01, 1.772e-01, -2.949e-02, -7.605e-02, -3.259e-01, -3.547e-01, 7.530e-01, -7.234e-02, -2.794e-01, 5.098e-01) * s0_1_0;
+	r1 += M4(1.472e-02, 2.133e-01, 9.279e-02, 2.587e-01, 4.651e-02, 9.096e-02, 2.007e-01, 1.085e-01, 7.451e-02, 3.506e-01, 7.350e-01, 7.936e-01, -2.760e-01, 7.826e-02, 5.889e-01, -3.818e-01) * s0_1_0;
+	r2 += M4(-7.395e-02, 4.412e-01, -2.676e-01, 1.914e-01, 1.044e-01, -3.040e-01, -6.418e-02, -1.664e-01, -9.579e-01, -9.482e-02, -3.173e-01, 4.307e-02, -2.677e-01, 1.257e-01, 1.356e-01, 1.795e-01) * s0_1_0;
+	r0 += M4(-5.566e-01, 3.013e-01, -7.747e-02, 6.084e-02, -5.854e-01, 2.211e-02, 8.184e-01, -4.767e-02, -7.793e-01, -2.308e-01, 4.798e-01, 2.201e-01, -4.292e-01, 4.666e-01, 7.555e-01, -3.262e-02) * s0_1_1;
+	r1 += M4(-3.184e-01, -5.334e-01, 5.407e-01, 1.924e+00, -2.295e-01, 3.370e-01, 3.039e-01, 2.573e-01, 1.546e-01, -5.643e-01, -5.847e-01, -2.725e-01, -2.209e-01, -8.191e-02, -8.451e-01, 1.276e-01) * s0_1_1;
+	r2 += M4(-5.870e-01, -1.328e-01, -2.546e+00, -1.731e-02, -8.496e-01, -3.189e-01, -8.829e-01, -3.296e-02, -1.137e+00, -2.618e-02, 1.456e-01, 4.182e-01, 7.027e-02, -8.150e-02, -1.020e-02, 1.740e-01) * s0_1_1;
+	r0 += M4(4.578e-01, -1.277e+00, 1.108e+00, 3.026e-01, -1.135e-01, -4.822e-02, 4.722e-01, 6.707e-01, -8.709e-03, -1.130e+00, -8.226e-02, 3.917e-02, -1.173e-02, 4.348e-01, -8.259e-02, 2.105e-01) * s0_1_2;
+	r1 += M4(5.430e-01, -7.593e-02, -6.530e-01, -5.584e-02, 1.446e-01, -2.666e-01, 4.734e-01, -5.937e-01, 1.247e-01, -3.194e-01, -2.187e-01, 9.619e-02, 1.156e-01, 5.714e-02, 7.781e-01, -3.513e-01) * s0_1_2;
+	r2 += M4(-3.953e-01, -5.922e-02, -2.658e-01, 3.595e-01, -3.741e-02, -2.881e-01, 4.929e-02, -6.991e-02, 4.054e-01, -1.745e-01, -1.172e-01, 1.048e-01, -2.291e-01, 1.794e-01, -1.096e-01, -9.698e-02) * s0_1_2;
+	r0 += M4(-4.563e-02, 1.857e-01, -1.357e-01, -8.791e-02, 5.900e-02, 9.665e-02, 3.228e-02, -6.163e-02, 7.805e-02, 1.282e-01, -2.803e-01, -4.851e-01, 1.249e-01, -2.914e-01, 1.291e-01, 3.360e-01) * s0_2_0;
+	r1 += M4(-8.223e-02, 9.590e-02, -6.355e-02, -7.048e-01, -4.231e-02, 5.209e-02, 3.164e-02, -1.577e-01, 1.105e-01, 2.338e-01, 2.528e-01, -4.056e+00, 2.703e-02, -1.890e-01, -4.970e-01, 5.371e-01) * s0_2_0;
+	r2 += M4(1.362e-01, 2.915e-01, 2.494e-01, 2.440e-01, 2.478e-01, -6.189e-02, -2.056e-01, -2.928e-02, 4.298e-02, 3.366e-01, -1.155e+00, 1.861e-01, -5.776e-01, 2.144e-01, 3.928e-01, 6.699e-02) * s0_2_0;
+	r0 += M4(4.797e-01, 2.636e-01, -4.968e-01, -6.360e-01, 1.711e-02, 2.865e-01, 2.516e-02, -1.186e-01, 3.340e-01, -5.334e-02, -1.058e-01, -5.955e-03, -3.566e-01, -4.718e-01, -2.370e-01, 2.941e-02) * s0_2_1;
+	r1 += M4(2.275e-01, 2.419e-01, -1.898e-01, -2.961e+00, -5.514e-02, 9.337e-02, 1.427e-01, -5.465e-01, -1.236e-01, -1.748e-01, 2.343e-01, -9.444e-01, -3.799e-01, 7.420e-02, -4.695e-02, 1.690e-01) * s0_2_1;
+	r2 += M4(7.827e-02, -1.106e-01, -1.081e+00, 1.246e-01, 5.839e-02, -8.716e-02, -2.274e-01, 1.062e-01, -2.935e-01, -3.069e-02, -1.647e+00, 6.223e-02, 4.003e-01, 2.450e-01, 9.356e-01, 4.308e-01) * s0_2_1;
+	r0 += M4(3.564e-01, 1.714e-01, -4.104e-01, -5.176e-01, 1.440e-01, 1.086e-01, 9.368e-02, -5.797e-02, 2.159e-01, -5.217e-01, 4.804e-01, 5.459e-02, -4.991e-01, 7.177e-01, -3.506e-01, -3.810e-01) * s0_2_2;
+	r1 += M4(1.890e-01, 1.471e-02, -3.548e-03, -4.460e-01, 6.173e-02, 8.861e-02, 5.269e-02, -3.833e-01, 1.899e-01, -5.723e-02, -1.799e-02, -2.577e-01, -2.382e-01, 2.489e-01, 6.565e-01, -5.140e-02) * s0_2_2;
+	r2 += M4(5.460e-01, -3.154e-01, 1.737e-01, -1.760e-01, 8.758e-02, -2.084e-01, -1.411e-01, -1.656e-01, 5.137e-01, -1.637e-01, 8.533e-02, -2.110e-01, -3.249e-01, 3.228e-01, 1.539e-01, 3.799e-03) * s0_2_2;
+	r0 += M4(2.378e-02, 2.124e-01, 3.130e-01, -4.807e-02, 2.543e-01, -4.206e-01, 2.016e-01, 1.635e-03, 1.302e-01, -1.142e-01, 2.047e-01, 1.261e-01, -5.733e-01, 2.441e-01, 4.393e-02, -1.892e-01) * s1_0_0;
+	r1 += M4(2.352e-02, 2.913e-02, -1.353e-02, -1.572e-01, 4.252e-01, 1.216e-02, 4.087e-01, -1.500e-01, 2.951e-01, 8.932e-02, 5.264e-02, -5.840e-01, -6.322e-02, -5.531e-02, -8.932e-02, 3.185e-01) * s1_0_0;
+	r2 += M4(-4.753e-02, -3.840e-01, -1.124e-01, -2.123e-01, 2.920e-01, 9.506e-02, -2.545e-02, -1.509e-01, -1.153e-01, 2.633e-01, -1.646e-01, -1.948e-01, -1.130e+00, 1.617e-01, 1.858e-01, 1.548e-01) * s1_0_0;
+	r0 += M4(-1.962e-01, 2.520e-02, 4.568e-02, 6.318e-02, 3.145e-01, 1.768e-01, 8.268e-01, -9.957e-03, 4.391e-01, 3.093e-01, -6.162e-01, -9.576e-02, 7.885e-02, -3.447e-01, -2.338e-01, 1.420e-01) * s1_0_1;
+	r1 += M4(1.518e-01, -1.861e-01, -6.892e-01, -1.664e-01, 5.594e-02, 2.422e-01, 5.440e-01, 1.958e-01, 4.709e-01, 1.364e-01, -4.880e-01, -1.723e-01, 4.833e-01, 6.902e-02, -9.097e-01, 1.864e-01) * s1_0_1;
+	r2 += M4(1.973e-01, -1.969e-01, -1.138e-01, -2.397e-01, 4.193e-02, 5.100e-02, 3.971e-01, -7.230e-02, 3.895e-01, -3.506e-01, 1.234e-02, 7.940e-02, -2.719e-01, 2.725e-01, -2.123e-02, -1.089e-01) * s1_0_1;
+	r0 += M4(-6.806e-02, -1.297e-01, -3.324e-02, 5.789e-02, 1.678e-01, 2.352e-01, 1.997e-01, 1.184e-01, 5.532e-02, -1.400e-01, 5.981e-01, 2.959e-02, 1.442e-01, -1.647e-01, -1.489e-01, -2.528e-01) * s1_0_2;
+	r1 += M4(-9.201e-02, -5.301e-02, 1.695e-01, 7.608e-04, 9.493e-02, 6.846e-02, -2.957e-01, 1.784e-01, -1.367e-01, 1.587e-01, -3.724e-01, -2.046e-01, 5.560e-02, 7.893e-02, -2.444e-01, 6.585e-02) * s1_0_2;
+	r2 += M4(1.111e-01, 4.233e-02, 1.312e-01, -1.045e-03, -6.397e-02, -8.755e-02, -8.858e-02, -1.255e-02, 5.189e-01, -1.851e-01, -5.811e-02, -9.851e-02, 3.475e-03, 8.345e-02, 8.423e-02, 1.555e-01) * s1_0_2;
+	r0 += M4(-2.498e-01, -2.431e-01, -3.027e-02, -3.847e-01, -2.584e-02, 7.390e-02, 2.629e-01, -9.515e-03, -3.316e-02, -6.325e-01, 4.346e-01, 1.090e-02, -2.154e-01, 7.739e-02, -1.760e-01, -6.918e-02) * s1_1_0;
+	r1 += M4(5.470e-02, 9.903e-01, 5.697e-01, 5.208e-01, -2.850e-02, -6.852e-02, 1.629e-01, -5.823e-01, -2.673e-01, -5.983e-02, -5.295e-01, -8.711e-01, -8.140e-02, 8.176e-01, 4.590e-02, -5.916e-01) * s1_1_0;
+	r2 += M4(-5.561e-01, 6.840e-01, -1.260e-01, 1.762e-01, 4.394e-01, -5.004e-01, 1.015e+00, -3.291e-01, -4.471e-02, -1.025e+00, -8.195e-02, -4.353e-01, -6.169e-01, 2.239e-01, -5.421e-01, 1.812e-01) * s1_1_0;
+	r0 += M4(7.757e-01, 2.465e-01, -4.435e-01, -1.458e-01, 1.774e-01, 3.860e-01, -2.528e-01, -4.051e-01, -2.937e-01, 3.373e-02, -3.759e-01, -6.443e-01, 1.617e-01, -5.429e-01, -1.685e-01, 5.996e-01) * s1_1_1;
+	r1 += M4(3.541e-01, 4.807e-01, -9.086e-01, -3.684e-01, -2.231e-02, 2.368e-01, -5.329e-02, 1.900e-01, -3.223e-01, 1.035e-02, -6.130e-01, -3.550e-01, 5.308e-02, -5.571e-01, -3.878e-01, -7.013e-01) * s1_1_1;
+	r2 += M4(-1.412e+00, -2.662e-02, -6.195e-01, 1.746e-01, 1.589e-01, -1.901e-01, 6.597e-02, -1.999e-01, -6.467e-01, 9.629e-01, 1.666e-01, -2.466e-01, -9.949e-01, 2.130e-01, -3.163e-01, -1.284e-01) * s1_1_1;
+	r0 += M4(-8.678e-02, 4.703e-02, 1.371e-01, 5.427e-02, 1.150e-01, 3.510e-01, -5.269e-02, 1.063e-01, -8.140e-02, 9.568e-01, -4.882e-01, 5.090e-02, -4.781e-02, -5.384e-02, -1.541e-02, 1.773e-02) * s1_1_2;
+	r1 += M4(3.369e-03, -3.054e-02, 2.146e-01, 1.174e-01, -3.636e-02, -2.807e-02, -7.365e-02, 9.401e-02, -1.509e-01, -9.430e-02, 5.688e-01, -4.158e-03, 1.587e-02, 5.550e-02, -1.556e-01, 9.531e-03) * s1_1_2;
+	r2 += M4(-2.858e-03, -9.425e-02, 4.138e-02, -2.776e-02, -9.450e-02, -3.554e-02, 4.024e-02, -1.226e-01, -1.645e-01, 3.307e-01, -2.328e-02, 1.403e-01, 7.816e-02, 1.411e-01, 9.530e-03, 1.139e-01) * s1_1_2;
+	r0 += M4(3.823e-01, -1.168e-01, -4.570e-01, -8.056e-01, -9.290e-02, -5.203e-02, 6.189e-02, 2.869e-01, 3.388e-01, 1.642e-01, 7.824e-03, 9.350e-02, 3.466e-02, 9.631e-02, -9.206e-02, -1.763e-01) * s1_2_0;
+	r1 += M4(1.128e-02, -1.548e-01, -2.194e-01, 1.602e-01, 5.895e-02, 1.636e-01, -3.469e-03, -8.158e-01, 2.783e-01, -3.604e-01, 4.092e-01, 7.297e-01, -4.442e-02, -6.679e-02, -6.041e-03, -4.674e-01) * s1_2_0;
+	r2 += M4(6.855e-01, 7.765e-02, 1.136e+00, -6.864e-02, -1.267e-01, -2.226e-01, 3.038e-02, -2.462e-01, 5.214e-02, -4.178e-01, -3.895e-01, -3.076e-01, -1.851e-02, 4.209e-02, -2.338e-01, 1.019e-01) * s1_2_0;
+	r0 += M4(3.338e-01, -3.785e-01, -4.971e-01, -8.008e-02, 1.730e-01, -1.629e-02, -1.244e-01, 1.049e-01, 1.043e-01, 7.607e-03, 2.371e-01, 8.368e-01, -3.654e-02, 2.404e-02, -5.377e-02, -1.787e-01) * s1_2_1;
+	r1 += M4(-3.069e-01, 3.120e-01, -7.055e-01, -2.520e-01, 2.459e-01, -8.016e-02, 4.696e-01, 1.252e+00, -1.844e-01, -4.125e-01, 6.832e-02, -1.945e-01, -1.060e-01, -7.293e-02, -1.543e-01, -1.193e+00) * s1_2_1;
+	r2 += M4(1.317e-01, 6.183e-02, -2.024e-02, 1.682e-01, -2.379e-01, -1.816e-03, 5.784e-01, 2.426e-01, 5.501e-02, 4.575e-02, -1.247e+00, 4.247e-01, 1.704e-01, 1.446e-01, -4.304e-03, 1.257e-01) * s1_2_1;
+	r0 += M4(-4.706e-02, 3.722e-02, 1.999e-01, 2.293e-02, 1.320e-02, 1.012e-01, 2.134e-01, 1.492e-01, 6.509e-02, 4.139e-01, -1.032e-01, 2.077e-02, -2.200e-02, -2.226e-02, -7.304e-02, 2.169e-02) * s1_2_2;
+	r1 += M4(5.361e-03, 1.031e-01, 9.544e-02, -4.414e-02, 7.660e-02, 4.277e-03, -2.581e-02, 8.032e-02, 7.214e-02, 2.529e-01, 7.067e-01, 9.443e-01, 4.328e-03, -3.902e-02, 1.072e-01, -2.231e-01) * s1_2_2;
+	r2 += M4(-1.065e-01, -5.097e-02, 1.159e-01, -6.687e-02, -3.538e-02, 3.894e-02, -2.348e-01, 1.061e-01, 2.981e-01, 2.499e-01, 8.512e-01, 1.809e-01, 5.180e-02, 8.078e-02, 9.586e-02, 5.377e-03) * s1_2_2;
+	s0_0_0 = G[2][xy.y+0][xy.x+0]; s0_0_1 = G[2][xy.y+0][xy.x+1];
+	s0_0_2 = G[2][xy.y+0][xy.x+2]; s0_1_0 = G[2][xy.y+1][xy.x+0];
+	s0_1_1 = G[2][xy.y+1][xy.x+1]; s0_1_2 = G[2][xy.y+1][xy.x+2];
+	s0_2_0 = G[2][xy.y+2][xy.x+0]; s0_2_1 = G[2][xy.y+2][xy.x+1];
+	s0_2_2 = G[2][xy.y+2][xy.x+2];
+	r0 += M4(4.806e-02, -5.717e-02, 8.821e-02, 2.588e-01, -1.417e-01, 1.973e-01, -7.111e-01, 1.484e-01, 5.379e-01, -8.655e-03, 1.581e-01, 6.440e-02, -1.582e-01, 5.965e-02, -1.851e-01, 1.486e-01) * s0_0_0;
+	r1 += M4(4.208e-01, -4.398e-01, -6.450e-01, -6.734e-01, 3.400e-01, 7.016e-02, 5.733e-01, 7.057e-02, 4.472e-01, -1.149e-02, -2.588e-01, 1.024e-02, -1.227e-02, -1.458e-01, -2.577e-01, 1.609e-02) * s0_0_0;
+	r2 += M4(-1.534e-01, 8.636e-01, 2.766e-01, 2.317e-01, -3.787e-02, 2.955e-01, -1.553e-01, 1.170e-01, -4.113e-01, 3.517e-01, 2.475e-01, 3.855e-02, 6.763e-02, 3.525e-01, 1.849e-01, 1.303e-01) * s0_0_0;
+	r0 += M4(3.619e-02, 6.815e-01, -8.528e-01, -2.384e-01, 1.633e-01, -3.683e-01, -2.691e-02, -1.595e-01, 1.024e+00, -1.105e-01, 7.847e-02, -2.360e-01, 1.379e-01, -1.566e-02, -3.915e-01, 3.224e-02) * s0_0_1;
+	r1 += M4(7.341e-02, 2.611e-01, 1.149e-02, -1.513e-01, 3.393e-02, 3.339e-01, 9.530e-01, -2.989e-02, 4.601e-01, -2.412e-01, -4.669e-01, 5.359e-01, 2.908e-01, -1.066e-01, 9.768e-02, -2.064e-02) * s0_0_1;
+	r2 += M4(-2.108e-02, 7.377e-01, 1.578e-01, 6.285e-01, -5.576e-01, 2.112e-01, 2.694e-01, 1.519e-01, -5.527e-01, 1.320e-01, 3.443e-01, -1.317e-01, 1.166e-02, 3.330e-01, 2.486e-02, 1.997e-01) * s0_0_1;
+	r0 += M4(5.478e-01, -1.575e-01, -5.930e-01, -1.572e-01, 2.116e-01, -3.907e-02, -4.671e-03, 7.206e-02, -5.033e-01, 3.774e-01, 3.935e-01, 5.040e-02, 4.097e-02, 2.243e-01, -9.715e-02, -2.081e-01) * s0_0_2;
+	r1 += M4(1.800e-01, 9.336e-02, -3.600e-02, -4.705e-01, 1.528e-01, 3.023e-02, -4.648e-01, -2.117e-02, -3.396e-01, -1.249e-01, 4.994e-01, 3.662e-01, -2.282e-01, -2.838e-02, 1.716e-01, -1.343e-02) * s0_0_2;
+	r2 += M4(1.847e-01, 1.751e-01, -3.698e-01, 1.066e-01, 7.908e-02, -1.808e-01, -1.684e-01, 2.740e-02, 3.340e-01, 2.052e-01, 1.091e-01, 1.502e-01, -3.099e-01, 2.861e-01, -7.105e-02, 1.900e-01) * s0_0_2;
+	r0 += M4(7.519e-02, -6.622e-01, 7.402e-01, -8.287e-02, 5.269e-01, 7.835e-01, -1.753e-01, -4.876e-01, -1.264e-01, -8.813e-02, 1.571e-01, 2.362e-01, 1.626e-01, 5.428e-02, -2.900e-01, 2.082e-01) * s0_1_0;
+	r1 += M4(4.633e-01, -3.245e-01, -1.685e-01, 3.428e-02, 5.220e-01, 1.012e-01, -5.715e-01, -1.830e+00, -2.897e-01, -3.844e-01, -6.536e-01, -5.206e-01, 2.238e-01, -3.204e-01, -1.046e-01, 8.743e-02) * s0_1_0;
+	r2 += M4(1.094e-01, -1.108e+00, 2.310e-01, -7.067e-01, -1.046e+00, 4.273e-01, 1.355e-01, 6.389e-01, -8.484e-02, 3.686e-01, 5.847e-01, -5.668e-02, 3.062e-01, 4.446e-01, 1.422e-01, 2.725e-01) * s0_1_0;
+	r0 += M4(-3.108e-02, -2.054e-02, -6.917e-01, -6.844e-01, -1.832e-01, -1.369e-01, -2.367e-01, -7.988e-01, 7.779e-01, 6.147e-02, -4.021e-01, -1.283e-01, 2.476e-01, -1.253e-01, -5.314e-01, -2.518e-02) * s0_1_1;
+	r1 += M4(-2.656e-01, -1.121e-01, -1.218e-01, -3.049e-02, -3.418e-01, -2.314e-02, 2.059e-01, -1.826e-01, 2.131e-01, 5.128e-01, 3.841e-01, -2.905e-01, -2.967e-02, 3.408e-01, -3.535e-01, 2.279e-02) * s0_1_1;
+	r2 += M4(9.081e-02, -6.919e-01, 1.941e-01, -6.889e-01, 1.322e+00, -2.783e-01, 4.108e-01, 7.252e-02, 7.483e-01, -4.656e-01, -3.942e-01, 1.397e-01, 4.725e-03, 6.387e-01, 9.933e-01, 3.975e-01) * s0_1_1;
+	r0 += M4(5.600e-02, -1.743e-01, -7.446e-01, -3.718e-01, 9.680e-02, -2.067e-01, 3.751e-02, 2.093e-03, -8.911e-01, -1.424e-01, 1.395e-01, -3.356e-02, 3.086e-01, 1.206e-01, -2.971e-01, -1.952e-01) * s0_1_2;
+	r1 += M4(-1.168e-01, 3.877e-01, 5.914e-01, 4.269e-01, 7.583e-02, -3.061e-02, -3.569e-01, 4.847e-02, -6.301e-01, -1.860e-01, -2.049e-01, 1.854e-01, 1.150e-01, 8.011e-02, -1.539e-01, -2.284e-01) * s0_1_2;
+	r2 += M4(5.370e-01, 8.620e-01, 4.100e-01, 8.848e-01, 2.677e-01, -8.418e-02, 2.566e-01, 1.189e-02, 2.502e-01, -2.544e-01, -2.360e-01, -4.004e-01, 6.804e-02, 1.656e-01, -5.684e-01, 1.958e-01) * s0_1_2;
+	r0 += M4(2.203e-01, 6.620e-02, 5.581e-01, 3.857e-01, -5.105e-01, 3.117e-01, 6.610e-01, 7.482e-01, -1.765e-01, -2.504e-01, -3.383e-01, 1.616e-01, 1.569e-01, -3.263e-02, -2.247e-01, 2.682e-01) * s0_2_0;
+	r1 += M4(-4.755e-02, -2.160e-01, 3.750e-01, 1.176e-01, -4.736e-01, -1.301e-01, 2.974e-01, 7.333e-01, 1.535e-01, -8.072e-02, 2.286e-01, 6.146e-01, 1.556e-01, -1.571e-01, -6.318e-02, 6.627e-01) * s0_2_0;
+	r2 += M4(6.135e-02, -6.542e-01, -3.905e-01, -5.065e-01, 4.833e-01, -2.496e-01, -3.631e-01, -3.919e-01, -4.655e-01, 1.551e-01, 4.792e-01, 5.366e-02, -6.939e-02, 3.735e-01, 4.503e-01, 1.793e-01) * s0_2_0;
+	r0 += M4(-8.504e-01, 1.140e-01, 7.879e-01, 1.251e-01, -2.651e-01, 5.365e-01, 5.840e-01, 8.566e-01, -2.647e-01, -4.137e-01, 2.034e-01, 1.322e-01, 3.842e-01, -4.128e-01, -3.455e-01, 3.753e-01) * s0_2_1;
+	r1 += M4(-5.566e-01, 4.217e-01, 4.432e-02, -2.279e-02, -9.848e-02, 2.006e-01, 2.673e-01, 7.122e-01, 2.206e-01, -2.704e-01, -2.145e-01, 5.944e-01, 1.978e-02, -2.368e-01, -4.357e-01, -4.817e-01) * s0_2_1;
+	r2 += M4(-2.915e-01, -2.038e-02, -5.732e-01, 3.906e-01, -6.266e-01, 1.804e-01, -7.832e-01, -8.316e-02, -1.067e-01, 1.808e-02, -1.379e-01, -6.694e-01, -1.639e-01, 1.921e-01, -4.831e-01, 1.420e-01) * s0_2_1;
+	r0 += M4(-4.150e-01, -9.548e-02, 6.596e-01, 5.651e-01, 3.309e-02, -4.270e-01, 4.249e-02, 3.158e-01, -6.077e-03, 1.491e-01, 3.427e-01, -3.163e-01, 6.046e-02, -4.185e-02, -4.778e-02, 1.801e-01) * s0_2_2;
+	r1 += M4(-1.392e-01, 9.232e-02, 1.868e-01, 6.026e-01, 5.838e-02, -1.187e-01, -8.951e-02, 1.968e-01, -8.556e-02, 2.010e-01, -1.693e-01, 2.111e-01, -1.645e-02, -6.625e-02, -4.349e-03, -2.504e-02) * s0_2_2;
+	r2 += M4(-4.454e-01, -3.750e-01, -5.101e-02, -1.396e-01, -1.154e-02, -2.251e-01, 9.889e-02, -1.381e-01, 1.060e-02, -2.040e-01, 1.127e-01, 3.613e-01, 2.862e-01, 1.388e-01, 1.269e-01, 2.062e-02) * s0_2_2;
+	r0 += V4(-5.355e-02, -2.641e-02, -4.972e-02, -2.863e-02);
+	r0 = max(r0, V4(0.0));
+	imageStore(out_image, opos + ivec2(0, 0), vec4(r0));
+	r1 += V4(-1.941e-02, -2.420e-02, -3.968e-02, -2.284e-02);
+	r1 = max(r1, V4(0.0));
+	imageStore(out_image, opos + ivec2(1, 0), vec4(r1));
+	r2 += V4(1.763e-02, -1.955e-02, -1.610e-02, -2.207e-02);
+	r2 = max(r2, V4(0.0));
+	imageStore(out_image, opos + ivec2(2, 0), vec4(r2));
+}
+
+//!DESC CuNNy-fast-DS-conv2
+//!HOOK LUMA
+//!COMPUTE 16 8 8 8
+//!BIND conv1
+//!BIND LUMA
+//!SAVE conv2
+//!WIDTH LUMA.w 2 *
+//!HEIGHT LUMA.h
+//!COMPONENTS 4
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+#define l0(x, y) V4((conv1_mul * texelFetch(conv1_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(3, 1) + ivec2(0, 0), 0)))
+#define l1(x, y) V4((conv1_mul * texelFetch(conv1_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(3, 1) + ivec2(1, 0), 0)))
+#define l2(x, y) V4((conv1_mul * texelFetch(conv1_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(3, 1) + ivec2(2, 0), 0)))
+shared V4 G[3][10][10];
+void hook() {
+	ivec2 xy = ivec2(gl_LocalInvocationID.xy);
+	ivec2 pos = ivec2(gl_WorkGroupID.xy) * ivec2(8, 8) + xy;
+	ivec2 opos = pos * ivec2(2, 1);
+	ivec2 sz = ivec2(LUMA_size) - ivec2(1);
+	for (int y = 0; y < 10; y += 8) {
+		int ay = xy.y + y;
+		if (ay >= 10) break;
+		for (int x = 0; x < 10; x += 8) {
+			int ax = xy.x + x;
+			if (ax >= 10) break;
+			G[0][ay][ax] = l0(x - 1, y - 1);
+			G[1][ay][ax] = l1(x - 1, y - 1);
+			G[2][ay][ax] = l2(x - 1, y - 1);
+		}
+	}
+	barrier();
+	V4 s0_0_0, s0_0_1, s0_0_2, s0_1_0, s0_1_1, s0_1_2, s0_2_0, s0_2_1, s0_2_2, s1_0_0, s1_0_1, s1_0_2, s1_1_0, s1_1_1, s1_1_2, s1_2_0, s1_2_1, s1_2_2;
+	V4 r0, r1;
+	r0 = V4(0.0); r1 = V4(0.0);
+	s0_0_0 = G[0][xy.y+0][xy.x+0]; s0_0_1 = G[0][xy.y+0][xy.x+1];
+	s0_0_2 = G[0][xy.y+0][xy.x+2]; s0_1_0 = G[0][xy.y+1][xy.x+0];
+	s0_1_1 = G[0][xy.y+1][xy.x+1]; s0_1_2 = G[0][xy.y+1][xy.x+2];
+	s0_2_0 = G[0][xy.y+2][xy.x+0]; s0_2_1 = G[0][xy.y+2][xy.x+1];
+	s0_2_2 = G[0][xy.y+2][xy.x+2]; s1_0_0 = G[1][xy.y+0][xy.x+0];
+	s1_0_1 = G[1][xy.y+0][xy.x+1]; s1_0_2 = G[1][xy.y+0][xy.x+2];
+	s1_1_0 = G[1][xy.y+1][xy.x+0]; s1_1_1 = G[1][xy.y+1][xy.x+1];
+	s1_1_2 = G[1][xy.y+1][xy.x+2]; s1_2_0 = G[1][xy.y+2][xy.x+0];
+	s1_2_1 = G[1][xy.y+2][xy.x+1]; s1_2_2 = G[1][xy.y+2][xy.x+2];
+	r0 += M4(-6.562e-02, -7.770e-03, -3.766e-01, -6.886e-02, 8.751e-02, 2.399e-02, -2.640e-01, 1.343e-02, 3.002e-02, 2.189e-03, -7.962e-02, 1.930e-02, 1.123e-02, 7.868e-03, -8.574e-03, -1.799e-02) * s0_0_0;
+	r1 += M4(-3.880e-02, -4.792e-02, -2.781e-02, 7.407e-02, -5.046e-03, 2.432e-02, 7.947e-04, -1.250e-02, 1.351e-02, 1.432e-02, 4.624e-03, -5.064e-02, -2.118e-02, -1.731e-02, 9.639e-03, 5.379e-02) * s0_0_0;
+	r0 += M4(-3.247e-02, 3.155e-02, -3.726e-02, 1.704e-01, 2.070e-02, 4.453e-02, -5.553e-02, -9.534e-02, 6.519e-03, -1.752e-02, 4.971e-03, 4.728e-04, 2.983e-02, 4.972e-02, -1.376e-01, 5.244e-02) * s0_0_1;
+	r1 += M4(8.625e-02, 1.989e-01, 6.049e-02, 1.432e-01, 3.426e-02, -7.495e-02, 5.505e-02, 2.078e-02, 1.647e-02, -9.789e-02, 2.210e-02, -9.938e-02, -4.833e-02, 6.193e-02, -8.374e-02, -1.711e-02) * s0_0_1;
+	r0 += M4(1.426e-02, 1.567e-02, -1.562e-02, 5.777e-02, 6.015e-03, 2.984e-02, 2.618e-02, -1.999e-02, -7.128e-03, -2.634e-02, 2.266e-02, -6.863e-02, 4.281e-03, 4.625e-02, 1.629e-02, 5.357e-02) * s0_0_2;
+	r1 += M4(1.501e-02, 1.153e-01, 1.835e-03, -1.260e-02, -8.148e-03, -3.482e-02, -5.734e-03, -2.364e-02, 2.706e-02, -5.031e-03, 2.840e-02, 5.301e-02, 2.523e-02, 4.188e-02, 2.036e-02, 4.105e-02) * s0_0_2;
+	r0 += M4(5.079e-03, 4.599e-02, -1.538e-01, 7.374e-03, -1.899e-01, 1.129e-03, 4.218e-01, 2.665e-02, -8.179e-02, 3.991e-02, -1.987e-01, -1.717e-02, 6.865e-02, 3.531e-02, 1.848e-01, -7.280e-02) * s0_1_0;
+	r1 += M4(1.134e-01, 1.069e-01, 2.043e-01, -8.028e-02, 3.945e-02, 4.746e-02, -1.858e-02, 9.215e-03, 6.714e-02, -2.539e-02, 1.255e-01, 1.733e-01, -2.299e-02, -2.769e-02, 1.305e-01, 1.308e-01) * s0_1_0;
+	r0 += M4(-4.639e-02, -3.139e-01, 1.349e-01, -4.672e-01, -5.171e-02, -3.213e-01, -3.956e-01, -1.792e-01, -4.265e-03, 2.510e-01, 9.220e-02, 3.292e-01, -8.726e-02, 3.838e-01, -2.630e-01, 2.134e-01) * s0_1_1;
+	r1 += M4(-3.563e-01, -9.199e-01, -3.555e-01, -4.913e-01, -3.252e-01, -2.788e-01, -2.686e-01, -2.390e-01, 3.984e-02, 4.014e-01, -2.509e-01, 1.969e-02, 3.291e-01, 2.307e-01, 2.017e-01, 1.519e-01) * s0_1_1;
+	r0 += M4(-2.085e-02, -2.311e-01, 3.795e-02, -1.510e-01, -1.716e-02, 1.217e-01, -6.189e-02, 1.388e-01, -6.073e-03, -1.085e-01, 1.422e-02, -4.879e-02, -3.149e-02, 8.988e-02, -1.139e-01, -4.367e-03) * s0_1_2;
+	r1 += M4(-1.180e-01, -3.096e-01, -1.597e-01, -2.530e-01, 3.721e-02, 1.323e-01, -3.641e-02, 3.750e-02, -1.082e-01, -8.434e-02, 1.344e-02, -1.707e-02, -5.465e-05, -2.242e-02, 1.303e-02, 7.310e-02) * s0_1_2;
+	r0 += M4(-3.108e-01, -5.760e-02, -3.603e-02, 3.603e-04, 1.833e-02, 9.089e-03, -1.021e-03, -2.282e-02, 2.033e-01, -8.438e-02, -1.635e-01, 1.722e-02, 2.098e-02, 5.137e-03, 5.735e-02, 5.234e-03) * s0_2_0;
+	r1 += M4(-2.354e-02, 2.991e-02, -3.271e-01, -2.261e-01, 1.905e-02, -4.157e-03, 1.220e-02, 1.022e-02, -1.090e-01, -3.044e-02, -8.423e-02, -1.568e-01, -4.792e-03, 5.417e-03, 3.161e-02, 5.481e-02) * s0_2_0;
+	r0 += M4(-1.469e-01, -1.382e-01, -4.607e-02, -1.224e-01, 2.160e-02, -2.180e-02, -1.383e-01, -2.719e-02, -1.450e-01, 3.788e-02, -7.713e-02, -7.106e-02, -4.040e-02, -4.473e-02, 1.436e-02, 6.326e-03) * s0_2_1;
+	r1 += M4(-1.997e-01, -1.450e-01, -1.522e-02, -1.218e-01, 1.229e-02, 4.231e-02, 4.686e-02, 1.198e-02, 2.512e-01, -2.951e-03, 1.071e-01, 6.127e-02, -1.094e-02, 6.144e-03, -9.108e-02, -4.456e-02) * s0_2_1;
+	r0 += M4(-1.827e-02, -1.454e-02, -2.646e-02, 1.463e-02, -8.757e-03, 7.445e-02, -4.722e-02, 9.936e-02, -6.701e-03, 3.163e-02, 6.809e-03, 5.972e-02, 1.141e-02, -2.868e-02, -6.845e-03, -7.972e-02) * s0_2_2;
+	r1 += M4(-1.665e-02, -4.891e-02, -5.179e-02, 3.975e-03, 1.113e-01, 6.134e-02, 9.992e-03, -2.918e-03, -1.343e-01, -9.565e-02, -7.885e-02, -6.190e-02, -7.342e-02, -5.751e-02, -8.073e-03, -3.061e-02) * s0_2_2;
+	r0 += M4(6.599e-03, 9.273e-03, -5.455e-02, 1.356e-02, 8.186e-02, 1.376e-02, -3.538e-02, 1.805e-02, -5.620e-02, 9.381e-03, 6.639e-03, -2.852e-02, -9.587e-02, 2.325e-02, 6.305e-02, 5.412e-03) * s1_0_0;
+	r1 += M4(4.151e-03, 4.725e-02, -6.340e-03, 1.903e-02, 4.379e-02, 6.211e-02, 5.462e-02, -2.102e-02, -2.458e-02, -3.505e-02, -3.762e-02, 4.579e-02, -9.132e-03, -1.231e-02, -5.744e-02, -2.579e-02) * s1_0_0;
+	r0 += M4(4.501e-02, 3.868e-02, 3.130e-03, 1.186e-02, 5.433e-02, -6.758e-02, -1.948e-01, -1.464e-02, -5.341e-02, 2.291e-02, 1.155e-01, -4.707e-02, -5.576e-02, -2.730e-02, 5.960e-02, -6.150e-02) * s1_0_1;
+	r1 += M4(-3.275e-03, -9.139e-03, 1.908e-03, 4.165e-03, 9.448e-02, -7.688e-02, 1.478e-01, 2.238e-02, -6.238e-02, 1.397e-02, -6.567e-02, 5.440e-02, -1.390e-01, -1.525e-01, -1.102e-01, -1.008e-01) * s1_0_1;
+	r0 += M4(-7.989e-03, 2.666e-02, 8.569e-03, 4.089e-02, 5.941e-03, 7.356e-02, -1.554e-01, 4.171e-02, 9.189e-03, -4.885e-02, 1.470e-01, -4.907e-02, 1.588e-02, -7.723e-02, 2.389e-02, -2.026e-01) * s1_0_2;
+	r1 += M4(3.532e-02, 3.513e-02, 1.710e-02, 2.790e-02, 1.451e-01, 1.529e-01, 1.743e-01, 1.958e-01, -1.189e-01, -3.656e-02, -5.902e-02, -6.842e-02, -4.682e-02, -1.450e-01, -5.457e-02, -1.052e-01) * s1_0_2;
+	r0 += M4(1.095e-01, 8.683e-02, 2.144e-01, -2.828e-02, -1.845e-01, 4.698e-02, 1.771e-01, -2.613e-02, 4.581e-03, -1.392e-01, -1.354e-01, -4.589e-02, -1.413e-01, 1.144e-02, 2.212e-01, -1.974e-03) * s1_1_0;
+	r1 += M4(6.675e-02, 7.544e-02, 8.786e-02, 9.112e-02, 2.118e-02, 9.403e-03, -1.028e-01, -6.564e-03, -3.587e-02, -9.377e-02, -2.171e-02, -1.077e-01, -1.032e-02, -2.829e-02, 1.445e-02, 1.250e-02) * s1_1_0;
+	r0 += M4(-2.727e-02, 1.528e-01, 1.378e-01, 3.466e-01, 2.046e-01, -8.423e-02, 1.775e-01, 6.738e-02, 4.950e-02, -2.181e-01, 2.771e-01, -2.000e-01, -4.197e-01, 6.866e-02, 3.926e-01, 1.215e-02) * s1_1_1;
+	r1 += M4(2.049e-01, 1.915e-01, 2.212e-01, 1.343e-01, -3.740e-01, -1.367e-01, -3.220e-01, -1.938e-01, -3.849e-02, -3.742e-01, 9.892e-02, -3.467e-01, -6.565e-02, 8.049e-02, -3.545e-01, 3.940e-02) * s1_1_1;
+	r0 += M4(2.988e-03, 7.182e-02, -7.620e-02, 1.806e-02, -1.533e-02, 2.139e-02, -1.529e-01, -9.597e-02, -3.832e-03, -9.500e-02, 1.745e-01, -3.604e-01, -5.326e-02, -1.433e-01, -1.949e-02, -6.909e-02) * s1_1_2;
+	r1 += M4(1.117e-01, 7.446e-02, 5.715e-02, 7.410e-02, 2.680e-01, 2.477e-01, 3.900e-01, 4.335e-01, 6.715e-02, -2.245e-01, 4.288e-02, 5.352e-02, -5.410e-01, -1.116e-01, -2.609e-01, -4.164e-02) * s1_1_2;
+	r0 += M4(1.772e-01, 3.265e-02, 6.131e-02, -2.352e-02, 2.778e-02, -4.066e-03, 1.399e-02, -1.887e-02, -2.318e-01, -6.253e-02, 1.334e-02, -4.791e-03, 2.375e-02, -2.487e-02, 3.697e-02, -1.178e-02) * s1_2_0;
+	r1 += M4(7.069e-02, 6.492e-02, 8.567e-02, 6.403e-02, -2.747e-02, -2.201e-02, 4.402e-02, 3.770e-02, -8.968e-02, -7.007e-02, -4.488e-02, -8.232e-02, -1.607e-02, -2.890e-02, -9.468e-03, -1.546e-02) * s1_2_0;
+	r0 += M4(2.455e-01, 7.462e-02, -4.095e-02, 1.670e-01, 8.810e-02, 1.194e-01, -1.941e-02, 1.428e-02, -1.294e-01, -2.269e-01, 2.027e-01, -2.568e-01, 4.605e-02, 3.023e-02, -6.246e-02, -1.455e-02) * s1_2_1;
+	r1 += M4(1.581e-02, -1.130e-01, -7.353e-02, -1.606e-01, 8.962e-02, 3.833e-02, 1.284e-01, 1.242e-01, -9.379e-02, -1.339e-01, -2.858e-01, -7.272e-02, 3.358e-02, -2.895e-04, 9.175e-02, 4.212e-02) * s1_2_1;
+	r0 += M4(-8.290e-03, -7.852e-02, 2.646e-02, -1.330e-01, 2.096e-02, 7.593e-02, -3.089e-03, -1.614e-02, -9.240e-03, -3.074e-01, 1.119e-01, -5.570e-01, 2.328e-02, 8.825e-02, -2.292e-02, 7.939e-03) * s1_2_2;
+	r1 += M4(6.553e-02, -1.999e-02, 1.401e-01, 2.918e-02, 1.065e-01, 6.703e-02, 1.984e-01, 1.433e-01, -4.834e-01, -3.916e-01, -8.716e-02, -1.495e-01, 1.053e-01, 2.787e-02, 1.013e-01, 5.137e-02) * s1_2_2;
+	s0_0_0 = G[2][xy.y+0][xy.x+0]; s0_0_1 = G[2][xy.y+0][xy.x+1];
+	s0_0_2 = G[2][xy.y+0][xy.x+2]; s0_1_0 = G[2][xy.y+1][xy.x+0];
+	s0_1_1 = G[2][xy.y+1][xy.x+1]; s0_1_2 = G[2][xy.y+1][xy.x+2];
+	s0_2_0 = G[2][xy.y+2][xy.x+0]; s0_2_1 = G[2][xy.y+2][xy.x+1];
+	s0_2_2 = G[2][xy.y+2][xy.x+2];
+	r0 += M4(3.749e-03, -1.902e-03, 1.214e-01, 2.787e-02, -7.052e-02, -1.573e-02, 2.033e-02, -1.660e-02, -8.274e-02, -2.606e-02, -3.505e-03, -9.618e-03, -4.259e-02, -6.421e-02, 1.053e-02, -8.298e-03) * s0_0_0;
+	r1 += M4(3.621e-02, 3.964e-02, 7.785e-03, -6.514e-02, -7.337e-03, 1.691e-02, 1.126e-02, 2.773e-02, -3.690e-03, -2.234e-02, 9.264e-03, -1.528e-02, -2.019e-02, -9.243e-02, -7.597e-02, -6.262e-02) * s0_0_0;
+	r0 += M4(4.148e-02, -1.051e-01, 4.375e-02, -8.209e-02, 6.855e-02, -4.868e-02, 1.842e-01, -1.822e-02, 4.367e-03, -1.054e-01, -2.667e-02, -1.029e-01, -7.147e-02, 2.172e-02, -8.426e-02, -7.388e-02) * s0_0_1;
+	r1 += M4(-9.205e-02, -2.004e-01, -1.278e-01, -2.922e-01, -2.827e-03, -5.736e-02, 4.871e-02, -9.163e-02, -1.083e-01, -1.396e-01, -8.305e-02, -1.004e-01, -1.096e-01, 4.459e-02, -1.302e-01, -5.885e-02) * s0_0_1;
+	r0 += M4(1.725e-04, -7.909e-02, 5.263e-02, -9.703e-02, 7.266e-03, -7.254e-02, 8.340e-04, -2.427e-02, -1.407e-02, -7.318e-02, -1.987e-02, -1.597e-01, 1.202e-02, -1.024e-02, -6.964e-02, -5.864e-02) * s0_0_2;
+	r1 += M4(-1.122e-02, -1.570e-01, 2.434e-02, -5.537e-02, 5.709e-02, -1.397e-02, 3.358e-02, -2.052e-02, -5.920e-02, -1.328e-01, -2.716e-02, -9.046e-02, -8.466e-02, -1.637e-01, -4.456e-02, -3.970e-02) * s0_0_2;
+	r0 += M4(-2.281e-01, -5.448e-03, -4.145e-01, 2.928e-02, -2.340e-01, -1.768e-02, -1.087e-01, -5.502e-03, -2.144e-01, -8.362e-02, -2.444e-01, -6.687e-03, 4.456e-01, 5.326e-02, -4.337e-01, 6.168e-02) * s0_1_0;
+	r1 += M4(6.825e-03, 3.503e-02, -1.066e-01, -2.778e-02, -3.304e-02, -1.981e-03, -1.097e-01, -1.199e-01, -4.562e-02, -3.932e-02, -5.603e-02, -5.627e-02, 7.249e-02, 1.160e-01, 2.061e-01, 1.252e-01) * s0_1_0;
+	r0 += M4(-1.734e-01, -1.379e-01, -7.026e-02, -1.181e-01, -1.442e-01, -2.700e-01, 1.781e-01, -3.486e-01, -2.328e-01, -3.018e-01, -2.729e-01, -2.173e-01, 6.618e-02, 3.399e-01, -4.538e-02, 5.738e-01) * s0_1_1;
+	r1 += M4(-3.389e-01, -2.725e-01, -2.473e-01, -2.144e-01, -5.137e-01, -3.111e-01, -2.202e-01, 2.486e-01, -2.714e-01, -1.900e-01, -3.174e-01, -2.222e-01, 6.692e-01, 2.828e-01, 2.222e-01, -2.090e-01) * s0_1_1;
+	r0 += M4(8.975e-03, 2.868e-02, 8.569e-02, 6.434e-02, 8.692e-03, 1.417e-01, 3.446e-02, 1.673e-01, -3.627e-03, -3.740e-01, -2.174e-02, -5.215e-01, 7.848e-03, -2.838e-02, -3.146e-02, -1.831e-01) * s0_1_2;
+	r1 += M4(-1.753e-01, -9.422e-02, -2.348e-01, -1.927e-01, 8.080e-02, 3.096e-01, -8.376e-04, 2.874e-02, -5.768e-01, -6.152e-01, -5.333e-01, -5.098e-01, -1.098e-01, -5.479e-02, 8.132e-02, 1.468e-01) * s0_1_2;
+	r0 += M4(-1.704e-01, 2.470e-02, -2.060e-03, 8.171e-03, -3.994e-02, 2.944e-03, 9.153e-02, -1.675e-02, 2.672e-02, 4.868e-03, -1.714e-01, 8.039e-03, 7.876e-02, 5.384e-02, -3.627e-02, 3.518e-02) * s0_2_0;
+	r1 += M4(1.228e-02, -1.005e-02, -2.091e-02, -2.480e-02, 1.847e-02, 8.444e-03, -9.253e-02, -5.457e-02, -1.038e-02, 1.273e-02, 7.762e-04, 5.577e-04, 1.184e-02, 4.763e-02, 1.523e-02, 7.652e-02) * s0_2_0;
+	r0 += M4(-5.653e-02, -1.532e-01, 1.477e-01, -2.770e-02, 1.390e-01, -1.011e-01, -1.737e-02, -1.519e-01, 5.456e-02, -9.067e-02, -1.604e-01, 8.654e-03, -1.519e-01, 1.309e-01, 1.310e-02, 1.724e-01) * s0_2_1;
+	r1 += M4(-2.298e-01, -1.164e-01, -2.764e-01, -2.588e-01, -4.605e-02, -1.079e-01, 2.646e-01, -1.003e-03, 1.441e-02, 3.872e-02, 4.322e-02, 3.383e-04, 3.847e-02, 1.489e-01, -1.188e-01, 8.879e-02) * s0_2_1;
+	r0 += M4(-3.220e-03, -1.273e-01, 2.180e-02, -1.155e-01, -1.515e-02, -6.519e-02, 3.488e-02, 3.655e-02, 1.489e-02, -4.472e-02, 3.345e-02, 3.664e-03, -2.274e-03, 7.430e-02, -6.768e-02, 3.419e-02) * s0_2_2;
+	r1 += M4(-1.279e-01, -9.333e-02, -1.333e-01, -9.873e-02, 5.796e-02, -1.052e-01, -1.294e-01, -1.671e-01, 3.263e-02, 2.249e-02, 2.313e-02, -1.449e-03, -7.182e-03, 4.593e-02, 5.052e-02, 9.177e-02) * s0_2_2;
+	r0 += V4(7.120e-04, 2.604e-03, 1.120e-02, 2.116e-03);
+	r0 = max(r0, V4(0.0));
+	imageStore(out_image, opos + ivec2(0, 0), vec4(r0));
+	r1 += V4(2.694e-03, 3.142e-03, 4.015e-03, 5.124e-03);
+	r1 = max(r1, V4(0.0));
+	imageStore(out_image, opos + ivec2(1, 0), vec4(r1));
+}
+
+//!DESC CuNNy-fast-DS-out-shuffle
+//!HOOK LUMA
+//!COMPUTE 16 16 8 8
+//!BIND conv2
+//!BIND LUMA
+//!WIDTH LUMA.w 2 *
+//!HEIGHT LUMA.h 2 *
+//!COMPONENTS 1
+//!WHEN OUTPUT.w LUMA.w / 1.3 > OUTPUT.h LUMA.h / 1.3 > *
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#ifdef GL_EXT_shader_explicit_arithmetic_types_float16
+#	define V4 f16vec4
+#	define M4 f16mat4
+#	define F float16_t
+#else
+#	define V4 vec4
+#	define M4 mat4
+#	define F float
+#endif
+#define l0(x, y) V4((conv2_mul * texelFetch(conv2_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(2, 1) + ivec2(0, 0), 0)))
+#define l1(x, y) V4((conv2_mul * texelFetch(conv2_raw, clamp(pos + ivec2(x, y), ivec2(0), sz) * ivec2(2, 1) + ivec2(1, 0), 0)))
+shared V4 G[2][10][10];
+void hook() {
+	ivec2 xy = ivec2(gl_LocalInvocationID.xy);
+	ivec2 pos = ivec2(gl_WorkGroupID.xy) * ivec2(8, 8) + xy;
+	ivec2 opos = pos * ivec2(2, 2);
+	ivec2 sz = ivec2(LUMA_size) - ivec2(1);
+	for (int y = 0; y < 10; y += 8) {
+		int ay = xy.y + y;
+		if (ay >= 10) break;
+		for (int x = 0; x < 10; x += 8) {
+			int ax = xy.x + x;
+			if (ax >= 10) break;
+			G[0][ay][ax] = l0(x - 1, y - 1);
+			G[1][ay][ax] = l1(x - 1, y - 1);
+		}
+	}
+	barrier();
+	V4 s0_0_0, s0_0_1, s0_0_2, s0_1_0, s0_1_1, s0_1_2, s0_2_0, s0_2_1, s0_2_2, s1_0_0, s1_0_1, s1_0_2, s1_1_0, s1_1_1, s1_1_2, s1_2_0, s1_2_1, s1_2_2;
+	V4 r0;
+	r0 = V4(0.0);
+	s0_0_0 = G[0][xy.y+0][xy.x+0]; s0_0_1 = G[0][xy.y+0][xy.x+1];
+	s0_0_2 = G[0][xy.y+0][xy.x+2]; s0_1_0 = G[0][xy.y+1][xy.x+0];
+	s0_1_1 = G[0][xy.y+1][xy.x+1]; s0_1_2 = G[0][xy.y+1][xy.x+2];
+	s0_2_0 = G[0][xy.y+2][xy.x+0]; s0_2_1 = G[0][xy.y+2][xy.x+1];
+	s0_2_2 = G[0][xy.y+2][xy.x+2]; s1_0_0 = G[1][xy.y+0][xy.x+0];
+	s1_0_1 = G[1][xy.y+0][xy.x+1]; s1_0_2 = G[1][xy.y+0][xy.x+2];
+	s1_1_0 = G[1][xy.y+1][xy.x+0]; s1_1_1 = G[1][xy.y+1][xy.x+1];
+	s1_1_2 = G[1][xy.y+1][xy.x+2]; s1_2_0 = G[1][xy.y+2][xy.x+0];
+	s1_2_1 = G[1][xy.y+2][xy.x+1]; s1_2_2 = G[1][xy.y+2][xy.x+2];
+	r0 += M4(8.367e-04, 3.418e-04, 2.753e-03, 1.262e-03, 6.641e-02, 1.588e-02, 7.737e-03, 7.618e-03, 2.245e-03, 2.971e-03, 6.250e-03, 4.485e-03, -2.634e-02, -6.611e-03, 1.609e-03, -2.612e-03) * s0_0_0;
+	r0 += M4(-1.382e-01, -2.254e-02, -1.933e-03, -4.501e-03, 1.212e-01, 1.567e-01, -2.740e-03, 3.883e-03, -1.085e-02, -4.038e-03, -3.825e-03, 8.270e-03, -7.709e-02, -3.653e-02, 1.498e-03, 2.610e-03) * s0_0_1;
+	r0 += M4(-1.738e-01, -2.998e-01, -1.813e-02, -1.846e-02, -7.187e-04, 3.746e-02, -2.336e-03, 4.134e-04, 2.661e-03, -2.190e-03, -2.805e-02, -3.186e-02, 2.709e-03, -2.030e-02, 2.941e-03, 3.595e-03) * s0_0_2;
+	r0 += M4(9.860e-05, 6.208e-03, -7.769e-04, 3.451e-03, -1.828e-01, -1.513e-02, -1.421e-01, -2.109e-02, -6.373e-03, 1.224e-03, -6.534e-03, 2.165e-03, -2.646e-01, -2.946e-02, -1.950e-01, -2.545e-02) * s0_1_0;
+	r0 += M4(1.890e-02, -1.995e-02, 8.862e-02, 1.423e-02, 9.644e-02, -3.492e-01, 2.095e-01, 2.432e-03, 8.343e-03, -3.085e-02, 6.730e-03, -3.022e-02, -1.913e-02, 4.352e-01, -1.038e-01, 1.944e-01) * s0_1_1;
+	r0 += M4(-3.157e-03, 4.730e-02, 2.264e-01, 2.686e-01, 4.420e-03, 5.768e-02, 2.212e-04, 7.554e-02, 1.091e-01, 1.086e-01, 1.047e-01, 1.032e-01, -5.512e-03, -2.680e-02, -8.009e-04, -3.918e-02) * s0_1_2;
+	r0 += M4(1.805e-03, 6.204e-04, 5.042e-03, 2.847e-03, -5.171e-03, -1.513e-03, -4.456e-02, 2.166e-03, 3.317e-03, 3.381e-03, -1.679e-03, 1.177e-03, 3.585e-02, 7.146e-03, -1.126e-02, 6.312e-03) * s0_2_0;
+	r0 += M4(1.895e-03, 2.539e-03, -1.010e-02, 2.173e-04, 1.245e-02, -6.488e-03, -5.749e-02, -1.306e-01, -1.067e-02, -5.183e-04, -1.427e-02, -1.411e-02, -9.165e-03, 2.947e-02, 4.285e-02, 2.017e-01) * s0_2_1;
+	r0 += M4(-1.836e-03, -4.604e-04, 5.817e-03, -1.163e-03, -6.908e-05, 2.656e-02, 1.538e-04, 2.544e-02, -2.570e-02, -3.043e-02, 9.186e-03, 6.060e-03, 1.835e-03, -1.180e-02, -7.798e-04, -1.413e-02) * s0_2_2;
+	r0 += M4(3.858e-02, 1.159e-02, -1.714e-02, 1.321e-03, -4.651e-02, -6.978e-03, -6.425e-04, -5.179e-04, 1.593e-02, -4.188e-03, 7.966e-03, -2.096e-03, 2.021e-02, -2.831e-03, -6.218e-03, -1.591e-03) * s1_0_0;
+	r0 += M4(6.013e-02, 2.321e-02, -1.272e-02, 1.428e-03, -2.642e-02, -5.970e-02, 5.484e-04, -1.624e-02, -9.350e-03, 5.044e-02, 3.559e-02, 1.290e-02, 5.237e-02, 5.335e-02, -1.158e-02, -3.028e-03) * s1_0_1;
+	r0 += M4(-3.464e-03, -6.400e-03, -3.912e-03, 4.028e-03, -7.982e-04, 3.897e-03, 5.623e-04, -5.455e-03, -1.578e-02, -5.023e-03, 4.316e-03, 6.878e-03, 2.155e-02, 9.854e-05, -1.545e-03, -8.403e-03) * s1_0_2;
+	r0 += M4(6.274e-02, 9.949e-03, -1.482e-02, 1.966e-02, 1.823e-01, 3.239e-02, 1.672e-01, 2.803e-02, 3.854e-02, 2.798e-03, 5.290e-02, -1.323e-02, 8.033e-02, -4.927e-03, 5.214e-02, 6.217e-03) * s1_1_0;
+	r0 += M4(1.412e-01, 1.302e-01, 1.831e-01, -7.765e-01, 1.858e-01, -5.863e-01, 8.257e-02, 1.150e-01, 2.036e-01, 1.588e-01, -7.754e-01, 7.013e-02, -6.113e-01, 1.329e-01, 2.431e-01, 1.997e-01) * s1_1_1;
+	r0 += M4(4.956e-03, 2.910e-02, -1.130e-02, 3.894e-02, -6.194e-03, 4.187e-02, 1.297e-02, 1.890e-02, -9.858e-03, 3.552e-02, -1.203e-02, -4.467e-02, 7.554e-03, -1.228e-01, 1.355e-02, -3.137e-02) * s1_1_2;
+	r0 += M4(-9.285e-04, -3.891e-03, 1.489e-02, 1.933e-03, -2.277e-02, 2.816e-03, 1.509e-02, -1.466e-02, -1.913e-03, 6.877e-04, 2.422e-02, 2.455e-03, 4.516e-03, 3.046e-03, 3.825e-03, -8.076e-03) * s1_2_0;
+	r0 += M4(3.489e-03, -1.285e-02, 4.971e-02, 6.487e-02, 1.042e-02, -9.749e-03, -3.724e-02, -1.479e-01, -1.068e-02, 2.582e-03, 6.066e-02, 5.185e-02, -5.724e-03, 7.859e-03, -5.088e-02, 3.267e-02) * s1_2_1;
+	r0 += M4(-2.195e-03, -8.528e-03, -1.858e-03, 1.690e-02, -1.236e-03, 7.156e-03, -1.615e-03, 8.697e-03, -3.281e-03, -5.182e-03, 5.321e-03, 5.580e-03, 6.155e-03, -1.604e-02, -3.105e-03, -5.211e-02) * s1_2_2;
+	r0 += V4(-7.733e-10, -6.961e-10, -2.278e-10, -5.781e-09);
+	r0 = r0;
+	vec2 opt = 0.5 * LUMA_pt;
+	vec2 fpos = (vec2(opos) + vec2(0.5)) * opt;
+	imageStore(out_image, opos + ivec2(0, 0), vec4(r0.x + LUMA_tex(fpos + vec2(0.0, 0.0) * opt).r, 0.0, 0.0, 1.0));
+	imageStore(out_image, opos + ivec2(1, 0), vec4(r0.y + LUMA_tex(fpos + vec2(1.0, 0.0) * opt).r, 0.0, 0.0, 1.0));
+	imageStore(out_image, opos + ivec2(0, 1), vec4(r0.z + LUMA_tex(fpos + vec2(0.0, 1.0) * opt).r, 0.0, 0.0, 1.0));
+	imageStore(out_image, opos + ivec2(1, 1), vec4(r0.w + LUMA_tex(fpos + vec2(1.0, 1.0) * opt).r, 0.0, 0.0, 1.0));
+}
+`;async function t0(t,e,_){let n=e.width,o=e.height;if(n*3>t.limits.maxTextureDimension2D)throw Error("RESOLUTION_LIMIT");let x=[e,...[3,3,2,1].map(s=>t.createTexture({size:[n*s,o],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}))],l=e0.split("//!DESC").slice(1);if(l.length!==4)throw Error("CuNNy layers");let i=await Promise.all(l.map(async(s,u)=>{let f=[1,3,3,2][u],p=[3,3,2,1][u],c=_?"vec4h":"vec4f",a=_?"mat4x4<f16>":"mat4x4<f32>",d=(_?"enable f16;":"")+`
+ @group(0) @binding(0) var src:texture_2d<f32>;
+ @group(0) @binding(1) var dst:texture_storage_2d<rgba16float,write>;
+ @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){
+ let p=vec2i(id.xy); let size=vec2i(textureDimensions(src))/vec2i(${f},1); if(any(p>=size)){return;}
+ `;for(let v=0;v<p;v++)d+="var r"+v+"="+c+`(0);
+`;let w={},T=0,k=0;for(let v of s.matchAll(/(s\d_\d_\d) = G\[(\d)\]\[xy.y\+(\d)\]\[xy.x\+(\d)\]|(r\d) \+= ([MV])4\(([^)]+)\)(?: \* (s\d_\d_\d))?;/g))if(v[1]){let U=`clamp(p+vec2i(${v[4]-1},${v[3]-1}),vec2i(0),size-vec2i(1))`;w[v[1]]="a"+T++;let V4=u?`${c}(textureLoad(src,${U}*vec2i(${f},1)+vec2i(${v[2]},0),0))`:`${_?"f16":"f32"}(dot(textureLoad(src,${U},0).rgb,vec3f(.2126,.7152,.0722)))`;d+="let "+w[v[1]]+"="+V4+`;
+`}else k++,d+=v[5]+"+="+(v[6]==="M"?a:c)+"("+v[7]+")"+(v[8]?"*"+w[v[8]]:"")+`;
+`;if(k!==p*(9*f+1)||T!==9*f||d.includes("undefined"))throw Error("bad layout");for(let v=0;v<p;v++)d+=`textureStore(dst,p*vec2i(${p},1)+vec2i(${v},0),${u<3?"max(vec4f(r"+v+"),vec4f(0))":"vec4f(r0)"});`;d+="}";let A=await t.createComputePipelineAsync({layout:"auto",compute:{module:t.createShaderModule({code:d}),entryPoint:"main"}}),z=t.createBindGroup({layout:A.getBindGroupLayout(0),entries:x.slice(u,u+2).map((v,U)=>({binding:U,resource:v.createView()}))});return{pipeline:A,group:z}}));return{getOutputTexture:()=>x.at(-1),record(s){let u=s.beginComputePass();for(let{pipeline:f,group:p}of i)u.setPipeline(f),u.setBindGroup(0,p),u.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(o/8));u.end()}}}var n0=`// MIT License
 
 // Copyright (c) 2024 Joao Chrisostomo, Kacper Michaj\u0142ow
 
@@ -7239,7 +7694,7 @@ void hook() {
     result.x = conv2d_6_tex((vec2(0.5) - f0) * conv2d_6_pt + conv2d_6_pos)[i0.y * 2 + i0.x];
     imageStore(out_image, ivec2(gl_GlobalInvocationID), clamp(result, 0.0, 1.0));
 }
-`;function g4(t,e,o){let n=o?"vec4h":"vec4f",_=o?"mat4x4<f16>":"mat4x4<f32>",x=e===6,l=[o?"enable f16;":"",`
+`;function O4(t,e,_){let n=_?"vec4h":"vec4f",o=_?"mat4x4<f16>":"mat4x4<f32>",x=e===6,l=[_?"enable f16;":"",`
  @group(0) @binding(0) var src:texture_2d<f32>;
  @group(0) @binding(1) var dst:texture_storage_2d<rgba16float,write>;
  ${e===5?"@group(0) @binding(2) var residual:texture_2d<f32>;":""}
@@ -7248,17 +7703,16 @@ void hook() {
  let p=vec2i(id.xy);
  let size=vec2i(textureDimensions(src))/${e?2:1};
  if(any(p>=size)){return;}
- `],i=new Map;for(let[,u,s]of t.matchAll(/V4 result(\d) = V4\(([^)]+)\)/g))l.push(`var r${u}=${n}(${s});`);for(let[,u,s,f,c,p]of t.matchAll(/result(\d) \+= [VM]4\(([^)]+)\) \* inp_(\d)_(\d)_(\d);/g)){let a=f+c+p;i.has(a)||i.set(a,[]),i.get(a).push(`r${u}+=${e?_:n}(${s})*a;`)}if(i.size!==(e?36:9))throw Error("ArtCNN weights");for(let[u,s]of i){let[f,c,p]=u.split("").map(Number),a=`clamp(p+vec2i(${c-1},${p-1}),vec2i(0),size-vec2i(1))`,V=e?`${n}(textureLoad(src,${a}*2+vec2i(${f%2},${f>>1}),0))`:`${o?"f16":"f32"}(dot(textureLoad(src,${a},0).rgb,vec3f(.2126,.7152,.0722)))`;l.push(`{let a=${V};${s.join("")}}`)}for(let u=0;u<(x?1:4);u++){let s=x?"p":`p*2+vec2i(${u%2},${u>>1})`,f=`vec4f(r${u})`;e>0&&e<5&&(f=`max(${f},vec4f(0))`),e===5&&(f+=`+textureLoad(residual,${s},0)`),l.push(`textureStore(dst,${s},${f});`)}return l.join(`
-`)+"}"}async function q(t,e,o){let{width:n,height:_}=e,x=p=>t.createTexture({size:[n*p,_*p],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}),l=x(2),i=x(2),u=x(2),s=x(1),f=[e,l,i,u,i,u,i,s],c=await Promise.all(j.split("//!DESC").slice(1,8).map(async(p,a)=>{let V=t.createShaderModule({code:g4(p,a,o),label:"ArtCNN "+a}),T=await t.createComputePipelineAsync({layout:"auto",compute:{module:V,entryPoint:"main"}}),K=f.slice(a,a+2);a===5&&K.push(l);let v4=t.createBindGroup({layout:T.getBindGroupLayout(0),entries:K.map((d4,m4)=>({binding:m4,resource:d4.createView()}))});return{pipeline:T,group:v4}}));return{getOutputTexture:()=>s,record(p){let a=p.beginComputePass();for(let{pipeline:V,group:T}of c)a.setPipeline(V),a.setBindGroup(0,T),a.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(_/8));a.end()}}}var Y=`
+ `],i=new Map;for(let[,s,u]of t.matchAll(/V4 result(\d) = V4\(([^)]+)\)/g))l.push(`var r${s}=${n}(${u});`);for(let[,s,u,f,p,c]of t.matchAll(/result(\d) \+= [VM]4\(([^)]+)\) \* inp_(\d)_(\d)_(\d);/g)){let a=f+p+c;i.has(a)||i.set(a,[]),i.get(a).push(`r${s}+=${e?o:n}(${u})*a;`)}if(i.size!==(e?36:9))throw Error("ArtCNN weights");for(let[s,u]of i){let[f,p,c]=s.split("").map(Number),a=`clamp(p+vec2i(${p-1},${c-1}),vec2i(0),size-vec2i(1))`,d=e?`${n}(textureLoad(src,${a}*2+vec2i(${f%2},${f>>1}),0))`:`${_?"f16":"f32"}(dot(textureLoad(src,${a},0).rgb,vec3f(.2126,.7152,.0722)))`;l.push(`{let a=${d};${u.join("")}}`)}for(let s=0;s<(x?1:4);s++){let u=x?"p":`p*2+vec2i(${s%2},${s>>1})`,f=`vec4f(r${s})`;e>0&&e<5&&(f=`max(${f},vec4f(0))`),e===5&&(f+=`+textureLoad(residual,${u},0)`),l.push(`textureStore(dst,${u},${f});`)}return l.join(`
+`)+"}"}async function _0(t,e,_){let{width:n,height:o}=e,x=c=>t.createTexture({size:[n*c,o*c],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}),l=x(2),i=x(2),s=x(2),u=x(1),f=[e,l,i,s,i,s,i,u],p=await Promise.all(n0.split("//!DESC").slice(1,8).map(async(c,a)=>{let d=t.createShaderModule({code:O4(c,a,_),label:"ArtCNN "+a}),w=await t.createComputePipelineAsync({layout:"auto",compute:{module:d,entryPoint:"main"}}),T=f.slice(a,a+2);a===5&&T.push(l);let k=t.createBindGroup({layout:w.getBindGroupLayout(0),entries:T.map((A,z)=>({binding:z,resource:A.createView()}))});return{pipeline:w,group:k}}));return{getOutputTexture:()=>u,record(c){let a=c.beginComputePass();for(let{pipeline:d,group:w}of p)a.setPipeline(d),a.setBindGroup(0,w),a.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(o/8));a.end()}}}var o0=`
  let xy = min(vec2u(sampleUV * vec2f(textureDimensions(original)) * 2.0), textureDimensions(original)*2u-vec2u(1));
- let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];
- let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));`;var y4=`#version 300 es
+ let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];`,x0=o0+"let processed = source + vec3f(y);",i0=o0+"let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));";var N4=`#version 300 es
 out vec2 uv;
 void main(){
  vec2 p=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);
  uv=vec2(p.x,1.-p.y);
  gl_Position=vec4(p*2.-1.,0.,1.);
-}`,h4=`#version 300 es
+}`,T4=`#version 300 es
 precision highp float;
 uniform sampler2D frame;
 uniform vec2 size;
@@ -7295,7 +7749,7 @@ void main(){
  float contrast=dot(hi-lo,vec3(.2126,.7152,.0722));
  vec3 sharp=v+(v-base)*(.85*smoothstep(.03,.25,contrast));
  color=vec4(mix(base,clamp(sharp,lo,hi),params.x),1.);
-}`,S=class{constructor(e,o){let n=this.gl=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1});if(!n)throw Error("WEBGL_UNAVAILABLE");e.addEventListener("webglcontextlost",()=>o(Error("GPU_LOST")),{once:!0});let _=n.createProgram();for(let[x,l]of[[n.VERTEX_SHADER,y4],[n.FRAGMENT_SHADER,h4]]){let i=n.createShader(x);if(n.shaderSource(i,l),n.compileShader(i),!n.getShaderParameter(i,n.COMPILE_STATUS))throw Error(n.getShaderInfoLog(i));n.attachShader(_,i),n.deleteShader(i)}if(n.linkProgram(_),!n.getProgramParameter(_,n.LINK_STATUS))throw Error(n.getProgramInfoLog(_));n.useProgram(_),n.bindTexture(n.TEXTURE_2D,n.createTexture());for(let x of[n.TEXTURE_WRAP_S,n.TEXTURE_WRAP_T])n.texParameteri(n.TEXTURE_2D,x,n.CLAMP_TO_EDGE);for(let x of[n.TEXTURE_MAG_FILTER,n.TEXTURE_MIN_FILTER])n.texParameteri(n.TEXTURE_2D,x,n.LINEAR);n.uniform2f(n.getUniformLocation(_,"size"),e.width/2,e.height/2),this.params=n.getUniformLocation(_,"params"),n.viewport(0,0,e.width,e.height)}render(e,o,n){let _=this.gl;if(n&&_.texImage2D(_.TEXTURE_2D,0,_.RGBA,_.RGBA,_.UNSIGNED_BYTE,e),_.uniform4fv(this.params,o),_.drawArrays(_.TRIANGLES,0,3),!this.ready&&_.getError()!==_.NO_ERROR)throw Error("WEBGL_FRAME");this.ready=!0;let x=_.fenceSync(_.SYNC_GPU_COMMANDS_COMPLETE,0);return _.flush(),new Promise((l,i)=>{let u=()=>{if(!this.gl)return l();let s=_.clientWaitSync(x,0,0);if(s===_.TIMEOUT_EXPIRED)return setTimeout(u,2);_.deleteSync(x),s===_.WAIT_FAILED?i(Error("GPU_LOST")):l()};setTimeout(u,1)})}dispose(){this.gl?.getExtension("WEBGL_lose_context")?.loseContext(),this.gl=null}},Z=`
+}`,G=class{constructor(e,_){let n=this.gl=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1});if(!n)throw Error("WEBGL_UNAVAILABLE");e.addEventListener("webglcontextlost",()=>_(Error("GPU_LOST")),{once:!0});let o=n.createProgram();for(let[x,l]of[[n.VERTEX_SHADER,N4],[n.FRAGMENT_SHADER,T4]]){let i=n.createShader(x);if(n.shaderSource(i,l),n.compileShader(i),!n.getShaderParameter(i,n.COMPILE_STATUS))throw Error(n.getShaderInfoLog(i));n.attachShader(o,i),n.deleteShader(i)}if(n.linkProgram(o),!n.getProgramParameter(o,n.LINK_STATUS))throw Error(n.getProgramInfoLog(o));n.useProgram(o),n.bindTexture(n.TEXTURE_2D,n.createTexture());for(let x of[n.TEXTURE_WRAP_S,n.TEXTURE_WRAP_T])n.texParameteri(n.TEXTURE_2D,x,n.CLAMP_TO_EDGE);for(let x of[n.TEXTURE_MAG_FILTER,n.TEXTURE_MIN_FILTER])n.texParameteri(n.TEXTURE_2D,x,n.LINEAR);n.uniform2f(n.getUniformLocation(o,"size"),e.width/2,e.height/2),this.params=n.getUniformLocation(o,"params"),n.viewport(0,0,e.width,e.height)}render(e,_,n){let o=this.gl;if(n&&o.texImage2D(o.TEXTURE_2D,0,o.RGBA,o.RGBA,o.UNSIGNED_BYTE,e),o.uniform4fv(this.params,_),o.drawArrays(o.TRIANGLES,0,3),!this.ready&&o.getError()!==o.NO_ERROR)throw Error("WEBGL_FRAME");this.ready=!0;let x=o.fenceSync(o.SYNC_GPU_COMMANDS_COMPLETE,0);return o.flush(),new Promise((l,i)=>{let s=()=>{if(!this.gl)return l();let u=o.clientWaitSync(x,0,0);if(u===o.TIMEOUT_EXPIRED)return setTimeout(s,2);o.deleteSync(x),u===o.WAIT_FAILED?i(Error("GPU_LOST")):l()};setTimeout(s,1)})}dispose(){this.gl?.getExtension("WEBGL_lose_context")?.loseContext(),this.gl=null}},r0=`
  let dim=vec2f(textureDimensions(enhanced));
  let px=sampleUV*dim-.5;
  let t=fract(px);
@@ -7315,10 +7769,10 @@ void main(){
    v+=row*wy[j];
  }
  let contrast=dot(hi-lo,vec3f(.2126,.7152,.0722));
- let processed=clamp(v+(v-source)*(.85*smoothstep(.03,.25,contrast)),lo,hi);`,J=`fn cubic(t:f32)->vec4f{
+ let processed=clamp(v+(v-source)*(.85*smoothstep(.03,.25,contrast)),lo,hi);`,l0=`fn cubic(t:f32)->vec4f{
  return vec4f(0,1,0,0)+t*(vec4f(-.5,0,.5,0)+t*(vec4f(1,-2.5,2,-.5)+t*vec4f(-.5,1.5,-1.5,.5)));
-}`;h();h();var I=class{constructor({device:t,inputTexture:e}){this.deferredFactories=[],this.resolvedDeferred=null,this.resolvedDeferredTail=null,this.device=t,this.pipelines=[],this.currentTexture=e}add(t,e){let o=new t({device:this.device,inputTexture:this.currentTexture,...e??{}});return this.append(o),o}append(t){if(t==null)return null;if(this.pipelines.push(t),this.currentTexture=t.getOutputTexture(),typeof t.getDeferredPipeline=="function"){let e=t.getDeferredPipeline.bind(t);this.deferredFactories.push(o=>e(o)),this.resolvedDeferred=null,this.resolvedDeferredTail=null}return t}getTailTexture(){return this.currentTexture}resolveDeferred(){if(this.deferredFactories.length===0)return Object.freeze([]);if(this.resolvedDeferred&&this.resolvedDeferredTail===this.currentTexture)return this.resolvedDeferred;let t=[],e=this.currentTexture;for(let o=0;o<this.deferredFactories.length;o+=1){let n=this.deferredFactories[o](e);n!=null&&(t.push(n),e=n.getOutputTexture())}return this.resolvedDeferred=Object.freeze(t),this.resolvedDeferredTail=this.currentTexture,this.resolvedDeferred}getOutputTexture(){let t=this.resolveDeferred();return t.length>0?t[t.length-1].getOutputTexture():this.currentTexture}get outputTexture(){return this.getOutputTexture()}getExecutionOrder(){return[...this.pipelines,...this.resolveDeferred()]}async pass(t){await v(t,this.getExecutionOrder())}updateParam(t,e){let o=this.getExecutionOrder();for(let n=0;n<o.length;n+=1)try{o[n].updateParam(t,e)}catch{}}};v0();E0();q0();C1();X1();T2();u4();async function s4(t){let e=[],o=()=>Object.fromEntries(["setPipeline","setBindGroup","dispatchWorkgroups","draw","end"].map(n=>[n,(..._)=>e.push([n,_])]));return await v({beginComputePass:n=>(e.push(["beginComputePass",[n]]),o()),beginRenderPass:n=>(e.push(["beginRenderPass",[n]]),o())},[t]),n=>{let _;for(let[x,l]of e)x==="beginComputePass"||x==="beginRenderPass"?_=n[x](...l):_[x](...l)}}function b4(t,e,o){let n="",_=0,x=new RegExp(`\\b${e}\\(`,"g");for(let l;l=x.exec(t);){let i=x.lastIndex,u=1;for(;u&&i<t.length;)t[i]==="("&&u++,t[i]===")"&&u--,i++;n+=t.slice(_,l.index)+o(t.slice(l.index,i)),_=x.lastIndex=i}return n+t.slice(_)}function M4(t){return!t.includes("// Layer: Anime4K")||!t.includes("var result: vec4f")?t:(t=t.replace(/\bvec4f\b/g,"vec4h").replace(/mat4x4<f32>/g,"mat4x4<f16>").replace(/value: f32/g,"value: f16"),t=b4(t,"textureLoad",e=>`vec4h(${e})`),t=t.replace(/textureStore\(([^;]+), result\);/g,"textureStore($1, vec4f(result));"),`enable f16;
-${t}`)}function f4(t,e){return e?new Proxy(t,{get(o,n){if(n==="createShaderModule")return x=>o.createShaderModule({...x,code:M4(x.code)});let _=Reflect.get(o,n,o);return typeof _=="function"?_.bind(o):_}}):t}var F=`
+}`;b();b();var F=class{constructor({device:t,inputTexture:e}){this.deferredFactories=[],this.resolvedDeferred=null,this.resolvedDeferredTail=null,this.device=t,this.pipelines=[],this.currentTexture=e}add(t,e){let _=new t({device:this.device,inputTexture:this.currentTexture,...e??{}});return this.append(_),_}append(t){if(t==null)return null;if(this.pipelines.push(t),this.currentTexture=t.getOutputTexture(),typeof t.getDeferredPipeline=="function"){let e=t.getDeferredPipeline.bind(t);this.deferredFactories.push(_=>e(_)),this.resolvedDeferred=null,this.resolvedDeferredTail=null}return t}getTailTexture(){return this.currentTexture}resolveDeferred(){if(this.deferredFactories.length===0)return Object.freeze([]);if(this.resolvedDeferred&&this.resolvedDeferredTail===this.currentTexture)return this.resolvedDeferred;let t=[],e=this.currentTexture;for(let _=0;_<this.deferredFactories.length;_+=1){let n=this.deferredFactories[_](e);n!=null&&(t.push(n),e=n.getOutputTexture())}return this.resolvedDeferred=Object.freeze(t),this.resolvedDeferredTail=this.currentTexture,this.resolvedDeferred}getOutputTexture(){let t=this.resolveDeferred();return t.length>0?t[t.length-1].getOutputTexture():this.currentTexture}get outputTexture(){return this.getOutputTexture()}getExecutionOrder(){return[...this.pipelines,...this.resolveDeferred()]}async pass(t){await m(t,this.getExecutionOrder())}updateParam(t,e){let _=this.getExecutionOrder();for(let n=0;n<_.length;n+=1)try{_[n].updateParam(t,e)}catch{}}};V0();R0();x1();B1();_2();D2();g4();async function h4(t){let e=[],_=()=>Object.fromEntries(["setPipeline","setBindGroup","dispatchWorkgroups","draw","end"].map(n=>[n,(...o)=>e.push([n,o])]));return await m({beginComputePass:n=>(e.push(["beginComputePass",[n]]),_()),beginRenderPass:n=>(e.push(["beginRenderPass",[n]]),_())},[t]),n=>{let o;for(let[x,l]of e)x==="beginComputePass"||x==="beginRenderPass"?o=n[x](...l):o[x](...l)}}function S4(t,e,_){let n="",o=0,x=new RegExp(`\\b${e}\\(`,"g");for(let l;l=x.exec(t);){let i=x.lastIndex,s=1;for(;s&&i<t.length;)t[i]==="("&&s++,t[i]===")"&&s--,i++;n+=t.slice(o,l.index)+_(t.slice(l.index,i)),o=x.lastIndex=i}return n+t.slice(o)}function E4(t){return!t.includes("// Layer: Anime4K")||!t.includes("var result: vec4f")?t:(t=t.replace(/\bvec4f\b/g,"vec4h").replace(/mat4x4<f32>/g,"mat4x4<f16>").replace(/value: f32/g,"value: f16"),t=S4(t,"textureLoad",e=>`vec4h(${e})`),t=t.replace(/textureStore\(([^;]+), result\);/g,"textureStore($1, vec4f(result));"),`enable f16;
+${t}`)}function M4(t,e){return e?new Proxy(t,{get(_,n){if(n==="createShaderModule")return x=>_.createShaderModule({...x,code:E4(x.code)});let o=Reflect.get(_,n,_);return typeof o=="function"?o.bind(_):o}}):t}var Y=`
 struct VertexOutput { @builtin(position) position: vec4f, @location(0) uv: vec2f }
 @vertex fn vertexMain(@builtin(vertex_index) index: u32) -> VertexOutput {
   let p = array(vec2f(-1, -1), vec2f(3, -1), vec2f(-1, 3));
@@ -7347,18 +7801,43 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
   let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;
   if (divider >= 0.0 && abs(uv.x - divider) < 1.0 / params.width) { return vec4f(0.81, 0.75, 1.0, 1); }
   return vec4f(clamp(mix(source, processed, params.strength), vec3f(0), vec3f(1)), 1);
-}`,k=class{constructor(e,o,n,{onStats:_,onError:x,onFirstFrame:l}){Object.assign(this,{video:e,canvas:o,settings:n,onStats:_,onError:x,onFirstFrame:l}),this.disposed=!1,this.busy=!1,this.active=!1,this.firstFrame=!1,this.frames=0,this.skipped=0,this.pendingFrame=!1,this.totalMs=0,this.paramData=new Float32Array(4),this.needsComposite=!1,this.sourceVersion=0,this.statsStart=performance.now(),this.refresh=()=>{!this.active||document.hidden||(this.video.paused&&this.lastStats&&this.onStats({...this.lastStats,paused:!0}),this.draw().catch(i=>this.fail(i)))},this.seek=()=>{this.sourceVersion++,this.refresh()},this.resume=()=>{this.frames=this.totalMs=this.skipped=0,this.statsStart=performance.now(),this.refresh()},this.visibility=()=>{document.hidden||(this.sourceVersion++,this.resume())}}async initialize(){if(this.settings.mode!=="light"&&!navigator.gpu)throw new Error("WEBGPU_UNAVAILABLE");if(this.video.readyState<2||!this.video.videoWidth)throw new Error("VIDEO_NOT_READY");let e=document.createElement("canvas");e.width=e.height=1;let o=e.getContext("2d",{willReadFrequently:!0});o.drawImage(this.video,0,0,1,1),o.getImageData(0,0,1,1),this.width=this.video.videoWidth,this.height=this.video.videoHeight;let n=this.settings.mode==="light",_=await navigator.gpu?.requestAdapter({powerPreference:"high-performance"}).catch(()=>null);if(this.disposed)return;if(n&&!_)return[this.canvas.width,this.canvas.height]=A(this.width,this.height,"light",8192),this.light=new S(this.canvas,p=>this.fail(p)),this.begin();if(!_)throw new Error("GPU_UNAVAILABLE");if(this.disposed)return;if(!n&&this.settings.precision==="f16"&&!_.features.has("shader-f16"))throw new Error("FP16_UNAVAILABLE");if(this.device=await _.requestDevice({requiredFeatures:!n&&this.settings.precision==="f16"?["shader-f16"]:[]}),this.disposed){this.device.destroy();return}this.device.lost.then(p=>{this.disposed||this.fail(new Error(`GPU_LOST: ${p.message}`))}),this.device.addEventListener("uncapturederror",p=>{this.disposed||this.fail(p.error)});let x=this.device;this.width=this.video.videoWidth,this.height=this.video.videoHeight;let[l,i]=A(this.width,this.height,this.settings.mode,x.limits.maxTextureDimension2D);if(this.canvas.width=l,this.canvas.height=i,this.context=this.canvas.getContext("webgpu"),!this.context)throw new Error("GPU_CONTEXT_UNAVAILABLE");let u=navigator.gpu.getPreferredCanvasFormat();this.context.configure({device:x,format:u,alphaMode:"opaque",colorSpace:"srgb"}),x.pushErrorScope("validation"),this.input=x.createTexture({label:"Anime Enhance: decoded frame",size:[this.width,this.height],format:n?"rgba8unorm":"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT}),this.sampler=x.createSampler({magFilter:"linear",minFilter:"linear"});let s=this.settings.mode==="art";if(n)this.chain={getOutputTexture:()=>this.input,record:()=>{}};else if(s){if(this.chain=await q(x,this.input,this.settings.precision==="f16"),this.disposed)return}else this.chain=new I({device:f4(x,this.settings.precision==="f16"),inputTexture:this.input}),this.chain.add(P),this.settings.mode==="clean"?this.chain.add(R):this.settings.mode!=="fast"&&this.chain.add(this.settings.mode==="soft"?z:this.settings.mode==="hq"?D:U),["clean","soft"].includes(this.settings.mode)||this.chain.add(this.settings.mode==="hq"?B:G);let f=x.createShaderModule({label:"Anime Enhance: compare and blend",code:s||n?(n?J+F:F).replace("let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;",n?Z:Y):F});if(this.pipeline=await x.createRenderPipelineAsync({layout:"auto",vertex:{module:f,entryPoint:"vertexMain"},fragment:{module:f,entryPoint:"fragmentMain",targets:[{format:u}]},primitive:{topology:"triangle-list"}}),this.disposed)return;this.params=x.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.bindGroup=x.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.input.createView()},{binding:2,resource:this.chain.getOutputTexture().createView()},{binding:3,resource:{buffer:this.params}}]}),this.record=s||n?this.chain.record:await s4(this.chain);let c=await x.popErrorScope();if(c)throw c;if(!this.disposed)return this.begin()}async begin(){this.active=!0,this.statsStart=performance.now();for(let e of["seeked","loadeddata"])this.video.addEventListener(e,this.seek);this.video.addEventListener("pause",this.refresh),this.video.addEventListener("play",this.resume),document.addEventListener("visibilitychange",this.visibility),await this.draw(),this.schedule()}update(e){this.settings=e,this.needsComposite=!0,this.refresh()}schedule(){!this.active||this.disposed||(this.video.requestVideoFrameCallback?this.callback=this.video.requestVideoFrameCallback(()=>{this.sourceVersion++,this.schedule(),!document.hidden&&this.draw().catch(e=>this.fail(e))}):this.callback=requestAnimationFrame(()=>{this.schedule(),!document.hidden&&!this.video.paused&&this.lastTime!==this.video.currentTime&&(this.lastTime=this.video.currentTime,this.sourceVersion++,this.draw().catch(e=>this.fail(e)))}))}async draw(){if(this.disposed||!this.active||this.video.readyState<2)return;if(this.busy){this.pendingFrame&&this.skipped++,this.pendingFrame=!0;return}if(this.width!==this.video.videoWidth||this.height!==this.video.videoHeight)return;let e=!this.firstFrame||this.renderedVersion!==this.sourceVersion;if(!e&&!this.needsComposite)return;this.busy=!0,this.pendingFrame=!1,this.needsComposite=!1,this.renderedVersion=this.sourceVersion;let o=performance.now();try{let{device:n,settings:_}=this;if(this.paramData.set([_.strength/100,_.compare?_.split/100:-1,_.compare&&_.comparison==="side"?1:0,this.canvas.width]),this.light)await this.light.render(this.video,this.paramData,e);else{n.queue.writeBuffer(this.params,0,this.paramData);let l=n.createCommandEncoder();if(e&&(n.queue.copyExternalImageToTexture({source:this.video},{texture:this.input},[this.width,this.height]),this.record(l)),this.disposed)return;let i=l.beginRenderPass({colorAttachments:[{view:this.context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});i.setPipeline(this.pipeline),i.setBindGroup(0,this.bindGroup),i.draw(3),i.end(),n.queue.submit([l.finish()]),await n.queue.onSubmittedWorkDone()}if(this.disposed)return;this.firstFrame?e&&(this.frames++,this.totalMs+=performance.now()-o):(this.firstFrame=!0,this.onFirstFrame(),this.statsStart=performance.now());let x=performance.now()-this.statsStart;x>=1e3&&this.frames&&(this.lastStats={fps:Math.round(this.frames*1e3/x),ms:Math.round(this.totalMs/this.frames),precision:this.light?"gl":this.settings.mode==="light"?"gpu":this.settings.precision,paused:this.video.paused,skipped:this.skipped,input:[this.width,this.height],output:[this.canvas.width,this.canvas.height]},this.onStats(this.lastStats),this.frames=this.skipped=this.totalMs=0,this.statsStart=performance.now())}finally{this.busy=!1,this.pendingFrame&&!this.disposed&&!document.hidden&&(this.pendingFrame=!1,queueMicrotask(()=>this.refresh()))}}fail(e){this.disposed||(this.dispose(),this.onError(e))}dispose(){if(!this.disposed){this.disposed=!0,this.active=!1,this.callback!==void 0&&(this.video.cancelVideoFrameCallback?this.video.cancelVideoFrameCallback(this.callback):cancelAnimationFrame(this.callback));for(let e of["seeked","loadeddata"])this.video.removeEventListener(e,this.seek);this.video.removeEventListener("pause",this.refresh),this.video.removeEventListener("play",this.resume),document.removeEventListener("visibilitychange",this.visibility),this.canvas.hidden=!0,this.canvas.style.visibility="hidden",this.light?.dispose(),this.context?.unconfigure(),this.device?.destroy()}}};var a4=`
+}`,P=class{constructor(e,_,n,{onStats:o,onError:x,onFirstFrame:l}){Object.assign(this,{video:e,canvas:_,settings:n,onStats:o,onError:x,onFirstFrame:l}),this.disposed=!1,this.busy=!1,this.active=!1,this.firstFrame=!1,this.frames=0,this.skipped=0,this.pendingFrame=!1,this.totalMs=0,this.paramData=new Float32Array(4),this.needsComposite=!1,this.sourceVersion=0,this.statsStart=performance.now(),this.refresh=()=>{!this.active||document.hidden||(this.video.paused&&this.lastStats&&this.onStats({...this.lastStats,paused:!0}),this.draw().catch(i=>this.fail(i)))},this.seek=()=>{this.sourceVersion++,this.refresh()},this.resume=()=>{this.frames=this.totalMs=this.skipped=0,this.statsStart=performance.now(),this.refresh()},this.visibility=()=>{document.hidden||(this.sourceVersion++,this.resume())}}async initialize(e=!1){if(this.settings.mode!=="light"&&!navigator.gpu)throw new Error("WEBGPU_UNAVAILABLE");if(this.video.readyState<2||!this.video.videoWidth)throw new Error("VIDEO_NOT_READY");let _=document.createElement("canvas");_.width=_.height=1;let n=_.getContext("2d",{willReadFrequently:!0});n.drawImage(this.video,0,0,1,1),n.getImageData(0,0,1,1),this.width=this.video.videoWidth,this.height=this.video.videoHeight;let o=this.settings.mode==="light",x=o&&e?null:await navigator.gpu?.requestAdapter({powerPreference:"high-performance"}).catch(()=>null);if(this.disposed)return;if(o&&!x)return[this.canvas.width,this.canvas.height]=B(this.width,this.height,"light",8192),this.light=new G(this.canvas,d=>this.fail(d)),this.begin();if(!x)throw new Error("GPU_UNAVAILABLE");if(this.disposed)return;if(!o&&this.settings.precision==="f16"&&!x.features.has("shader-f16"))throw new Error("FP16_UNAVAILABLE");if(this.device=await x.requestDevice({requiredFeatures:!o&&this.settings.precision==="f16"?["shader-f16"]:[]}),this.disposed){this.device.destroy();return}this.device.lost.then(d=>{this.disposed||this.fail(new Error(`GPU_LOST: ${d.message}`))}),this.device.addEventListener("uncapturederror",d=>{this.disposed||this.fail(d.error)});let l=this.device;this.width=this.video.videoWidth,this.height=this.video.videoHeight;let[i,s]=B(this.width,this.height,this.settings.mode,l.limits.maxTextureDimension2D);if(this.canvas.width=i,this.canvas.height=s,this.context=this.canvas.getContext("webgpu"),!this.context)throw new Error("GPU_CONTEXT_UNAVAILABLE");let u=navigator.gpu.getPreferredCanvasFormat();this.context.configure({device:l,format:u,alphaMode:"opaque",colorSpace:"srgb"}),l.pushErrorScope("validation"),this.input=l.createTexture({label:"Anime Enhance: decoded frame",size:[this.width,this.height],format:o?"rgba8unorm":"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT}),this.sampler=l.createSampler({magFilter:"linear",minFilter:"linear"});let f=this.settings.mode==="cu",p=this.settings.mode==="art"||f;if(o)this.chain={getOutputTexture:()=>this.input,record:()=>{}};else if(p){if(this.chain=await(f?t0:_0)(l,this.input,this.settings.precision==="f16"),this.disposed)return}else this.chain=new F({device:M4(l,this.settings.precision==="f16"),inputTexture:this.input}),this.chain.add(R),this.settings.mode==="clean"?this.chain.add(j):this.settings.mode!=="fast"&&this.chain.add(this.settings.mode==="soft"?H:this.settings.mode==="hq"?K:$),["clean","soft"].includes(this.settings.mode)||this.chain.add(this.settings.mode==="hq"?X:W);let c=l.createShaderModule({label:"Anime Enhance: compare and blend",code:p||o?(o?l0+Y:Y).replace("let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;",o?r0:f?x0:i0):Y});if(this.pipeline=await l.createRenderPipelineAsync({layout:"auto",vertex:{module:c,entryPoint:"vertexMain"},fragment:{module:c,entryPoint:"fragmentMain",targets:[{format:u}]},primitive:{topology:"triangle-list"}}),this.disposed)return;this.params=l.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.bindGroup=l.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.input.createView()},{binding:2,resource:this.chain.getOutputTexture().createView()},{binding:3,resource:{buffer:this.params}}]}),this.record=p||o?this.chain.record:await h4(this.chain);let a=await l.popErrorScope();if(a)throw a;if(!this.disposed)return this.begin()}async begin(){this.active=!0,this.statsStart=performance.now();for(let e of["seeked","loadeddata"])this.video.addEventListener(e,this.seek);this.video.addEventListener("pause",this.refresh),this.video.addEventListener("play",this.resume),document.addEventListener("visibilitychange",this.visibility),await this.draw(),this.schedule()}update(e){this.settings=e,this.needsComposite=!0,this.refresh()}schedule(){!this.active||this.disposed||(this.video.requestVideoFrameCallback?this.callback=this.video.requestVideoFrameCallback(()=>{this.sourceVersion++,this.schedule(),!document.hidden&&this.draw().catch(e=>this.fail(e))}):this.callback=requestAnimationFrame(()=>{this.schedule(),!document.hidden&&!this.video.paused&&this.lastTime!==this.video.currentTime&&(this.lastTime=this.video.currentTime,this.sourceVersion++,this.draw().catch(e=>this.fail(e)))}))}async draw(){if(this.disposed||!this.active||this.video.readyState<2)return;if(this.busy){this.pendingFrame&&this.skipped++,this.pendingFrame=!0;return}if(this.width!==this.video.videoWidth||this.height!==this.video.videoHeight)return;let e=!this.firstFrame||this.renderedVersion!==this.sourceVersion;if(!e&&!this.needsComposite)return;this.busy=!0,this.pendingFrame=!1,this.needsComposite=!1,this.renderedVersion=this.sourceVersion;let _=performance.now();try{let{device:n,settings:o}=this;if(this.paramData.set([o.strength/100,o.compare?o.split/100:-1,o.compare&&o.comparison==="side"?1:0,this.canvas.width]),this.light)await this.light.render(this.video,this.paramData,e);else{n.queue.writeBuffer(this.params,0,this.paramData);let l=n.createCommandEncoder();if(e&&(n.queue.copyExternalImageToTexture({source:this.video},{texture:this.input},[this.width,this.height]),this.record(l)),this.disposed)return;let i=l.beginRenderPass({colorAttachments:[{view:this.context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});i.setPipeline(this.pipeline),i.setBindGroup(0,this.bindGroup),i.draw(3),i.end(),n.queue.submit([l.finish()]),await n.queue.onSubmittedWorkDone()}if(this.disposed)return;this.firstFrame?e&&(this.frames++,this.totalMs+=performance.now()-_):(this.firstFrame=!0,this.onFirstFrame(),this.statsStart=performance.now());let x=performance.now()-this.statsStart;x>=1e3&&this.frames&&(this.lastStats={fps:Math.round(this.frames*1e3/x),ms:Math.round(this.totalMs/this.frames),precision:this.light?"gl":this.settings.mode==="light"?"gpu":this.settings.precision,paused:this.video.paused,skipped:this.skipped,input:[this.width,this.height],output:[this.canvas.width,this.canvas.height]},this.onStats(this.lastStats),this.frames=this.skipped=this.totalMs=0,this.statsStart=performance.now())}finally{this.busy=!1,this.pendingFrame&&!this.disposed&&!document.hidden&&(this.pendingFrame=!1,queueMicrotask(()=>this.refresh()))}}fail(e){this.disposed||(this.dispose(),this.onError(e))}dispose(){if(this.disposed)return;this.disposed=!0,this.active=!1,this.callback!==void 0&&(this.video.cancelVideoFrameCallback?this.video.cancelVideoFrameCallback(this.callback):cancelAnimationFrame(this.callback));for(let n of["seeked","loadeddata"])this.video.removeEventListener(n,this.seek);this.video.removeEventListener("pause",this.refresh),this.video.removeEventListener("play",this.resume),document.removeEventListener("visibilitychange",this.visibility),this.canvas.hidden=!0,this.canvas.style.visibility="hidden",this.light?.dispose();let{device:e,context:_}=this;if(e){let n=()=>{_?.unconfigure(),e.destroy()};e.queue.onSubmittedWorkDone().then(n,n)}}};var b4=`
 :host{all:initial;position:absolute;top:12px;right:12px;z-index:2147483600;pointer-events:none;color-scheme:dark;--ink:#f6f5ff;--fade:#b2afc6;--lilac:#c4acff;--hair:#ffffff16;--base:#171620;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);cursor:default;letter-spacing:normal;text-align:left;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}button,input,select{font:inherit;color:inherit;cursor:pointer;margin:0}button{background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .16s,transform .15s,color .16s,border-color .16s}button:active{transform:scale(.965)}[hidden]{display:none!important}:focus-visible{outline:2px solid #e8dbff;outline-offset:3px}svg{display:block;flex:none}
 .pill{pointer-events:auto;background:#181624e8;box-shadow:0 3px 14px #0003;border:1px solid #ffffff2a;border-radius:20px;padding:0 11px;height:32px;margin-left:auto;transition:opacity .32s,background .2s,transform .18s}.pill:hover{background:#363048}.pill svg{color:var(--lilac)}.badge{font-size:11px;font-weight:650}.pill[data-active=true]{color:#ded0ff;border-color:#c8b3ff66}.pill[aria-expanded=true]{display:none}:host([data-idle]) .pill:not(:focus):not(:hover){opacity:0;pointer-events:none}
 .panel{pointer-events:auto;width:344px;max-width:var(--bound,calc(100vw - 24px));background:var(--base);border:1px solid #ffffff26;border-radius:20px;box-shadow:0 18px 56px #05031366;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#88829966 transparent;transform-origin:top right;animation:enter .24s cubic-bezier(.16,.82,.22,1)}
 @keyframes enter{from{opacity:0;transform:translateY(-5px) scale(.96)}}@keyframes show{from{opacity:0;transform:translateY(-4px)}}@keyframes rise{from{transform:translateY(10px);opacity:.2}}@keyframes blink{50%{opacity:.3}}
-.hero{isolation:isolate;position:relative;overflow:hidden;padding:18px 17px 0;height:100px;display:flex;align-items:flex-start;gap:10px;background:#28213d}.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.sun{animation:rise .75s ease-out}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#181625ef,transparent 90%),linear-gradient(0deg,#171620,transparent 23%)}.brand{font-size:18px;letter-spacing:-.65px;font-weight:700;line-height:24px}.brand span{color:#d6c3ff}.head{margin-right:auto}.message{font-size:11.5px;color:#ddd8ee;margin-top:3px;text-shadow:0 1px 5px #090713;max-width:190px}.switch{width:39px;height:23px;background:#484359;box-shadow:inset 0 0 0 1px #ffffff30;border-radius:20px;padding:3px;justify-content:start;flex-shrink:0}.switch:before{content:"";width:17px;height:17px;background:#fff;border-radius:100%;box-shadow:0 1px 4px #0002;transition:transform .24s cubic-bezier(.3,1.45,.5,1)}.switch[aria-checked=true]{background:var(--lilac)}.switch[aria-checked=true]:before{transform:translateX(16px);background:#241937}.close{background:#18142a77;width:24px;height:24px;border-radius:50%}.close:hover{background:#201c32}.body{padding:0 17px 13px}.row,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}.kicker{color:var(--fade);font-weight:550;font-size:12px}.res{font-size:11px;color:#cec7de}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.modes button{min-width:0;flex-direction:column;gap:4px;padding:9px 0 8px;border:1px solid #ffffff0d;border-radius:12px;color:#d9d6e5;background:#24232f;font-size:12px;font-weight:530;position:relative}.modes button svg{color:#b4aec9}.modes button:hover,.aux:hover,.open:hover{background:#32303e}.modes button[aria-pressed=true]{color:#f5edff;background:#392e51;border-color:#b396f6}.modes button[aria-pressed=true] svg{color:#d1bbff;animation:show .23s}.modes button[aria-pressed=true]:after{content:"";position:absolute;right:8px;top:8px;background:#cdb4ff;border-radius:9px;width:5px;height:5px}.hint{min-height:33px;font-size:11.5px;color:var(--fade);line-height:1.42}.strength{margin-top:12px;font-weight:530}.value{color:var(--lilac);font-weight:600}.track{display:block;width:100%;height:22px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,#ae90ff,var(--lilac) var(--fill),#393747 var(--fill)) center/100% 4px no-repeat;margin:4px 0 9px}.track::-webkit-slider-thumb{-webkit-appearance:none;border-radius:50%;width:14px;height:14px;background:#faf6ff;box-shadow:0 1px 6px #0005;transition:box-shadow .16s}.track:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #c4acff26}
+.hero{isolation:isolate;position:relative;overflow:hidden;padding:18px 17px 0;height:100px;display:flex;align-items:flex-start;gap:10px;background:#28213d}.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.sun{animation:rise .75s ease-out}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#181625ef,transparent 90%),linear-gradient(0deg,#171620,transparent 23%)}.brand{font-size:18px;letter-spacing:-.65px;font-weight:700;line-height:24px}.brand span{color:#d6c3ff}.head{margin-right:auto}.message{font-size:11.5px;color:#ddd8ee;margin-top:3px;text-shadow:0 1px 5px #090713;max-width:190px}.switch{width:39px;height:23px;background:#484359;box-shadow:inset 0 0 0 1px #ffffff30;border-radius:20px;padding:3px;justify-content:start;flex-shrink:0}.switch:before{content:"";width:17px;height:17px;background:#fff;border-radius:100%;box-shadow:0 1px 4px #0002;transition:transform .24s cubic-bezier(.3,1.45,.5,1)}.switch[aria-checked=true]{background:var(--lilac)}.switch[aria-checked=true]:before{transform:translateX(16px);background:#241937}.close{background:#18142a77;width:24px;height:24px;border-radius:50%}.close:hover{background:#201c32}.body{padding:0 17px 13px}.row,summary{display:flex;align-items:center;justify-content:space-between;gap:8px}.kicker{color:var(--fade);font-weight:550;font-size:12px}.res{font-size:11px;color:#cec7de}
+.modes{display:grid;gap:3px;margin:8px 0 0}
+.modes button{min-width:0;gap:10px;padding:7px 10px 7px 9px;border:1px solid transparent;border-radius:12px;color:#edebf6;background:#201f2b;text-align:left;justify-content:flex-start;line-height:1.28}
+.modes button:not([hidden]){animation:show .19s ease-out}
+.glyph{display:grid;place-items:center;flex:none;width:26px;color:#b8accf}
+.copy{display:grid;min-width:0;gap:2px;flex:1}
+.copy strong{font-size:13px;font-weight:570;letter-spacing:-.13px}
+.copy small{color:#bcb8d0;font-size:11.5px}
+.tick{border:1px solid #625e75;width:15px;height:15px;display:grid;place-items:center;border-radius:50%;color:#25163c;flex:none;transition:background .16s}
+.tick svg{opacity:0;transform:scale(.5);transition:opacity .15s,transform .25s cubic-bezier(.15,1.5,.4,1)}
+.modes button:hover,.aux:hover,.open:hover{background:#302e3c}
+.modes button[aria-pressed=true]{color:#fff;background:#352b4b;border-color:#9673da}
+[aria-pressed=true] .copy small,[aria-pressed=true] .glyph{color:#d9c8ff}
+[aria-pressed=true] .tick{background:var(--lilac);border-color:transparent}
+[aria-pressed=true] .tick svg{opacity:1;transform:scale(1);stroke-width:3}
+.more{width:100%;font-size:12px;gap:5px;color:var(--lilac);min-height:30px}
+.more:hover{color:#f5edff}.more svg{transform:rotate(-90deg);flex:none}.more.back svg{order:-1;transform:rotate(90deg)}
+.engine{font-size:11.5px;margin-bottom:8px;color:#d9c8ff}
+.strength{margin-top:4px;font-weight:530}.value{color:var(--lilac);font-weight:600}.track{display:block;width:100%;height:22px;appearance:none;-webkit-appearance:none;background:linear-gradient(90deg,#ae90ff,var(--lilac) var(--fill),#393747 var(--fill)) center/100% 4px no-repeat;margin:4px 0 9px}.track::-webkit-slider-thumb{-webkit-appearance:none;border-radius:50%;width:14px;height:14px;background:#faf6ff;box-shadow:0 1px 6px #0005;transition:box-shadow .16s}.track:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px #c4acff26}
 .tools{display:flex;gap:7px}.aux,.open,select{border:1px solid var(--hair);border-radius:10px;background:#24232f;font-size:12px;font-weight:500;height:34px}.aux{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;position:relative;transition:background .15s}.aux svg{color:var(--lilac)}.aux:has(:checked),.aux:active{background:#392e51;border-color:#b396f6}.aux:focus-within{outline:1px solid var(--lilac)}#compare{position:absolute;inset:0;opacity:0;width:100%;height:100%}.comparison-controls,.split,.inside,.diag{animation:show .2s ease-out}.comparison-controls{margin:11px 0 4px;color:var(--fade);font-size:12px}select{color:var(--ink);height:30px;padding:0 5px}.split{font-size:11px;color:var(--fade);margin-top:9px}.advanced{border-top:1px solid var(--hair);margin-top:14px}summary{cursor:pointer;list-style:none;padding:12px 0 1px;color:var(--fade);font-size:12px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}.summary-label{margin-right:auto}.inside{padding:12px 0 2px;font-size:12px}.inside label{display:flex;align-items:center;gap:6px}.inside input{accent-color:var(--lilac)}.reset{color:var(--lilac);padding:4px}.chart{margin:9px 0;color:var(--fade);font-size:10px}.chart svg{width:100%;height:38px}.chart path{fill:none;stroke:var(--lilac);stroke-width:1.6}.stats{font-size:11px;color:#cebddf;margin:6px 0}.diag{color:#ffcca9;margin:6px 0 12px;font-size:12px}.diag pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:70px;overflow:auto;font:10px monospace}.open{width:100%;margin-top:14px;color:#d8c6ff}.note{font-size:12px;color:var(--fade);margin-top:8px}.note:empty{display:none}:host([data-state=loading]) .message{animation:blink 1s infinite}:host([data-state=error]) .message{color:#ffcfb1}
 :host([data-popup]){position:static;display:block;pointer-events:auto}:host([data-popup]) .panel{border:0;border-radius:0;box-shadow:none;width:100%;max-width:none;animation:none}:host([data-popup]) .close,:host([data-popup]) .pill{display:none}
-:host([data-compact]) .hero{height:74px;padding-top:12px}:host([data-compact]) .modes button{padding:6px 0;gap:2px}:host([data-compact]) .strength{margin-top:5px}:host([data-compact]) .modes{margin:6px 0}:host([data-compact]) .advanced{margin-top:9px}
+:host([data-compact]) .hero{height:63px;padding-top:8px}:host([data-compact]) .modes button{padding:3px 7px;gap:7px}:host([data-compact]) .strength{margin-top:5px}:host([data-compact]) .modes{margin:5px 0 0}:host([data-compact]) .advanced{margin-top:9px}
+:host([data-compact]) .copy{gap:0}
+:host([data-compact]) .more{min-height:25px}
+:host([data-compact]) .track{margin:0 0 6px}
+:host([data-compact]) .strength{margin-top:0}
+:host([data-popup]) .hero{height:82px}
+:host([data-popup]) .modes button{padding-top:6px;padding-bottom:6px}
+:host([data-popup]) .advanced,:host([data-popup]) .open{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-`,p4=`<svg class="scene" viewBox="0 0 344 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+`,L4=`<svg class="scene" viewBox="0 0 344 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#393066"/><stop offset=".48" stop-color="#ae79b1"/><stop offset=".77" stop-color="#ffac91"/><stop offset="1" stop-color="#ffdb9a"/></linearGradient></defs>
 <path fill="url(#sky)" d="M0 0H344V100H0z"/>
 <g fill="#fae8ff"><circle cx="189" cy="12" r="1"/><circle cx="215" cy="21" r=".8"/><circle cx="152" cy="28" r=".6"/><path d="M168 19l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>
@@ -7371,18 +7850,19 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
 <g fill="#211c37"><path d="M255 86l16-7 14-1 9-5 9 1 24-12 17-3v41H0V71l138 11 56 7z"/><path d="M276 50h3l1 34h-4zm18 0h3v29h-4zM271 47q15 4 31-1l-2 5q-14 3-27 0zm2 9h27v2h-27zm12-5h3v6h-3z"/>
 <path d="M318 74V42h2v32zm-7-24h16v1h-16zm2-6h12v1h-12z"/></g>
 <path d="M312 45q-15 3-28-4m39 4q13 1 24-9M312 50q-14 2-26-2m39 2q11 0 21-7" fill="none" stroke="#282141" stroke-width=".8"/>
-<path stroke="#49345d" stroke-linecap="round" fill="none" d="M217 38q3-1 5 2 1-4 5-4m-21 7 3 1 2-2m18-13 3 1 2-2"/></svg>`;var L4={auto:"M12 2a10 10 0 1 1-9 6m5 8 4-10 4 10m-7-3h6M4 1v6M1 4h6",logo:"M12 2 3 12l9 10 9-10zM7 12l5-5 5 5-5 5z",art:"M4 20 16 3l5 4L7 21l-4 1zM14 6l5 4M3 4v5m-2-2.5h5m12 10v5m-2-2.5h5",light:"M4 19Q1 8 20 3q2 18-14 16m-3 3L15 10",fast:"M14 2 4 14h7l-1 8 10-12h-7z",anime:"m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",hq:"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 2v5m-2.5-2.5h5",clean:"M3 12h2m3-4v8m4-12v16m4-11v6m4-5v4",soft:"M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0",close:"M6 6l12 12M6 18 18 6",compare:"M12 3v18M9 5H4v14h5m6-14h5v14h-5",eye:"M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",arrow:"m6 9 6 6 6-6",open:"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"},L=(t,e=18)=>`<svg width="${e}" height="${e}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${L4[t]}"/></svg>`,E=class{constructor(e,o,n,_=!1){this.history=[],this.popup=_,this.host=document.createElement("anime-enhance-ui"),this.host.toggleAttribute("data-popup",_),this.root=this.host.attachShadow({mode:"open"}),this.root.innerHTML=`<style>${a4}
-  .modes{grid-template-columns:repeat(6,minmax(0,1fr))}.modes button{grid-column:span 2}.modes [data-mode=art],.modes [data-mode=auto]{grid-column:span 3;flex-direction:row;padding:8px;gap:8px}.tag{font-size:10px;color:#c5bbdc;font-weight:400}.peek{touch-action:none;user-select:none}.peek[aria-pressed=true]{color:#cebcff;background:#413459}
+<path stroke="#49345d" stroke-linecap="round" fill="none" d="M217 38q3-1 5 2 1-4 5-4m-21 7 3 1 2-2m18-13 3 1 2-2"/></svg>`;var C4={cu:"M3 9v6m4-10v14m5-12v10m5-7v4m4-3v2",check:"m5 12 4 4L19 6",auto:"M12 2a10 10 0 1 1-9 6m5 8 4-10 4 10m-7-3h6M4 1v6M1 4h6",logo:"M12 2 3 12l9 10 9-10zM7 12l5-5 5 5-5 5z",art:"M4 20 16 3l5 4L7 21l-4 1zM14 6l5 4M3 4v5m-2-2.5h5m12 10v5m-2-2.5h5",light:"M4 19Q1 8 20 3q2 18-14 16m-3 3L15 10",fast:"M4 4h16v16H4zM4 16l5-5 3 3 3-4 5 6M9 8h.1",anime:"m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",hq:"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 2v5m-2.5-2.5h5",clean:"M3 12h2m3-4v8m4-12v16m4-11v6m4-5v4",soft:"M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0",close:"M6 6l12 12M6 18 18 6",compare:"M12 3v18M9 5H4v14h5m6-14h5v14h-5",eye:"M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",arrow:"m6 9 6 6 6-6",open:"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"},L=(t,e=18)=>`<svg width="${e}" height="${e}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${C4[t]}"/></svg>`,D=class{constructor(e,_,n,o=!1){this.history=[],this.popup=o,this.host=document.createElement("anime-enhance-ui"),this.host.toggleAttribute("data-popup",o),this.root=this.host.attachShadow({mode:"open"}),this.root.innerHTML=`<style>${b4}
+.peek{touch-action:none;user-select:none}.peek[aria-pressed=true]{color:#cebcff;background:#413459}
   </style>
   <button class="pill" aria-expanded="false" aria-label="\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Anime Enhance" title="Anime Enhance">${L("logo")}<span class="badge">AE</span></button>
   <section class="panel" hidden aria-label="Anime Enhance">
-  <header class="hero">${p4}<div class="head"><div class="brand">Anime <span>Enhance</span></div><div class="message" role="status">\u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E</div></div><button class="switch" role="switch" aria-label="\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0432\u0438\u0434\u0435\u043E"></button><button class="close" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C">${L("close",16)}</button></header>
+  <header class="hero">${L4}<div class="head"><div class="brand">Anime <span>Enhance</span></div><div class="message" role="status">\u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E</div></div><button class="switch" role="switch" aria-label="\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0432\u0438\u0434\u0435\u043E"></button><button class="close" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C">${L("close",16)}</button></header>
   <div class="body">
   <div class="diag" hidden><span></span><details><summary>\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438</summary><pre></pre></details></div>
-  <div class="row"><span class="kicker">\u0420\u0435\u0436\u0438\u043C</span><span class="res"></span></div>
-  <div class="modes" role="group" aria-label="\u0420\u0435\u0436\u0438\u043C">${Object.entries(g).map(([i,u])=>`<button data-mode="${i}" title="${u.hint}">${L(i)}${u.title}${i==="art"?'<span class="tag">C4F16</span>':""}</button>`).join("")}</div>
-  <select id="mode" hidden aria-label="\u0420\u0435\u0436\u0438\u043C">${Object.entries(g).map(([i,u])=>`<option value="${i}">${u.title}</option>`).join("")}</select>
-  <div class="hint"></div>
+  <div class="row"><span class="kicker">\u0427\u0442\u043E \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u044C?</span><span class="res"></span></div>
+  <div class="modes" role="group" aria-label="\u0427\u0442\u043E \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u044C?">${Object.entries(g).map(([i,s])=>`<button data-mode="${i}" type="button"><span class="glyph">${L(i,19)}</span><span class="copy"><strong>${s.title}</strong><small>${s.hint}</small></span><span class="tick">${L("check",13)}</span></button>`).join("")}</div>
+    <button class="more" type="button"><span></span>${L("arrow",14)}</button>
+  <select id="mode" hidden aria-label="\u0420\u0435\u0436\u0438\u043C">${Object.entries(g).map(([i,s])=>`<option value="${i}">${s.title}</option>`).join("")}</select>
+
   <label class="row strength" for="strength">\u0421\u0438\u043B\u0430 \u044D\u0444\u0444\u0435\u043A\u0442\u0430 <span class="value" id="strengthValue"></span></label>
   <input class="track" id="strength" type="range" min="0" max="100" step="1">
   <div class="tools"><label class="aux"><input id="compare" type="checkbox">${L("compare",16)}\u0414\u043E \u0438 \u043F\u043E\u0441\u043B\u0435</label>
@@ -7390,7 +7870,7 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
   <label class="comparison-controls row" hidden>\u0421\u0440\u0430\u0432\u043D\u0435\u043D\u0438\u0435<select id="comparison"><option value="wipe">\u0413\u0440\u0430\u043D\u0438\u0446\u0430</option><option value="side">\u0414\u0432\u0430 \u043A\u0430\u0434\u0440\u0430</option></select></label>
   <div class="split" hidden><div class="row"><span>\u041E\u0440\u0438\u0433\u0438\u043D\u0430\u043B</span><span>\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430</span></div><input class="track" id="split" type="range" min="0" max="100" aria-label="\u041F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0433\u0440\u0430\u043D\u0438\u0446\u044B"></div>
   <details class="advanced"><summary><span class="summary-label">\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E</span><span class="brief"></span>${L("arrow",15)}</summary>
-  <div class="inside"><div class="row"><label title="\u0412\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F \u0441 \u043F\u043E\u043D\u0438\u0436\u0435\u043D\u043D\u043E\u0439 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u044E \u043D\u0430 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0445 GPU"><input type="checkbox" id="fp16">\u0423\u0441\u043A\u043E\u0440\u0435\u043D\u0438\u0435 FP16</label><button class="reset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C</button></div>
+  <div class="inside"><div class="engine"></div><div class="row"><label title="\u0412\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F \u0441 \u043F\u043E\u043D\u0438\u0436\u0435\u043D\u043D\u043E\u0439 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u044E \u043D\u0430 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0445 GPU"><input type="checkbox" id="fp16">\u0423\u0441\u043A\u043E\u0440\u0435\u043D\u0438\u0435 FP16</label><button class="reset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C</button></div>
   <div class="stats"></div><div class="chart" hidden><div class="row">\u0412\u0440\u0435\u043C\u044F \u043A\u0430\u0434\u0440\u0430, \u043C\u0441<span class="chart-scale"></span></div><svg viewBox="0 0 268 42"><path/></svg></div></div></details>
   <button class="open" hidden>${L("open",16)}\u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C \u0432 \u043F\u043B\u0435\u0435\u0440\u0435</button><div class="note" role="status"></div>
-  </div></section>`;let x=this.$=i=>this.root.querySelector(i);x(".pill").onclick=()=>this.open(),x(".close").onclick=()=>this.open(!1),x(".switch").onclick=()=>n({enabled:!this.settings.enabled});for(let i of this.root.querySelectorAll("[data-mode]"))i.onclick=()=>n({mode:i.dataset.mode});x("#mode").onchange=i=>n({mode:i.target.value}),x("#strength").oninput=i=>n({strength:+i.target.value}),x("#split").oninput=i=>n({split:+i.target.value}),x("#compare").onchange=i=>n({compare:i.target.checked}),x("#comparison").onchange=i=>n({comparison:i.target.value}),x("#fp16").onchange=i=>n({precision:i.target.checked?"f16":"f32"}),x(".reset").onclick=()=>n({...y,enabled:this.settings.enabled}),x(".open").hidden=!_;let l=x(".peek");this.preview=i=>{l.setAttribute("aria-pressed",String(i)),this.onPeek?.(i)},l.onpointerdown=i=>{l.setPointerCapture(i.pointerId),this.preview(!0)},l.onkeydown=i=>{[" ","Enter"].includes(i.key)&&this.preview(!0)},l.onlostpointercapture=l.onpointerup=l.onpointercancel=l.onblur=l.onkeyup=()=>this.preview(!1);for(let i of["click","dblclick","mousedown","mouseup","pointerdown","pointerup","touchstart","touchend","keydown","keyup","wheel"])this.root.addEventListener(i,u=>{u.stopPropagation(),i==="keydown"&&u.key==="Escape"&&!_&&(this.open(!1),x(".pill").focus())});this.outside=i=>{!_&&!x(".panel").hidden&&!i.composedPath().includes(this.host)&&this.open(!1)},this.wake=()=>{clearTimeout(this.idle),this.host.removeAttribute("data-idle"),!_&&x(".panel").hidden&&e.querySelector("video")?.paused===!1&&(this.idle=setTimeout(()=>this.host.setAttribute("data-idle",""),2200))},_||(e.addEventListener("pointermove",this.wake),e.addEventListener("play",this.wake,!0),e.addEventListener("pause",this.wake,!0),document.addEventListener("pointerdown",this.outside,!0)),this.parent=e,e.append(this.host),this.update(o),this.open(_)}open(e=!0){this.$(".panel").hidden=!e,this.$(".pill").setAttribute("aria-expanded",String(e)),e?this.drawChart():this.preview(!1),this.wake()}layout(e,o){this.host.toggleAttribute("data-compact",e<535),this.host.style.setProperty("--bound",Math.max(145,o-24)+"px"),this.$(".panel").style.maxHeight=Math.max(70,e-26)+"px"}update(e){let o=this.$;this.settings=e,o(".switch").setAttribute("aria-checked",String(e.enabled));for(let n of this.root.querySelectorAll("[data-mode]"))n.setAttribute("aria-pressed",String(n.dataset.mode===e.mode));o("#mode").value=e.mode,o(".hint").textContent=g[e.mode].hint;for(let n of["strength","split"])o("#"+n).value=e[n],o("#"+n).style.setProperty("--fill",e[n]+"%");o("#strengthValue").textContent=e.strength+"%",o("#compare").checked=e.compare,o(".comparison-controls").hidden=!e.compare,o("#comparison").value=e.comparison,o(".split").hidden=!e.compare||e.comparison==="side",o("#fp16").checked=e.precision==="f16",o("#fp16").disabled=e.mode==="light",o("#fp16").parentElement.style.opacity=e.mode==="light"?".45":"1",this.resolution()}resolution(){let e=this.parent.querySelector("video"),o=g[this.settings.mode].scale;this.$(".res").textContent=e?.videoHeight?e.videoHeight+"p \u2192 "+e.videoHeight*o+"p":o===2?"\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 2\xD7":"\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440"}status(e,o,n=""){let _=this.$;this.host.dataset.state=e,_(".message").textContent=e==="error"?"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430":o,_(".pill").dataset.active=String(e==="active"),_(".badge").textContent=e==="active"?g[this.settings.mode].scale+"\xD7":e==="loading"?"\u2026":e==="error"?"!":"AE",_(".diag").hidden=e!=="error",_(".diag span").textContent=e==="error"?o:"",_(".diag pre").textContent=n,_(".peek").hidden=this.popup||e!=="active",e!=="active"&&(_(".stats").textContent=_(".brief").textContent="",this.history=[],_(".chart").hidden=!0),this.resolution()}stats({fps:e,ms:o,skipped:n,input:_,output:x,precision:l="f32",paused:i=!1}){let u=i?"\u041F\u0430\u0443\u0437\u0430":e+" \u043A\u0430\u0434\u0440/\u0441";this.$(".brief").textContent=u+" \xB7 "+o+" \u043C\u0441",this.$(".stats").textContent=_.join("\xD7")+" \u2192 "+x.join("\xD7")+" \xB7 "+{gpu:"WebGPU",gl:"WebGL 2",f16:"FP16",f32:"FP32"}[l]+(n>1?" \xB7 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E "+n:""),i||(this.history.push(o),this.history.length>60&&this.history.shift()),this.$(".panel").hidden||this.drawChart()}drawChart(){if(this.$(".chart").hidden=!this.history.length,!this.history.length)return;let e=Math.max(50,...this.history)*1.1,o=this.history.map((n,_)=>`${_?"L":"M"}${(_*268/59).toFixed(1)},${(40-Math.min(n/e,1)*38).toFixed(1)}`).join(" ");this.$(".chart path").setAttribute("d",o),this.$(".chart-scale").textContent=`0\u2013${Math.ceil(e)} \xB7 ${this.history.length}/60`}destroy(){clearTimeout(this.idle),this.parent.removeEventListener("pointermove",this.wake);for(let e of["play","pause"])this.parent.removeEventListener(e,this.wake,!0);this.host.ownerDocument.removeEventListener("pointerdown",this.outside,!0),this.host.remove()}};var O="animeEnhanceSettings",N=globalThis.browser??globalThis.chrome,c4=N?.storage?.local,$=location.hostname==="localhost"&&document.documentElement.hasAttribute("data-ae-demo"),w4=$||X({hostname:location.hostname,topFrame:window.top===window,ancestors:Array.from(location.ancestorOrigins||[]),referrer:document.referrer});function V4(t){let e=t?.message||String(t);return t?.name==="SecurityError"||/cross.origin|taint|origin.clean/i.test(e)?"\u041F\u043B\u0435\u0435\u0440 \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E":/WEBGL/.test(e)?"WebGL 2 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \u0440\u0435\u0436\u0438\u043C WebGPU":/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(e)?"WebGPU \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \xAB\u041B\u0451\u0433\u043A\u0438\u0439\xBB":/VIDEO_NOT_READY/.test(e)?"\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043A\u0430\u0434\u0440\u0430":/RESOLUTION_LIMIT/.test(e)?"\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B":/GPU_LOST/.test(e)?"\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u043E\u0439 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438 \u0438 \u0432\u043A\u043B\u044E\u0447\u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443":/FP16_UNAVAILABLE/.test(e)?"\u0412\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 FP16. \u0421\u043D\u0438\u043C\u0438 \u0433\u0430\u043B\u043E\u0447\u043A\u0443 \u0432 \xAB\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\xBB":"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430. \u0418\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"}var H=class{constructor(e,o,n){this.video=e,this.parent=e.parentElement,this.settings=o,this.save=n,this.generation=0,this.changedPosition=getComputedStyle(this.parent).position==="static",this.changedPosition&&(this.oldPosition=this.parent.style.position,this.parent.style.position="relative"),this.ui=new E(this.parent,o,x=>this.save(x)),this.ui.onPeek=x=>{this.canvas&&this.renderer?.firstFrame&&(this.canvas.style.visibility=x?"hidden":"visible",this.comparisonLabels&&(this.comparisonLabels.style.visibility=x?"hidden":"visible"))},this.layout=()=>{let x=location.hostname==="animelib.org",l=x&&this.video.offsetWidth>=480,i=l?106:12,u=x?l?12:62:window!==window.top&&!document.fullscreenElement?Math.min(68,Math.floor(this.video.offsetHeight*.18)):12;if(this.ui.host.style.top=u+"px",this.ui.host.style.right=i+"px",this.ui.layout(this.video.offsetHeight-u+12,this.video.offsetWidth-i+12),!this.canvas)return;let s=getComputedStyle(this.video),f=s.zIndex==="auto"?"0":s.zIndex;this.comparisonLabels.style.zIndex=f,Object.assign(this.canvas.style,{zIndex:f,left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`,objectFit:s.objectFit,objectPosition:s.objectPosition,borderRadius:s.borderRadius}),this.comparisonLabels&&Object.assign(this.comparisonLabels.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`})};let _=this.layout;this.layout=()=>{_(),this.updateComparison()},this.restart=()=>{this.layout(),this.settings.enabled&&this.scheduleStart()},this.clear=()=>{this.autoMode=null,this.stop(),this.settings.enabled&&this.ui.status("loading","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0432\u0438\u0434\u0435\u043E\u2026")};for(let x of["loadedmetadata","loadeddata","resize"])e.addEventListener(x,this.restart);e.addEventListener("emptied",this.clear),this.resize=new ResizeObserver(this.layout),this.resize.observe(e),this.resize.observe(this.parent),this.visibility=()=>this.layout(),document.addEventListener("fullscreenchange",this.visibility),this.apply(o)}apply(e){(e.mode!==this.settings.mode||!e.enabled)&&(this.autoMode=null);let o=!this.renderer||this.renderer.settings.mode!==(e.mode==="auto"?this.autoMode||(navigator.gpu?"anime":"light"):e.mode)||e.precision!==this.settings.precision,n=this.settings.mode!==e.mode;if(this.settings=e,this.ui.update(e),this.updateComparison(),!e.enabled){this.stop(),this.ui.status("off","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430");return}o?this.scheduleStart():(this.renderer.update(this.actual()),n&&this.renderer.firstFrame&&this.ui.status("active",e.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[this.actual().mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"))}actual(){return this.settings.mode!=="auto"?this.settings:{...this.settings,mode:this.autoMode||(navigator.gpu?"anime":"light")}}scheduleStart(){clearTimeout(this.timer),this.timer=setTimeout(()=>this.start(),120)}async start(){if(!this.settings.enabled||!this.video.isConnected)return;this.renderer&&(this.renderer.width!==this.video.videoWidth||this.renderer.height!==this.video.videoHeight)&&(this.autoMode=null);let e=this.actual();if(this.renderer?.active&&this.renderer.width===this.video.videoWidth&&this.renderer.height===this.video.videoHeight&&this.renderer.settings.mode===e.mode&&this.renderer.settings.precision===this.settings.precision)return;if(this.stop(),this.video.readyState<2||!this.video.videoWidth){this.ui.status("loading","\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0436\u0438\u0434\u0430\u044E \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0430\u0434\u0440");return}let o=++this.generation;this.canvas=document.createElement("canvas"),this.canvas.setAttribute("aria-hidden","true"),this.canvas.dataset.animeEnhance="",this.canvas.hidden=!0,Object.assign(this.canvas.style,{position:"absolute",zIndex:"0",pointerEvents:"none",background:"#000",visibility:"hidden"}),this.video.after(this.canvas),this.comparisonLabels=document.createElement("div"),this.comparisonLabels.setAttribute("aria-hidden","true"),Object.assign(this.comparisonLabels.style,{position:"absolute",pointerEvents:"none",zIndex:"1",display:"none"});for(let _ of["\u0414\u043E","\u041F\u043E\u0441\u043B\u0435"]){let x=document.createElement("span");x.textContent=_,Object.assign(x.style,{position:"absolute",top:"12px",padding:"4px 8px",borderRadius:"5px",background:"#171620dd",color:"#eaf7f4",font:"11px system-ui"}),this.comparisonLabels.append(x)}this.canvas.after(this.comparisonLabels),this.layout(),this.ui.status("loading","\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0448\u0435\u0439\u0434\u0435\u0440\u043E\u0432\u2026");let n=()=>o===this.generation&&this.settings.enabled;this.renderer=new k(this.video,this.canvas,e,{onFirstFrame:()=>{n()&&(this.canvas.hidden=!1,this.canvas.style.visibility="visible",this.updateComparison(),this.ui.status("active",this.settings.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[e.mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"),this.overload=0)},onStats:_=>{n()&&(this.ui.stats(_),!(this.settings.mode!=="auto"||_.paused||e.mode==="light")&&(this.overload=_.skipped>1?this.overload+1:0,this.overload>=2&&(this.autoMode=e.mode==="anime"?"fast":"light",this.scheduleStart())))},onError:_=>{n()&&this.showError(_)}});try{await this.renderer.initialize()}catch(_){n()&&this.showError(_)}}showError(e){if(this.settings.mode==="auto"&&this.actual().mode!=="light"&&e?.name!=="SecurityError"&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(e?.message)){this.autoMode="light",this.stop(),this.scheduleStart();return}this.stop(),this.ui.status("error",V4(e),`${e?.name||"Error"}: ${e?.message||String(e)}`),console.info("[Anime Enhance]",e)}updateComparison(){if(!this.comparisonLabels)return;let e=this.comparisonLabels.style;if(this.video.videoWidth&&this.video.offsetWidth&&getComputedStyle(this.video).objectFit==="contain"){let _=Math.min(this.video.offsetWidth/this.video.videoWidth,this.video.offsetHeight/this.video.videoHeight),x=_*this.video.videoWidth,l=_*this.video.videoHeight;Object.assign(e,{left:this.video.offsetLeft+(this.video.offsetWidth-x)/2+"px",top:this.video.offsetTop+(this.video.offsetHeight-l)/2+"px",width:x+"px",height:l+"px"})}this.comparisonLabels.style.display=this.settings.compare&&this.renderer?.firstFrame?"block":"none";let[o,n]=this.comparisonLabels.children;o.style.left="12px",o.style.top=n.style.top=this.settings.comparison==="side"?"calc(25% + 10px)":"12px",n.style.left=`calc(${this.settings.comparison==="side"?50:this.settings.split}% + 12px)`,o.hidden=this.settings.comparison!=="side"&&this.settings.split<10,n.hidden=this.settings.comparison!=="side"&&this.settings.split>90}stop(){clearTimeout(this.timer),this.generation++,this.renderer?.dispose(),this.renderer=null,this.canvas?.remove(),this.canvas=null,this.comparisonLabels?.remove(),this.comparisonLabels=null}destroy(){this.stop();for(let e of["loadedmetadata","loadeddata","resize"])this.video.removeEventListener(e,this.restart);this.video.removeEventListener("emptied",this.clear),document.removeEventListener("fullscreenchange",this.visibility),this.resize.disconnect(),this.ui.destroy(),this.changedPosition&&this.parent.style.position==="relative"&&(this.parent.style.position=this.oldPosition)}};if(w4){let t={...y},e,o,n,_=s=>{t=W(s),e?.apply(t)},x=s=>{_({...t,...s}),clearTimeout(n),n=setTimeout(()=>{c4?.set({[O]:t}).catch(()=>{})},150)},l=()=>{let s=[...document.querySelectorAll("video")].filter(f=>{let c=f.getBoundingClientRect();return c.width>=160&&c.height>=90&&getComputedStyle(f).visibility!=="hidden"&&!f.closest(".creative-player, .vast-player, .preload-html")});return s.find(f=>f.classList.contains("zk_ar"))||s.sort((f,c)=>c.getBoundingClientRect().width*c.getBoundingClientRect().height-f.getBoundingClientRect().width*f.getBoundingClientRect().height)[0]},i=()=>{o=null;let s=/\/anime\/[^/]+\/watch\/?$/.test(location.pathname),f=$||location.hostname!=="animelib.org"||s?l():void 0;e?.video===f&&f?.isConnected&&e.parent===f.parentElement&&e.ui.host.isConnected||(e?.destroy(),e=f?new H(f,t,x):null)},u=()=>{o||(o=setTimeout(i,250))};c4?.get(O).then(s=>{_(s[O]),u()}).catch(()=>{}),N?.storage?.onChanged&&N.storage.onChanged.addListener((s,f)=>{f==="local"&&s[O]&&_(s[O].newValue)}),N?.runtime?.onMessage&&N.runtime.onMessage.addListener((s,f,c)=>{if(s?.type==="ANIME_ENHANCE_OPEN"){if(!e)return!1;e?.ui.open(),c({found:!!e,state:e?.ui.host.dataset.state})}}),new MutationObserver(u).observe(document,{childList:!0,subtree:!0}),window.addEventListener("resize",u),window.addEventListener("pagehide",()=>{clearTimeout(o),o=null,e?.destroy(),e=null}),window.addEventListener("pageshow",u),$&&document.addEventListener("anime-enhance-demo-settings",s=>x(s.detail)),u()}})();
+  </div></section>`;let x=this.$=i=>this.root.querySelector(i);x(".more").onclick=()=>this.showModes(!this.extra),x(".pill").onclick=()=>this.open(),x(".close").onclick=()=>this.open(!1),x(".switch").onclick=()=>n({enabled:!this.settings.enabled});for(let i of this.root.querySelectorAll("[data-mode]"))i.onclick=()=>n({mode:i.dataset.mode});x("#mode").onchange=i=>n({mode:i.target.value}),x("#strength").oninput=i=>n({strength:+i.target.value}),x("#split").oninput=i=>n({split:+i.target.value}),x("#compare").onchange=i=>n({compare:i.target.checked}),x("#comparison").onchange=i=>n({comparison:i.target.value}),x("#fp16").onchange=i=>n({precision:i.target.checked?"f16":"f32"}),x(".reset").onclick=()=>n({...M,enabled:this.settings.enabled}),x(".open").hidden=!o;let l=x(".peek");this.preview=i=>{l.setAttribute("aria-pressed",String(i)),this.onPeek?.(i)},l.onpointerdown=i=>{l.setPointerCapture(i.pointerId),this.preview(!0)},l.onkeydown=i=>{[" ","Enter"].includes(i.key)&&this.preview(!0)},l.onlostpointercapture=l.onpointerup=l.onpointercancel=l.onblur=l.onkeyup=()=>this.preview(!1);for(let i of["click","dblclick","mousedown","mouseup","pointerdown","pointerup","touchstart","touchend","keydown","keyup","wheel"])this.root.addEventListener(i,s=>{s.stopPropagation(),i==="keydown"&&s.key==="Escape"&&!o&&(this.open(!1),x(".pill").focus())});this.outside=i=>{!o&&!x(".panel").hidden&&!i.composedPath().includes(this.host)&&this.open(!1)},this.wake=()=>{clearTimeout(this.idle),this.host.removeAttribute("data-idle"),!o&&x(".panel").hidden&&e.querySelector("video")?.paused===!1&&(this.idle=setTimeout(()=>this.host.setAttribute("data-idle",""),2200))},o||(e.addEventListener("pointermove",this.wake),e.addEventListener("play",this.wake,!0),e.addEventListener("pause",this.wake,!0),document.addEventListener("pointerdown",this.outside,!0)),this.parent=e,e.append(this.host),this.update(_),this.open(o)}showModes(e){this.extra=e;for(let n of this.root.querySelectorAll("[data-mode]"))n.hidden=!!g[n.dataset.mode].extra!==e;this.$(".kicker").textContent=e?"\u0414\u0440\u0443\u0433\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438":"\u0427\u0442\u043E \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u044C?",this.$(".more span").textContent=e?"\u041A \u043E\u0441\u043D\u043E\u0432\u043D\u044B\u043C \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430\u043C":"\u0414\u0440\u0443\u0433\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438",this.$(".more").classList.toggle("back",e);let _=g[this.settings.mode];!!_.extra!==e&&(this.$(".more span").textContent+=" \xB7 "+_.title)}open(e=!0){e&&(this.showModes(!!g[this.settings.mode].extra),this.$(".panel").scrollTop=0),this.$(".panel").hidden=!e,this.$(".pill").setAttribute("aria-expanded",String(e)),e?this.drawChart():this.preview(!1),this.wake()}layout(e,_){this.host.toggleAttribute("data-compact",e<535),this.host.style.setProperty("--bound",Math.max(145,_-24)+"px"),this.$(".panel").style.maxHeight=Math.max(70,e-26)+"px"}update(e){let _=this.$,n=this.settings?.mode!==e.mode;this.settings=e,n&&this.showModes(!!g[e.mode].extra),_(".switch").setAttribute("aria-checked",String(e.enabled));for(let o of this.root.querySelectorAll("[data-mode]"))o.setAttribute("aria-pressed",String(o.dataset.mode===e.mode));_("#mode").value=e.mode,n&&(this.actualMode=null),this.activeProfile(this.actualMode);for(let o of["strength","split"])_("#"+o).value=e[o],_("#"+o).style.setProperty("--fill",e[o]+"%");_("#strengthValue").textContent=e.strength+"%",_("#compare").checked=e.compare,_("#comparison").value=e.comparison,_("#fp16").checked=e.precision==="f16",_("#fp16").disabled=e.mode==="light",_("#fp16").parentElement.style.opacity=e.mode==="light"?".45":"1",this.resolution()}activeProfile(e){this.actualMode=e;let _=this.settings.mode==="auto"?e:this.settings.mode,n=g[_];this.$(".engine").textContent=n?.cost?n.engine+" \xB7 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 "+n.cost:"\u0410\u0432\u0442\u043E \xB7 \u0432\u044B\u0431\u043E\u0440 \u043F\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0443 \u043A\u0430\u0434\u0440\u0430 \u0438 \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u043C"}resolution(){let e=this.parent.querySelector("video"),_=e?.videoWidth||this.videoInfo?.width,n=e?.videoHeight||this.videoInfo?.height,o=S(_,n,!!navigator.gpu),x=this.settings.mode==="auto"&&o==="original",l=x?1:g[this.settings.mode].scale;this.$(".res").textContent=n?l===1?n+"p \xB7 \u0431\u0435\u0437 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u044F":n+"p \u2192 "+n*l+"p":l===2?"\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 2\xD7":"\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440",this.$("[data-mode=auto] small").textContent=o==="original"?"\u0414\u043B\u044F 4K \u043E\u0441\u0442\u0430\u0432\u0438\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E":o==="light"?"\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442 \u0432\u0434\u0432\u043E\u0435 \u0431\u0435\u0437 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438":"\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442 \u0441 \u0443\u0447\u0451\u0442\u043E\u043C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0438";for(let i of[".strength","#strength",".tools"])this.$(i).hidden=x;this.$(".comparison-controls").hidden=x||!this.settings.compare,this.$(".split").hidden=x||!this.settings.compare||this.settings.comparison==="side"}status(e,_,n=""){let o=this.$;this.host.dataset.state=e,o(".message").textContent=e==="error"?"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430":_,o(".pill").dataset.active=String(e==="active"),o(".badge").textContent=e==="active"?g[this.settings.mode].scale+"\xD7":e==="loading"?"\u2026":e==="error"?"!":"AE",o(".diag").hidden=e!=="error",o(".diag span").textContent=e==="error"?_:"",o(".diag pre").textContent=n,o(".peek").hidden=this.popup||e!=="active",e!=="active"&&(this.activeProfile(null),o(".stats").textContent=o(".brief").textContent="",this.history=[],o(".chart").hidden=!0),this.resolution()}stats({fps:e,ms:_,skipped:n,input:o,output:x,precision:l="f32",paused:i=!1}){let s=i?"\u041F\u0430\u0443\u0437\u0430":e+" \u043A\u0430\u0434\u0440/\u0441";this.$(".brief").textContent=s+" \xB7 "+_+" \u043C\u0441",this.$(".stats").textContent=o.join("\xD7")+" \u2192 "+x.join("\xD7")+" \xB7 "+{gpu:"WebGPU",gl:"WebGL 2",f16:"FP16",f32:"FP32"}[l]+(n>1?" \xB7 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E "+n:""),i||(this.history.push(_),this.history.length>60&&this.history.shift()),this.$(".panel").hidden||this.drawChart()}drawChart(){if(this.$(".chart").hidden=!this.history.length,!this.history.length)return;let e=Math.max(50,...this.history)*1.1,_=this.history.map((n,o)=>`${o?"L":"M"}${(o*268/59).toFixed(1)},${(40-Math.min(n/e,1)*38).toFixed(1)}`).join(" ");this.$(".chart path").setAttribute("d",_),this.$(".chart-scale").textContent=`0\u2013${Math.ceil(e)} \xB7 ${this.history.length}/60`}destroy(){clearTimeout(this.idle),this.parent.removeEventListener("pointermove",this.wake);for(let e of["play","pause"])this.parent.removeEventListener(e,this.wake,!0);this.host.ownerDocument.removeEventListener("pointerdown",this.outside,!0),this.host.remove()}};var E="animeEnhanceSettings",C=globalThis.browser??globalThis.chrome,w4=C?.storage?.local,q=location.hostname==="localhost"&&document.documentElement.hasAttribute("data-ae-demo"),k4=q||Q({hostname:location.hostname,topFrame:window.top===window,ancestors:Array.from(location.ancestorOrigins||[]),referrer:document.referrer});function A4(t){let e=t?.message||String(t);return t?.name==="SecurityError"||/cross.origin|taint|origin.clean/i.test(e)?"\u041F\u043B\u0435\u0435\u0440 \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E":/WEBGL/.test(e)?"WebGL 2 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \u0440\u0435\u0436\u0438\u043C WebGPU":/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(e)?"WebGPU \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \xAB\u0421\u043D\u0438\u0437\u0438\u0442\u044C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443\xBB":/VIDEO_NOT_READY/.test(e)?"\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043A\u0430\u0434\u0440\u0430":/RESOLUTION_LIMIT/.test(e)?"\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B":/GPU_LOST/.test(e)?"\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u043E\u0439 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438 \u0438 \u0432\u043A\u043B\u044E\u0447\u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443":/FP16_UNAVAILABLE/.test(e)?"\u0412\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 FP16. \u0421\u043D\u0438\u043C\u0438 \u0433\u0430\u043B\u043E\u0447\u043A\u0443 \u0432 \xAB\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\xBB":"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430. \u0418\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"}var Z=class{constructor(e,_,n){this.video=e,this.parent=e.parentElement,this.settings=_,this.save=n,this.generation=0,this.changedPosition=getComputedStyle(this.parent).position==="static",this.changedPosition&&(this.oldPosition=this.parent.style.position,this.parent.style.position="relative"),this.ui=new D(this.parent,_,x=>this.save(x)),this.ui.onPeek=x=>{this.canvas&&this.renderer?.firstFrame&&(this.canvas.style.visibility=x?"hidden":"visible",this.comparisonLabels&&(this.comparisonLabels.style.visibility=x?"hidden":"visible"))},this.layout=()=>{let x=location.hostname==="animelib.org",l=x&&this.video.offsetWidth>=480,i=l?106:12,s=x?l?12:62:window!==window.top&&!document.fullscreenElement?Math.min(68,Math.floor(this.video.offsetHeight*.18)):12;if(this.ui.host.style.top=s+"px",this.ui.host.style.right=i+"px",this.ui.layout(this.video.offsetHeight-s+12,this.video.offsetWidth-i+12),!this.canvas)return;let u=getComputedStyle(this.video),f=u.zIndex==="auto"?"0":u.zIndex;this.comparisonLabels.style.zIndex=f,Object.assign(this.canvas.style,{zIndex:f,left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`,objectFit:u.objectFit,objectPosition:u.objectPosition,borderRadius:u.borderRadius}),this.comparisonLabels&&Object.assign(this.comparisonLabels.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`})};let o=this.layout;this.layout=()=>{o(),this.updateComparison()},this.restart=()=>{this.layout(),this.ui.resolution(),this.settings.enabled&&this.scheduleStart()},this.clear=()=>{this.retry=!1,this.forceGL=!1,this.autoMode=null,this.stop(),this.settings.enabled&&this.ui.status("loading","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0432\u0438\u0434\u0435\u043E\u2026")};for(let x of["loadedmetadata","loadeddata","resize"])e.addEventListener(x,this.restart);e.addEventListener("emptied",this.clear),this.resize=new ResizeObserver(this.layout),this.resize.observe(e),this.resize.observe(this.parent),this.visibility=()=>this.layout(),document.addEventListener("fullscreenchange",this.visibility),this.apply(_)}apply(e){(e.mode!==this.settings.mode||e.precision!==this.settings.precision||!e.enabled)&&(this.autoMode=null,this.retry=!1,this.forceGL=!1);let _=!this.renderer||this.renderer.settings.mode!==(e.mode==="auto"?this.autoMode||S(this.video.videoWidth,this.video.videoHeight,!!navigator.gpu):e.mode)||e.precision!==this.settings.precision,n=this.settings.mode!==e.mode;if(this.settings=e,this.ui.update(e),this.updateComparison(),!e.enabled){this.stop(),this.ui.status("off","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430");return}_?this.scheduleStart():(this.renderer.update(this.actual()),n&&this.renderer.firstFrame&&(this.ui.activeProfile(this.actual().mode),this.ui.status("active",e.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[this.actual().mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430")))}actual(){return this.settings.mode!=="auto"?this.settings:{...this.settings,mode:this.autoMode||S(this.video.videoWidth,this.video.videoHeight,!!navigator.gpu)}}scheduleStart(e=120){clearTimeout(this.timer),this.timer=setTimeout(()=>this.start(),e)}async start(){if(!this.settings.enabled||!this.video.isConnected)return;this.renderer&&(this.renderer.width!==this.video.videoWidth||this.renderer.height!==this.video.videoHeight)&&(this.autoMode=null);let e=this.actual();if(e.mode==="original"){this.stop(),this.ui.status("original","\u0410\u0432\u0442\u043E \xB7 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E 4K");return}if(this.renderer?.active&&this.renderer.width===this.video.videoWidth&&this.renderer.height===this.video.videoHeight&&this.renderer.settings.mode===e.mode&&this.renderer.settings.precision===this.settings.precision)return;if(this.stop(),this.video.readyState<2||!this.video.videoWidth){this.ui.status("loading","\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0436\u0438\u0434\u0430\u044E \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0430\u0434\u0440");return}let _=++this.generation;this.canvas=document.createElement("canvas"),this.canvas.setAttribute("aria-hidden","true"),this.canvas.dataset.animeEnhance="",this.canvas.hidden=!0,Object.assign(this.canvas.style,{position:"absolute",zIndex:"0",pointerEvents:"none",background:"#000",visibility:"hidden"}),this.video.after(this.canvas),this.comparisonLabels=document.createElement("div"),this.comparisonLabels.setAttribute("aria-hidden","true"),Object.assign(this.comparisonLabels.style,{position:"absolute",pointerEvents:"none",zIndex:"1",display:"none"});for(let o of["\u0414\u043E","\u041F\u043E\u0441\u043B\u0435"]){let x=document.createElement("span");x.textContent=o,Object.assign(x.style,{position:"absolute",top:"12px",padding:"4px 8px",borderRadius:"5px",background:"#171620dd",color:"#eaf7f4",font:"11px system-ui"}),this.comparisonLabels.append(x)}this.canvas.after(this.comparisonLabels),this.layout(),this.ui.status("loading","\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0448\u0435\u0439\u0434\u0435\u0440\u043E\u0432\u2026");let n=()=>_===this.generation&&this.settings.enabled;this.renderer=new P(this.video,this.canvas,e,{onFirstFrame:()=>{n()&&(this.canvas.hidden=!1,this.canvas.style.visibility="visible",this.updateComparison(),this.ui.status("active",this.settings.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[e.mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"),this.overload=0,this.ui.activeProfile(e.mode))},onStats:o=>{n()&&(this.ui.stats(o),!(this.settings.mode!=="auto"||o.paused||e.mode==="light")&&(this.overload=o.skipped>1?this.overload+1:0,this.overload>=2&&(this.autoMode="light",this.scheduleStart())))},onError:o=>{n()&&this.showError(o)}});try{await this.renderer.initialize(this.forceGL)}catch(o){n()&&this.showError(o)}}showError(e){let _=e?.message||"";if(!this.retry&&/external Instance reference|GPU_LOST|Invalid Texture/i.test(_)){this.retry=!0,this.stop(),this.ui.status("loading","\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u044E \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443\u2026"),this.scheduleStart(450);return}if(this.actual().mode==="light"&&!this.forceGL&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(_)&&e?.name!=="SecurityError"){this.forceGL=!0,this.stop(),this.scheduleStart();return}if(this.settings.mode==="auto"&&this.actual().mode!=="light"&&e?.name!=="SecurityError"&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(e?.message)){this.autoMode="light",this.stop(),this.scheduleStart();return}this.stop(),this.ui.status("error",A4(e),`${e?.name||"Error"}: ${e?.message||String(e)}`),console.info("[Anime Enhance]",e)}updateComparison(){if(!this.comparisonLabels)return;let e=this.comparisonLabels.style;if(this.video.videoWidth&&this.video.offsetWidth&&getComputedStyle(this.video).objectFit==="contain"){let o=Math.min(this.video.offsetWidth/this.video.videoWidth,this.video.offsetHeight/this.video.videoHeight),x=o*this.video.videoWidth,l=o*this.video.videoHeight;Object.assign(e,{left:this.video.offsetLeft+(this.video.offsetWidth-x)/2+"px",top:this.video.offsetTop+(this.video.offsetHeight-l)/2+"px",width:x+"px",height:l+"px"})}this.comparisonLabels.style.display=this.settings.compare&&this.renderer?.firstFrame?"block":"none";let[_,n]=this.comparisonLabels.children;_.style.left="12px",_.style.top=n.style.top=this.settings.comparison==="side"?"calc(25% + 10px)":"12px",n.style.left=`calc(${this.settings.comparison==="side"?50:this.settings.split}% + 12px)`,_.hidden=this.settings.comparison!=="side"&&this.settings.split<10,n.hidden=this.settings.comparison!=="side"&&this.settings.split>90}stop(){clearTimeout(this.timer),this.generation++,this.renderer?.dispose(),this.renderer=null,this.canvas?.remove(),this.canvas=null,this.comparisonLabels?.remove(),this.comparisonLabels=null}destroy(){this.stop();for(let e of["loadedmetadata","loadeddata","resize"])this.video.removeEventListener(e,this.restart);this.video.removeEventListener("emptied",this.clear),document.removeEventListener("fullscreenchange",this.visibility),this.resize.disconnect(),this.ui.destroy(),this.changedPosition&&this.parent.style.position==="relative"&&(this.parent.style.position=this.oldPosition)}};if(k4){let t={...M},e,_,n,o=u=>{t=J(u),e?.apply(t)},x=u=>{o({...t,...u}),clearTimeout(n),n=setTimeout(()=>{w4?.set({[E]:t}).catch(()=>{})},150)},l=()=>{let u=[...document.querySelectorAll("video")].filter(f=>{let p=f.getBoundingClientRect();return p.width>=160&&p.height>=90&&getComputedStyle(f).visibility!=="hidden"&&!f.closest(".creative-player, .vast-player, .preload-html")});return u.find(f=>f.classList.contains("zk_ar"))||u.sort((f,p)=>p.getBoundingClientRect().width*p.getBoundingClientRect().height-f.getBoundingClientRect().width*f.getBoundingClientRect().height)[0]},i=()=>{_=null;let u=/\/anime\/[^/]+\/watch\/?$/.test(location.pathname),f=q||location.hostname!=="animelib.org"||u?l():void 0;e?.video===f&&f?.isConnected&&e.parent===f.parentElement&&e.ui.host.isConnected||(e?.destroy(),e=f?new Z(f,t,x):null)},s=()=>{_||(_=setTimeout(i,250))};w4?.get(E).then(u=>{o(u[E]),s()}).catch(()=>{}),C?.storage?.onChanged&&C.storage.onChanged.addListener((u,f)=>{f==="local"&&u[E]&&o(u[E].newValue)}),C?.runtime?.onMessage&&C.runtime.onMessage.addListener((u,f,p)=>{if(u?.type==="ANIME_ENHANCE_INFO"&&e){p({width:e.video.videoWidth,height:e.video.videoHeight});return}if(u?.type==="ANIME_ENHANCE_OPEN"){if(!e)return!1;e?.ui.open(),p({found:!!e,state:e?.ui.host.dataset.state})}}),new MutationObserver(s).observe(document,{childList:!0,subtree:!0}),window.addEventListener("resize",s),window.addEventListener("pagehide",()=>{clearTimeout(_),_=null,e?.destroy(),e=null}),window.addEventListener("pageshow",s),q&&document.addEventListener("anime-enhance-demo-settings",u=>x(u.detail)),s()}})();

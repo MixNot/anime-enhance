@@ -203,6 +203,7 @@ test("comparison checkbox toggles split view while keeping enhancement and manua
   try {
     await wait(330);
     const root = w.document.querySelector("anime-enhance-ui").shadowRoot;
+    root.querySelector("[data-mode=anime]").click();
     const compare = root.querySelector("#compare");
     compare.click();
     assert.equal(root.querySelector(".comparison-controls").hidden, false);
@@ -459,5 +460,87 @@ test("menu closes outside and the mode grid stays in sync", async () => {
     assert.equal(root.querySelector(".panel").hidden, true);
   } finally {
     dom.window.close();
+  }
+});
+
+test("auto selects a bounded profile and manual choices remain unchanged", async () => {
+  const { autoProfile, normalizeSettings, DEFAULTS, outputSize } =
+    await settings();
+  assert.equal(DEFAULTS.mode, "auto");
+  assert.equal(autoProfile(1920, 1080, true), "cu");
+  assert.equal(autoProfile(1280, 720, false), "light");
+  assert.equal(autoProfile(2560, 1440, true), "light");
+  assert.equal(autoProfile(3840, 2160, true), "original");
+  assert.deepEqual(outputSize(1920, 1080, "cu", 8192), [3840, 2160]);
+  for (const mode of [
+    "cu",
+    "clean",
+    "anime",
+    "art",
+    "fast",
+    "soft",
+    "hq",
+    "light",
+  ])
+    assert.equal(normalizeSettings({ mode }).mode, mode);
+});
+
+test("secondary choices stay discoverable after closing the panel", async () => {
+  const { dom, w } = page();
+  try {
+    await wait(340);
+    const root = w.document.querySelector("anime-enhance-ui").shadowRoot;
+    const click = (s) => root.querySelector(s).click();
+    click(".pill");
+    assert.equal(root.querySelectorAll("[data-mode]:not([hidden])").length, 5);
+    assert.equal(root.querySelector("[data-mode=art]").hidden, true);
+    click(".more");
+    click("[data-mode=art]");
+    click(".close");
+    click(".pill");
+    assert.equal(root.querySelector("[data-mode=art]").hidden, false);
+    assert.match(root.querySelector(".engine").textContent, /ArtCNN/);
+    click(".more");
+    click("[data-mode=cu]");
+    assert.match(root.querySelector(".engine").textContent, /CuNNy-fast-DS/);
+    assert.equal(
+      root.querySelector(".switch").getAttribute("aria-checked"),
+      "false",
+    );
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("CuNNy compiles four passes with all learned terms in both precisions", async () => {
+  const { makeCuNNy } = await import("./src/cunny.js");
+  const previous = global.GPUTextureUsage;
+  global.GPUTextureUsage = { TEXTURE_BINDING: 4, STORAGE_BINDING: 8 };
+  try {
+    for (const half of [false, true]) {
+      const shaders = [];
+      const device = {
+        limits: { maxTextureDimension2D: 8192 },
+        createTexture: () => ({ createView() {} }),
+        createShaderModule({ code }) {
+          shaders.push(code);
+        },
+        createComputePipelineAsync: async () => ({ getBindGroupLayout() {} }),
+        createBindGroup() {},
+      };
+      const input = { width: 1920, height: 1080, createView() {} };
+      await makeCuNNy(device, input, half);
+      assert.deepEqual(
+        shaders.map((s) => (s.match(/r\d\+=/g) || []).length),
+        [30, 84, 56, 19],
+      );
+      assert.ok(shaders.every((s) => s.includes("enable f16;") === half));
+      await assert.rejects(
+        makeCuNNy(device, { ...input, width: 3840 }, half),
+        /RESOLUTION_LIMIT/,
+      );
+    }
+  } finally {
+    global.GPUTextureUsage = previous;
   }
 });

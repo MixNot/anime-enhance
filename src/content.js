@@ -1,5 +1,6 @@
 import {
   MODES,
+  autoProfile,
   DEFAULTS,
   normalizeSettings,
   allowedFrame,
@@ -31,7 +32,7 @@ function messageFor(error) {
     return "Плеер не разрешает обработку кадров этого видео";
   if (/WEBGL/.test(text)) return "WebGL 2 недоступен. Выбери режим WebGPU";
   if (/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(text))
-    return "WebGPU недоступен. Выбери «Лёгкий»";
+    return "WebGPU недоступен. Выбери «Снизить нагрузку»";
   if (/VIDEO_NOT_READY/.test(text))
     return "Запусти видео — обработка подключится после загрузки кадра";
   if (/RESOLUTION_LIMIT/.test(text))
@@ -70,18 +71,21 @@ class VideoEnhancement {
     this.layout = () => {
       // The native player has a floating pair of navigation buttons.
       // Keep them accessible even in a short player or a narrow column.
-      const native=location.hostname==="animelib.org";
-      const wide=native&&this.video.offsetWidth>=480;
-      const right=wide?106:12;
-      const inset = native ? (wide?12:62) :
-        window !== window.top && !document.fullscreenElement
+      const native = location.hostname === "animelib.org";
+      const wide = native && this.video.offsetWidth >= 480;
+      const right = wide ? 106 : 12;
+      const inset = native
+        ? wide
+          ? 12
+          : 62
+        : window !== window.top && !document.fullscreenElement
           ? Math.min(68, Math.floor(this.video.offsetHeight * 0.18))
           : 12;
       this.ui.host.style.top = inset + "px";
       this.ui.host.style.right = right + "px";
       this.ui.layout(
         this.video.offsetHeight - inset + 12,
-        this.video.offsetWidth-right+12,
+        this.video.offsetWidth - right + 12,
       );
       if (!this.canvas) return;
       const style = getComputedStyle(this.video);
@@ -114,9 +118,12 @@ class VideoEnhancement {
     };
     this.restart = () => {
       this.layout();
+      this.ui.resolution();
       if (this.settings.enabled) this.scheduleStart();
     };
     this.clear = () => {
+      this.retry = false;
+      this.forceGL = false;
       this.autoMode = null;
       this.stop();
       if (this.settings.enabled)
@@ -134,13 +141,25 @@ class VideoEnhancement {
   }
 
   apply(settings) {
-    if (settings.mode !== this.settings.mode || !settings.enabled)
+    if (
+      settings.mode !== this.settings.mode ||
+      settings.precision !== this.settings.precision ||
+      !settings.enabled
+    ) {
       this.autoMode = null;
+      this.retry = false;
+      this.forceGL = false;
+    }
     const rebuild =
       !this.renderer ||
       this.renderer.settings.mode !==
         (settings.mode === "auto"
-          ? this.autoMode || (navigator.gpu ? "anime" : "light")
+          ? this.autoMode ||
+            autoProfile(
+              this.video.videoWidth,
+              this.video.videoHeight,
+              !!navigator.gpu,
+            )
           : settings.mode) ||
       settings.precision !== this.settings.precision;
     const profileChanged = this.settings.mode !== settings.mode;
@@ -155,13 +174,15 @@ class VideoEnhancement {
     if (rebuild) this.scheduleStart();
     else {
       this.renderer.update(this.actual());
-      if (profileChanged && this.renderer.firstFrame)
+      if (profileChanged && this.renderer.firstFrame) {
+        this.ui.activeProfile(this.actual().mode);
         this.ui.status(
           "active",
           settings.mode === "auto"
             ? "Авто · " + MODES[this.actual().mode].title
             : "Обработка включена",
         );
+      }
     }
   }
 
@@ -170,13 +191,19 @@ class VideoEnhancement {
       ? this.settings
       : {
           ...this.settings,
-          mode: this.autoMode || (navigator.gpu ? "anime" : "light"),
+          mode:
+            this.autoMode ||
+            autoProfile(
+              this.video.videoWidth,
+              this.video.videoHeight,
+              !!navigator.gpu,
+            ),
         };
   }
 
-  scheduleStart() {
+  scheduleStart(delay = 120) {
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.start(), 120);
+    this.timer = setTimeout(() => this.start(), delay);
   }
 
   async start() {
@@ -188,6 +215,11 @@ class VideoEnhancement {
     )
       this.autoMode = null;
     const actual = this.actual();
+    if (actual.mode === "original") {
+      this.stop();
+      this.ui.status("original", "Авто · исходное видео 4K");
+      return;
+    }
     if (
       this.renderer?.active &&
       this.renderer.width === this.video.videoWidth &&
@@ -254,6 +286,7 @@ class VideoEnhancement {
             : "Обработка включена",
         );
         this.overload = 0;
+        this.ui.activeProfile(actual.mode);
       },
       onStats: (stats) => {
         if (!current()) return;
@@ -266,7 +299,7 @@ class VideoEnhancement {
           return;
         this.overload = stats.skipped > 1 ? this.overload + 1 : 0;
         if (this.overload >= 2) {
-          this.autoMode = actual.mode === "anime" ? "fast" : "light";
+          this.autoMode = "light";
           this.scheduleStart();
         }
       },
@@ -275,13 +308,37 @@ class VideoEnhancement {
       },
     });
     try {
-      await this.renderer.initialize();
+      await this.renderer.initialize(this.forceGL);
     } catch (error) {
       if (current()) this.showError(error);
     }
   }
 
   showError(error) {
+    // A lost adapter during a mode switch can be transient in Chrome.
+    const msg = error?.message || "";
+    if (
+      !this.retry &&
+      /external Instance reference|GPU_LOST|Invalid Texture/i.test(msg)
+    ) {
+      this.retry = true;
+      this.stop();
+      this.ui.status("loading", "Восстанавливаю обработку…");
+      this.scheduleStart(450);
+      return;
+    }
+    if (
+      this.actual().mode === "light" &&
+      !this.forceGL &&
+      !/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(msg) &&
+      error?.name !== "SecurityError"
+    ) {
+      this.forceGL = true;
+      this.stop();
+      this.scheduleStart();
+      return;
+    }
+
     if (
       this.settings.mode === "auto" &&
       this.actual().mode !== "light" &&
@@ -431,6 +488,13 @@ if (allowed) {
   }
   if (api?.runtime?.onMessage) {
     api.runtime.onMessage.addListener((message, sender, respond) => {
+      if (message?.type === "ANIME_ENHANCE_INFO" && controller) {
+        respond({
+          width: controller.video.videoWidth,
+          height: controller.video.videoHeight,
+        });
+        return;
+      }
       if (message?.type === "ANIME_ENHANCE_OPEN") {
         if (!controller) return false;
         controller?.ui.open();

@@ -25,8 +25,8 @@ function render(value) {
     settings.enabled ? "Включено для AnimeLib" : "Выключено",
   );
   note(
-    !navigator.gpu && settings.mode !== "light"
-      ? "Нет WebGPU. Выбери «Лёгкий»."
+    !navigator.gpu && !["auto", "light"].includes(settings.mode)
+      ? "Нет WebGPU. Выбери «Снизить нагрузку»."
       : "",
   );
 }
@@ -53,3 +53,17 @@ api?.storage?.local
 api?.storage?.onChanged.addListener((changes, area) => {
   if (area === "local" && changes[key]) render(changes[key].newValue);
 });
+
+async function readVideoSize() {
+  try {
+    const [tab] = await api.tabs.query({ currentWindow: true, active: true });
+    const info = await api.tabs.sendMessage(tab.id, {
+      type: "ANIME_ENHANCE_INFO",
+    });
+    if (info?.height) {
+      panel.videoInfo = info;
+      panel.resolution();
+    }
+  } catch {} // The popup is also available on tabs without a player.
+}
+readVideoSize();
