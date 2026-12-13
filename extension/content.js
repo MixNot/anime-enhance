@@ -1,4 +1,4 @@
-(()=>{var r=(t,e,_)=>()=>{if(_)throw _[0];try{return t&&(e=t(t=0)),e}catch(n){throw _=[n],n}};async function m(t,e){let _=null,n=()=>{_&&(_.end(),_=null)},o=async x=>{for(let l=0;l<x.length;l+=1){let i=x[l],s=i.getExecutionOrder?.();s?await o(s):i.isCompute===!0&&typeof i.recordCompute=="function"?(_||(_=t.beginComputePass()),await i.recordCompute(_)):(n(),await i.pass(t))}};await o(e),n()}var b=r(()=>{});var y,V=r(()=>{y=class{constructor({device:t,inputTextures:e,shaderWGSL:_,name:n="conv2d"}){this.isCompute=!0,this.name=n;let o=e.length;if(o===0)throw Error(`${n}: 0 input textures for conv2d.`);if(_===void 0)throw Error(`${n}: shader not defined.`);this.outputTexture=t.createTexture({label:`${n}: conv2d_texture`,size:[e[0].width,e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let x=t.createShaderModule({label:`${n}: conv2dModule`,code:_}),l=[];for(let f=0;f<o;f+=1)l.push({binding:f,visibility:GPUShaderStage.COMPUTE,texture:{}});l.push({binding:o,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}});let i=t.createBindGroupLayout({label:`${n}: ${o} to 1 convolution bind group layout`,entries:l}),s=[];for(let f=0;f<o;f+=1)s.push({binding:f,resource:e[f].createView()});s.push({binding:o,resource:this.outputTexture.createView()}),this.bindGroup=t.createBindGroup({label:`${n}: bind group`,layout:i,entries:s});let u=t.createPipelineLayout({label:`${n}: pipeline layout`,bindGroupLayouts:[i]});this.pipeline=t.createComputePipelineAsync({label:`${n}: pipeline`,layout:u,compute:{module:x,entryPoint:"computeMain"}})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var s0,u0=r(()=>{s0=`@group(0) @binding(0) var tex_0: texture_2d<f32>;
+(()=>{var r=(t,e,_)=>()=>{if(_)throw _[0];try{return t&&(e=t(t=0)),e}catch(n){throw _=[n],n}};async function m(t,e){let _=null,n=()=>{_&&(_.end(),_=null)},o=async x=>{for(let l=0;l<x.length;l+=1){let i=x[l],s=i.getExecutionOrder?.();s?await o(s):i.isCompute===!0&&typeof i.recordCompute=="function"?(_||(_=t.beginComputePass()),await i.recordCompute(_)):(n(),await i.pass(t))}};await o(e),n()}var b=r(()=>{});var y,V=r(()=>{y=class{constructor({device:t,inputTextures:e,shaderWGSL:_,name:n="conv2d"}){this.isCompute=!0,this.name=n;let o=e.length;if(o===0)throw Error(`${n}: 0 input textures for conv2d.`);if(_===void 0)throw Error(`${n}: shader not defined.`);this.outputTexture=t.createTexture({label:`${n}: conv2d_texture`,size:[e[0].width,e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let x=t.createShaderModule({label:`${n}: conv2dModule`,code:_}),l=[];for(let f=0;f<o;f+=1)l.push({binding:f,visibility:GPUShaderStage.COMPUTE,texture:{}});l.push({binding:o,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}});let i=t.createBindGroupLayout({label:`${n}: ${o} to 1 convolution bind group layout`,entries:l}),s=[];for(let f=0;f<o;f+=1)s.push({binding:f,resource:e[f].createView()});s.push({binding:o,resource:this.outputTexture.createView()}),this.bindGroup=t.createBindGroup({label:`${n}: bind group`,layout:i,entries:s});let u=t.createPipelineLayout({label:`${n}: pipeline layout`,bindGroupLayouts:[i]});this.pipeline=t.createComputePipelineAsync({label:`${n}: pipeline`,layout:u,compute:{module:x,entryPoint:"computeMain"}})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var f0,a0=r(()=>{f0=`@group(0) @binding(0) var tex_0: texture_2d<f32>;
 @group(0) @binding(1) var tex_1: texture_2d<f32>;
 @group(0) @binding(2) var tex_2: texture_2d<f32>;
 @group(0) @binding(3) var tex_out: texture_storage_2d<rgba16float, write>;
@@ -25,7 +25,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
 
     textureStore(tex_out, pixel.xy, vec4f(c0, c1, c2, c3));
 }
-`});var N,I=r(()=>{u0();N=class{constructor({device:t,inputTextures:e,name:_="depth to space"}){if(this.isCompute=!0,e.length!==3)throw Error(`expect 3 textures for depth2Space, got ${e.length}`);this.name=_,this.outputTexture=t.createTexture({label:`${_}: depth_to_space_texture`,size:[2*e[0].width,2*e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let n=t.createShaderModule({label:`${_}: depthToSpace Module`,code:s0}),o=t.createBindGroupLayout({label:`${_}depth to space bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),x=t.createPipelineLayout({label:"depth to space pipeline layout",bindGroupLayouts:[o]});this.pipeline=t.createComputePipelineAsync({label:"depth to space pipeline",layout:x,compute:{module:n,entryPoint:"computeMain"}}),this.bindGroup=t.createBindGroup({layout:o,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:e[2].createView()},{binding:3,resource:this.outputTexture.createView()}]})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var f0,a0=r(()=>{f0=`struct VertexOutput {
+`});var N,I=r(()=>{a0();N=class{constructor({device:t,inputTextures:e,name:_="depth to space"}){if(this.isCompute=!0,e.length!==3)throw Error(`expect 3 textures for depth2Space, got ${e.length}`);this.name=_,this.outputTexture=t.createTexture({label:`${_}: depth_to_space_texture`,size:[2*e[0].width,2*e[0].height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let n=t.createShaderModule({label:`${_}: depthToSpace Module`,code:f0}),o=t.createBindGroupLayout({label:`${_}depth to space bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),x=t.createPipelineLayout({label:"depth to space pipeline layout",bindGroupLayouts:[o]});this.pipeline=t.createComputePipelineAsync({label:"depth to space pipeline",layout:x,compute:{module:n,entryPoint:"computeMain"}}),this.bindGroup=t.createBindGroup({layout:o,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:e[2].createView()},{binding:3,resource:this.outputTexture.createView()}]})}updateParam(t,e){throw new Error("Method not implemented.")}async recordCompute(t){t.setPipeline(await this.pipeline),t.setBindGroup(0,this.bindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var p0,c0=r(()=>{p0=`struct VertexOutput {
   @builtin(position) Position : vec4<f32>,
   @location(0) fragUV : vec2<f32>,
 }
@@ -55,7 +55,7 @@ fn vert_main(@builtin(vertex_index) VertexIndex : u32) -> VertexOutput {
   output.fragUV = uv[VertexIndex];
   return output;
 }
-`});var p0,c0=r(()=>{p0=`@group(0) @binding(0) var mySampler: sampler;
+`});var v0,d0=r(()=>{v0=`@group(0) @binding(0) var mySampler: sampler;
 @group(0) @binding(1) var tex_diff: texture_2d<f32>;
 @group(0) @binding(2) var tex_origin: texture_2d<f32>;
 
@@ -65,7 +65,7 @@ fn main(@location(0) fragUV: vec2<f32>) -> @location(0) vec4<f32> {
     let color_addon: vec4f = textureSample(tex_diff, mySampler, fragUV);
     return clamp(color_bilinear + color_addon, vec4<f32>(0., 0., 0., 0.), vec4<f32>(1., 1., 1., 1.));
 }
-`});var v0,d0=r(()=>{v0=`@group(0) @binding(0) var tex_diff: texture_2d<f32>;
+`});var m0,y0=r(()=>{m0=`@group(0) @binding(0) var tex_diff: texture_2d<f32>;
 @group(0) @binding(1) var tex_origin: texture_2d<f32>;
 @group(0) @binding(2) var tex_out: texture_storage_2d<rgba16float, write>;
 
@@ -80,7 +80,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   let color_addon: vec4f = textureLoad(tex_diff, pixel.xy, 0);
   textureStore(tex_out, pixel.xy, clamp(color_origin + color_addon, vec4f(0.0), vec4f(1.0)));
 }
-`});var h,O=r(()=>{a0();c0();d0();h=class{constructor({device:t,inputTextures:e,outputTextureSize:_,fragmentWGSL:n=p0,name:o="overlay"}){this.isCompute=!1,this.computePipeline=null,this.computeBindGroup=null;let x=e.length;if(this.name=o,n===void 0)throw Error(`${o}: shader not defined.`);if(this.outputTexture=t.createTexture({label:`${o}: output texture`,size:[_[0],_[1],1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.STORAGE_BINDING}),e.length===2&&e.every(l=>l.width===_[0]&&l.height===_[1])){this.isCompute=!0;let l=t.createShaderModule({label:`${o}: compute module`,code:v0}),i=t.createBindGroupLayout({label:`${o}: compute bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),s=t.createPipelineLayout({label:`${o}: compute pipeline layout`,bindGroupLayouts:[i]});this.computePipeline=t.createComputePipelineAsync({label:`${o}: compute pipeline`,layout:s,compute:{module:l,entryPoint:"computeMain"}}),this.computeBindGroup=t.createBindGroup({label:`${o}: compute bind group`,layout:i,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:this.outputTexture.createView()}]})}else{let l=t.createShaderModule({label:`${o}: vertex module`,code:f0}),i=t.createShaderModule({label:`${o}: fragment module`,code:n}),s=[];s.push({binding:0,visibility:GPUShaderStage.FRAGMENT,sampler:{}});for(let a=1;a<=x;a+=1)s.push({binding:a,visibility:GPUShaderStage.FRAGMENT,texture:{}});let u=t.createBindGroupLayout({label:`${o}: bind group layout`,entries:s}),f=t.createPipelineLayout({label:`${o}: pipeline layout`,bindGroupLayouts:[u]});this.pipeline=t.createRenderPipelineAsync({layout:f,vertex:{module:l,entryPoint:"vert_main"},fragment:{module:i,entryPoint:"main",targets:[{format:"rgba16float"}]},primitive:{topology:"triangle-list"}});let p=t.createSampler({magFilter:"linear",minFilter:"linear"}),c=[];c.push({binding:0,resource:p});for(let a=1;a<=x;a+=1)c.push({binding:a,resource:e[a-1].createView()});this.bindGroup=t.createBindGroup({label:`${o}: bind group`,layout:u,entries:c})}}updateParam(t,e){throw new Error(`${this.constructor.name} has no param`)}async recordCompute(t){t.setPipeline(await this.computePipeline),t.setBindGroup(0,this.computeBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){if(this.isCompute){let e=t.beginComputePass();await this.recordCompute(e),e.end()}else{let e=t.beginRenderPass({colorAttachments:[{view:this.outputTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});e.setPipeline(await this.pipeline),e.setBindGroup(0,this.bindGroup),e.draw(6),e.end()}}getOutputTexture(){return this.outputTexture}}});var m0,y0=r(()=>{m0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // final frame (post-enhancement)
+`});var h,O=r(()=>{c0();d0();y0();h=class{constructor({device:t,inputTextures:e,outputTextureSize:_,fragmentWGSL:n=v0,name:o="overlay"}){this.isCompute=!1,this.computePipeline=null,this.computeBindGroup=null;let x=e.length;if(this.name=o,n===void 0)throw Error(`${o}: shader not defined.`);if(this.outputTexture=t.createTexture({label:`${o}: output texture`,size:[_[0],_[1],1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.STORAGE_BINDING}),e.length===2&&e.every(l=>l.width===_[0]&&l.height===_[1])){this.isCompute=!0;let l=t.createShaderModule({label:`${o}: compute module`,code:m0}),i=t.createBindGroupLayout({label:`${o}: compute bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),s=t.createPipelineLayout({label:`${o}: compute pipeline layout`,bindGroupLayouts:[i]});this.computePipeline=t.createComputePipelineAsync({label:`${o}: compute pipeline`,layout:s,compute:{module:l,entryPoint:"computeMain"}}),this.computeBindGroup=t.createBindGroup({label:`${o}: compute bind group`,layout:i,entries:[{binding:0,resource:e[0].createView()},{binding:1,resource:e[1].createView()},{binding:2,resource:this.outputTexture.createView()}]})}else{let l=t.createShaderModule({label:`${o}: vertex module`,code:p0}),i=t.createShaderModule({label:`${o}: fragment module`,code:n}),s=[];s.push({binding:0,visibility:GPUShaderStage.FRAGMENT,sampler:{}});for(let a=1;a<=x;a+=1)s.push({binding:a,visibility:GPUShaderStage.FRAGMENT,texture:{}});let u=t.createBindGroupLayout({label:`${o}: bind group layout`,entries:s}),f=t.createPipelineLayout({label:`${o}: pipeline layout`,bindGroupLayouts:[u]});this.pipeline=t.createRenderPipelineAsync({layout:f,vertex:{module:l,entryPoint:"vert_main"},fragment:{module:i,entryPoint:"main",targets:[{format:"rgba16float"}]},primitive:{topology:"triangle-list"}});let p=t.createSampler({magFilter:"linear",minFilter:"linear"}),c=[];c.push({binding:0,resource:p});for(let a=1;a<=x;a+=1)c.push({binding:a,resource:e[a-1].createView()});this.bindGroup=t.createBindGroup({label:`${o}: bind group`,layout:u,entries:c})}}updateParam(t,e){throw new Error(`${this.constructor.name} has no param`)}async recordCompute(t){t.setPipeline(await this.computePipeline),t.setBindGroup(0,this.computeBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){if(this.isCompute){let e=t.beginComputePass();await this.recordCompute(e),e.end()}else{let e=t.beginRenderPass({colorAttachments:[{view:this.outputTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});e.setPipeline(await this.pipeline),e.setBindGroup(0,this.bindGroup),e.draw(6),e.end()}}getOutputTexture(){return this.outputTexture}}});var g0,h0=r(()=>{g0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // final frame (post-enhancement)
 @group(0) @binding(1) var tex_stats: texture_2d<f32>; // 5x5 local max luma stats
 @group(0) @binding(2) var samp_stats: sampler;
 @group(0) @binding(3) var tex_out: texture_storage_2d<rgba16float, write>; // output texture
@@ -111,7 +111,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
 
   textureStore(tex_out, vec2u(pixel.x, pixel.y), new_color);
 }
-`});var g0,h0=r(()=>{y0();g0=class{constructor({device:t,inputTexture:e,statsTexture:_,name:n="clamp highlights apply"}){this.isCompute=!0,this.name=n,this.outputTexture=t.createTexture({label:`${n}: clamp_highlights_apply_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=t.createSampler({label:`${n}: stats sampler`,magFilter:"linear",minFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"}),x=t.createBindGroupLayout({label:`${n} clamp bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,sampler:{type:"filtering"}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${n}: clamp Module`,code:m0}),i=t.createPipelineLayout({label:`${n} clamp pipeline layout`,bindGroupLayouts:[x]}),s=t.createComputePipelineAsync({label:`${n} clamp pipeline`,layout:i,compute:{module:l,entryPoint:"computeMain"}});this.pipelines={clampPipeline:s};let u=t.createBindGroup({label:`${n} clamp bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:_.createView()},{binding:2,resource:o},{binding:3,resource:this.outputTexture.createView()}]});this.bindGroups={clampBindGroup:u}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.clampPipeline),t.setBindGroup(0,this.bindGroups.clampBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var M0,b0=r(()=>{M0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // original frame
+`});var M0,b0=r(()=>{h0();M0=class{constructor({device:t,inputTexture:e,statsTexture:_,name:n="clamp highlights apply"}){this.isCompute=!0,this.name=n,this.outputTexture=t.createTexture({label:`${n}: clamp_highlights_apply_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=t.createSampler({label:`${n}: stats sampler`,magFilter:"linear",minFilter:"linear",addressModeU:"clamp-to-edge",addressModeV:"clamp-to-edge"}),x=t.createBindGroupLayout({label:`${n} clamp bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:2,visibility:GPUShaderStage.COMPUTE,sampler:{type:"filtering"}},{binding:3,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${n}: clamp Module`,code:g0}),i=t.createPipelineLayout({label:`${n} clamp pipeline layout`,bindGroupLayouts:[x]}),s=t.createComputePipelineAsync({label:`${n} clamp pipeline`,layout:i,compute:{module:l,entryPoint:"computeMain"}});this.pipelines={clampPipeline:s};let u=t.createBindGroup({label:`${n} clamp bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:_.createView()},{binding:2,resource:o},{binding:3,resource:this.outputTexture.createView()}]});this.bindGroups={clampBindGroup:u}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.clampPipeline),t.setBindGroup(0,this.bindGroups.clampBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}}});var L0,w0=r(()=>{L0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // original frame
 @group(0) @binding(1) var tex_out: texture_storage_2d<rgba16float, write>; // luminationX
 
 fn colorAt(x: u32, y: u32) -> vec4f {
@@ -143,7 +143,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   }
   textureStore(tex_out, vec2u(pixel.x, pixel.y), vec4f(gmax, 0, 0, 1));
 }
-`});var L0,w0=r(()=>{L0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // lumination X
+`});var V0,O0=r(()=>{V0=`@group(0) @binding(0) var tex_in: texture_2d<f32>; // lumination X
 @group(0) @binding(1) var tex_out: texture_storage_2d<rgba16float, write>; // lumination Y
 
 fn lumaAt(x: u32, y: u32) -> vec4f {
@@ -170,7 +170,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   }
   textureStore(tex_out, vec2u(pixel.x, pixel.y), vec4f(gmax, 0, 0, 1));
 }
-`});var R,V0=r(()=>{b0();w0();h0();R=class{constructor({device:t,inputTexture:e,name:_="clamp highlights"}){this.isCompute=!0,this.name=_,this.device=t,this.outputTexture=e;let n=t.createTexture({label:`${_}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});this.statsYTexture=t.createTexture({label:`${_}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=this.statsYTexture,x=t.createBindGroupLayout({label:`${_} lumination bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${_}: luminationX Module`,code:M0}),i=t.createShaderModule({label:`${_}: luminationY Module`,code:L0}),s=t.createPipelineLayout({label:`${_} lumination pipeline layout`,bindGroupLayouts:[x]}),u=t.createComputePipelineAsync({label:`${_} luminationX pipeline`,layout:s,compute:{module:l,entryPoint:"computeMain"}}),f=t.createComputePipelineAsync({label:`${_} luminationY pipeline`,layout:s,compute:{module:i,entryPoint:"computeMain"}});this.pipelines={luminationXPipeline:u,luminationYPipeline:f};let p=t.createBindGroup({label:`${_} luminationX bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:n.createView()}]}),c=t.createBindGroup({label:`${_} luminationY bind group`,layout:x,entries:[{binding:0,resource:n.createView()},{binding:1,resource:o.createView()}]});this.bindGroups={luminationXBindGroup:p,luminationYBindGroup:c}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.luminationXPipeline),t.setBindGroup(0,this.bindGroups.luminationXBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8)),t.setPipeline(await this.pipelines.luminationYPipeline),t.setBindGroup(0,this.bindGroups.luminationYBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}getStatsTexture(){return this.statsYTexture}getDeferredPipeline(t){return new g0({device:this.device,inputTexture:t,statsTexture:this.statsYTexture,name:this.name})}}});var O0,N0=r(()=>{O0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x3
+`});var H,N0=r(()=>{w0();O0();b0();H=class{constructor({device:t,inputTexture:e,name:_="clamp highlights"}){this.isCompute=!0,this.name=_,this.device=t,this.outputTexture=e;let n=t.createTexture({label:`${_}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});this.statsYTexture=t.createTexture({label:`${_}: statsmax_texture`,size:[e.width,e.height,1],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING});let o=this.statsYTexture,x=t.createBindGroupLayout({label:`${_} lumination bind group layout`,entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,texture:{}},{binding:1,visibility:GPUShaderStage.COMPUTE,storageTexture:{access:"write-only",format:"rgba16float"}}]}),l=t.createShaderModule({label:`${_}: luminationX Module`,code:L0}),i=t.createShaderModule({label:`${_}: luminationY Module`,code:V0}),s=t.createPipelineLayout({label:`${_} lumination pipeline layout`,bindGroupLayouts:[x]}),u=t.createComputePipelineAsync({label:`${_} luminationX pipeline`,layout:s,compute:{module:l,entryPoint:"computeMain"}}),f=t.createComputePipelineAsync({label:`${_} luminationY pipeline`,layout:s,compute:{module:i,entryPoint:"computeMain"}});this.pipelines={luminationXPipeline:u,luminationYPipeline:f};let p=t.createBindGroup({label:`${_} luminationX bind group`,layout:x,entries:[{binding:0,resource:e.createView()},{binding:1,resource:n.createView()}]}),c=t.createBindGroup({label:`${_} luminationY bind group`,layout:x,entries:[{binding:0,resource:n.createView()},{binding:1,resource:o.createView()}]});this.bindGroups={luminationXBindGroup:p,luminationYBindGroup:c}}updateParam(t,e){throw new Error(`${this.name} has no param.`)}async recordCompute(t){t.setPipeline(await this.pipelines.luminationXPipeline),t.setBindGroup(0,this.bindGroups.luminationXBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8)),t.setPipeline(await this.pipelines.luminationYPipeline),t.setBindGroup(0,this.bindGroups.luminationYBindGroup),t.dispatchWorkgroups(Math.ceil(this.outputTexture.width/8),Math.ceil(this.outputTexture.height/8))}async pass(t){let e=t.beginComputePass();await this.recordCompute(e),e.end()}getOutputTexture(){return this.outputTexture}getStatsTexture(){return this.statsYTexture}getDeferredPipeline(t){return new M0({device:this.device,inputTexture:t,statsTexture:this.statsYTexture,name:this.name})}}});var T0,S0=r(()=>{T0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -203,7 +203,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.061233472, 0.39222646, 0.029704979, 0.02586828);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var T0,S0=r(()=>{T0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var E0,k0=r(()=>{E0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -253,7 +253,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.018297346, -0.080951825, -0.062163066, -0.08050014);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var E0,C0=r(()=>{E0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var C0,A0=r(()=>{C0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -303,7 +303,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.008952847, -0.0058945753, -0.08097229, 0.020968592);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var k0,A0=r(()=>{k0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var U0,G0=r(()=>{U0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -353,7 +353,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.059377354, -0.02055341, 0.07234869, -0.015452986);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var U0,G0=r(()=>{U0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var I0,P0=r(()=>{I0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -403,7 +403,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.048888464, -0.0561434, 0.030690912, -0.030496685);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var I0,P0=r(()=>{I0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var D0,z0=r(()=>{D0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -453,7 +453,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.011169491, 0.032399546, 0.138099, 0.023857072);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var D0,z0=r(()=>{D0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
+`});var B0,F0=r(()=>{B0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -503,7 +503,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.013687534, -0.08185164, -0.04755438, 0.290178);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var B0,F0=r(()=>{B0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-3x1x1x56
+`});var R0,$0=r(()=>{R0=`// Layer: Anime4K-v4.0-Restore-CNN-(M)-Conv-3x1x1x56
 // Name: output
 // Inputs: ['MAIN', 'conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: output
@@ -603,7 +603,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.010478934, -0.008364784, -0.010246552, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var $,R0=r(()=>{b();V();O();N0();S0();C0();A0();G0();P0();z0();F0();$=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[O0,T0,E0,k0,U0,I0,D0];this.pipelines.push(new y({device:t,inputTextures:[e],shaderWGSL:_[0],name:"conv2d_tf"}));for(let o=1;o<_.length;o+=1)this.pipelines.push(new y({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:_[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new y({device:t,inputTextures:n,shaderWGSL:B0,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var $0,H0=r(()=>{$0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x3
+`});var K,H0=r(()=>{b();V();O();S0();k0();A0();G0();P0();z0();F0();$0();K=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[T0,E0,C0,U0,I0,D0,B0];this.pipelines.push(new y({device:t,inputTextures:[e],shaderWGSL:_[0],name:"conv2d_tf"}));for(let o=1;o<_.length;o+=1)this.pipelines.push(new y({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:_[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new y({device:t,inputTextures:n,shaderWGSL:R0,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var K0,W0=r(()=>{K0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -636,7 +636,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.07697861, 0.41154122, 0.042374082, -0.087270625);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var K0,W0=r(()=>{K0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var X0,j0=r(()=>{X0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -686,7 +686,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.08458621, -0.023144595, -0.057707336, -0.081382714);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var X0,j0=r(()=>{X0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var q0,Y0=r(()=>{q0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -736,7 +736,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0061747693, -0.029145364, -0.026801255, 0.027419873);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var Y0,q0=r(()=>{Y0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var Z0,J0=r(()=>{Z0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -786,7 +786,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022887055, 0.01521631, 0.17967467, -0.0131908795);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var Z0,J0=r(()=>{Z0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var Q0,e1=r(()=>{Q0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -836,7 +836,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.049844168, 0.02670437, 0.050967637, -0.10779561);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var Q0,e1=r(()=>{Q0=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var t1,n1=r(()=>{t1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -886,7 +886,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.037546165, -0.015675364, 0.13989694, 0.027605768);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var t1,n1=r(()=>{t1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
+`});var _1,o1=r(()=>{_1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -936,7 +936,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.20554838, -0.10647836, -0.02824578, 0.08658529);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var _1,o1=r(()=>{_1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-3x1x1x56
+`});var x1,i1=r(()=>{x1=`// Layer: Anime4K-v4.0-Restore-CNN-Soft-(M)-Conv-3x1x1x56
 // Name: output
 // Inputs: ['MAIN', 'conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: output
@@ -1036,7 +1036,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0039074384, -0.0085585555, -0.0132283475, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var H,x1=r(()=>{b();V();O();H0();W0();j0();q0();J0();e1();n1();o1();H=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[$0,K0,X0,Y0,Z0,Q0,t1];this.pipelines.push(new y({device:t,inputTextures:[e],shaderWGSL:_[0],name:"conv2d_tf"}));for(let o=1;o<_.length;o+=1)this.pipelines.push(new y({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:_[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new y({device:t,inputTextures:n,shaderWGSL:_1,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var i1,r1=r(()=>{i1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
+`});var W,r1=r(()=>{b();V();O();W0();j0();Y0();J0();e1();n1();o1();i1();W=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[K0,X0,q0,Z0,Q0,t1,_1];this.pipelines.push(new y({device:t,inputTextures:[e],shaderWGSL:_[0],name:"conv2d_tf"}));for(let o=1;o<_.length;o+=1)this.pipelines.push(new y({device:t,inputTextures:[this.pipelines[o-1].getOutputTexture()],shaderWGSL:_[o],name:`conv2d_${o}_tf`}));let n=[];this.fillOutputTextures(n,0,7),this.pipelines.push(new y({device:t,inputTextures:n,shaderWGSL:x1,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}}});var l1,s1=r(()=>{l1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -1069,7 +1069,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.046043985, 0.055581126, -0.08791638, -0.13022089);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var l1,s1=r(()=>{l1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
+`});var u1,f1=r(()=>{u1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -1102,7 +1102,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0022791293, -0.024132347, -0.57621074, 0.028573977);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var u1,f1=r(()=>{u1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var a1,p1=r(()=>{a1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -1179,7 +1179,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.018166734, -0.11002478, -0.05554318, -0.0988193);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var a1,p1=r(()=>{a1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var c1,v1=r(()=>{c1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -1256,7 +1256,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022609137, -0.028548084, 0.024431901, 0.010504478);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var c1,v1=r(()=>{c1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var d1,m1=r(()=>{d1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -1333,7 +1333,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.022956269, 0.029688787, -0.070148066, -0.07163476);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var d1,m1=r(()=>{d1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var y1,g1=r(()=>{y1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -1410,7 +1410,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.103826486, 0.045373913, 0.11565896, -0.06568643);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var y1,g1=r(()=>{y1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var h1,M1=r(()=>{h1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -1487,7 +1487,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0001705175, -0.031081453, 0.010100773, -0.027214011);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var h1,M1=r(()=>{h1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var b1,L1=r(()=>{b1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -1564,7 +1564,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.012053958, -4.6962363e-05, 0.0020099226, -0.033494607);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var b1,L1=r(()=>{b1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var w1,V1=r(()=>{w1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -1641,7 +1641,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.034743138, 0.012946433, -0.082333155, 0.07721756);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var w1,V1=r(()=>{w1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var O1,N1=r(()=>{O1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -1718,7 +1718,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.08895955, -0.027667087, 0.20500831, 0.00037762933);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var O1,N1=r(()=>{O1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var T1,S1=r(()=>{T1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -1795,7 +1795,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.043347504, -0.20504741, -0.037821215, -0.014486937);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var T1,S1=r(()=>{T1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var E1,k1=r(()=>{E1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -1872,7 +1872,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.011865144, 0.11717201, -0.13823777, -0.059450272);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var E1,C1=r(()=>{E1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var C1,A1=r(()=>{C1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -1949,7 +1949,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.02981662, -0.26338395, -0.011632586, 0.15063232);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var k1,A1=r(()=>{k1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var U1,G1=r(()=>{U1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -2026,7 +2026,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.18765923, -0.07697714, 0.028134674, -0.060966115);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var U1,G1=r(()=>{U1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var I1,P1=r(()=>{I1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d7tf
 // Inputs: ['conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_7_tf
@@ -2103,7 +2103,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.19233678, 0.016725872, -0.008011114, -0.1977463);
   textureStore(conv2d_7_tf_tex, pixel.xy, result);
 }
-`});var I1,P1=r(()=>{I1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
+`});var D1,z1=r(()=>{D1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-4x3x3x16
 // Name: conv2d7tf1
 // Inputs: ['conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_7_tf1
@@ -2180,7 +2180,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.26886886, 0.05874665, 0.10268232, 0.05833081);
   textureStore(conv2d_7_tf1_tex, pixel.xy, result);
 }
-`});var D1,z1=r(()=>{D1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-3x1x1x112
+`});var B1,F1=r(()=>{B1=`// Layer: Anime4K-v4.0-Restore-CNN-(VL)-Conv-3x1x1x112
 // Name: output
 // Inputs: ['MAIN', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1', 'conv2d_7_tf', 'conv2d_7_tf1']
 // Output: output
@@ -2357,7 +2357,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.047567394, -0.02504617, -0.028163986, 0.0);
   textureStore(output_tex, pixel.xy, result);
 }
-`});var K,B1=r(()=>{b();V();O();r1();s1();f1();p1();v1();m1();g1();M1();L1();V1();N1();S1();C1();A1();G1();P1();z1();K=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[i1,l1,u1,a1,c1,d1,y1,h1,b1,w1,O1,T1,E1,k1,U1,I1];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<8;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);let o=[];this.fillOutputTextures(o,2,14),this.pipelines.push(new y({device:t,inputTextures:o,shaderWGSL:D1,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var F1,R1=r(()=>{F1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x3
+`});var X,R1=r(()=>{b();V();O();s1();f1();p1();v1();m1();g1();M1();L1();V1();N1();S1();k1();A1();G1();P1();z1();F1();X=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[l1,u1,a1,c1,d1,y1,h1,b1,w1,O1,T1,E1,C1,U1,I1,D1];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<8;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);let o=[];this.fillOutputTextures(o,2,14),this.pipelines.push(new y({device:t,inputTextures:o,shaderWGSL:B1,name:"output"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.pipelines[this.pipelines.length-1].getOutputTexture()],outputTextureSize:[e.width,e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var $1,H1=r(()=>{$1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -2390,7 +2390,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.014463938, -0.0031906287, 0.007015422, -0.003888468);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var $1,H1=r(()=>{$1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var K1,W1=r(()=>{K1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf']
 // Output: conv2d_1_tf
@@ -2440,7 +2440,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.032014452, -0.020821465, 0.0826416, -0.002838458);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var K1,W1=r(()=>{K1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var X1,j1=r(()=>{X1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf']
 // Output: conv2d_2_tf
@@ -2490,7 +2490,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0766796, 0.08115133, -0.05703058, 0.14025708);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var X1,j1=r(()=>{X1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var q1,Y1=r(()=>{q1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf']
 // Output: conv2d_3_tf
@@ -2540,7 +2540,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.05101961, -0.060740646, -0.024465766, 0.058471628);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var Y1,q1=r(()=>{Y1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var Z1,J1=r(()=>{Z1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf']
 // Output: conv2d_4_tf
@@ -2590,7 +2590,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0015292584, -0.043625206, -0.09429898, -0.06280405);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var Z1,J1=r(()=>{Z1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var Q1,e2=r(()=>{Q1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf']
 // Output: conv2d_5_tf
@@ -2640,7 +2640,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.04400571, -0.04015565, 0.0140529545, 0.05474095);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var Q1,e2=r(()=>{Q1=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
+`});var t2,n2=r(()=>{t2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x3x3x8
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf']
 // Output: conv2d_6_tf
@@ -2690,7 +2690,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.02021373, 0.0014037411, 0.0012718709, 0.017278494);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var t2,n2=r(()=>{t2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x1x1x56
+`});var _2,o2=r(()=>{_2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(M)-Conv-4x1x1x56
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_1_tf', 'conv2d_2_tf', 'conv2d_3_tf', 'conv2d_4_tf', 'conv2d_5_tf', 'conv2d_6_tf']
 // Output: conv2d_last_tf
@@ -2790,7 +2790,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.016836504, 0.010161949, 0.021351453, 0.01278978);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var W,_2=r(()=>{b();V();I();O();R1();H1();W1();j1();q1();J1();e2();n2();W=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[F1,$1,K1,X1,Y1,Z1,Q1,t2];this.pushPipeline(t,[e],_[0],"conv2d_tf");for(let o=1;o<_.length-1;o+=1)this.pushPipeline(t,[this.pipelines[o-1].getOutputTexture()],_[o],`conv2d_${o}_tf`);let n=[];this.fillOutputTextures(n,0,7),this.pushPipeline(t,n,_[_.length-1],"conv2d_last_tf"),n.length=0,n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var o2,x2=r(()=>{o2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
+`});var j,x2=r(()=>{b();V();I();O();H1();W1();j1();Y1();J1();e2();n2();o2();j=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[$1,K1,X1,q1,Z1,Q1,t2,_2];this.pushPipeline(t,[e],_[0],"conv2d_tf");for(let o=1;o<_.length-1;o+=1)this.pushPipeline(t,[this.pipelines[o-1].getOutputTexture()],_[o],`conv2d_${o}_tf`);let n=[];this.fillOutputTextures(n,0,7),this.pushPipeline(t,n,_[_.length-1],"conv2d_last_tf"),n.length=0,n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),n.push(this.getOutputTexture()),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var i2,r2=r(()=>{i2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -2823,7 +2823,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0072128535, -0.05658625, 0.052939568, -0.1760861);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var i2,r2=r(()=>{i2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
+`});var l2,s2=r(()=>{l2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -2856,7 +2856,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.007717166, -0.027800834, 0.0795002, 0.0053199283);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var l2,s2=r(()=>{l2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var u2,f2=r(()=>{u2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -2933,7 +2933,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0216415, 0.09015036, -0.030761974, -0.26541537);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var u2,f2=r(()=>{u2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var a2,p2=r(()=>{a2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -3010,7 +3010,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.060742114, -0.037577342, 0.055704296, 0.03134311);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var a2,p2=r(()=>{a2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var c2,v2=r(()=>{c2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -3087,7 +3087,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.06427697, -0.00039365015, 0.011889719, 0.060232002);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var c2,v2=r(()=>{c2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var d2,m2=r(()=>{d2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -3164,7 +3164,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.0063728676, -0.029053684, -0.052831043, 0.006475641);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var d2,m2=r(()=>{d2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var y2,g2=r(()=>{y2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -3241,7 +3241,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.056541316, 0.041788545, -0.036094554, -0.021763096);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var y2,g2=r(()=>{y2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var h2,M2=r(()=>{h2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -3318,7 +3318,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.07722432, -0.025165567, 0.034291282, -0.09902708);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var h2,M2=r(()=>{h2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var b2,L2=r(()=>{b2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -3395,7 +3395,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.04244928, -0.014280219, 0.017129054, -0.08807801);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var b2,L2=r(()=>{b2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var w2,V2=r(()=>{w2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -3472,7 +3472,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.14375664, -0.0056876075, 0.052177623, 0.07152566);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var w2,V2=r(()=>{w2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var O2,N2=r(()=>{O2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -3549,7 +3549,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.024455175, 0.01669877, -0.066231176, 0.036848705);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var O2,N2=r(()=>{O2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var T2,S2=r(()=>{T2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -3626,7 +3626,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.023832673, 0.03702965, -0.04749135, -0.10982549);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var T2,S2=r(()=>{T2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var E2,k2=r(()=>{E2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -3703,7 +3703,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.00590038, 0.03082865, 0.002111702, -0.03330112);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var E2,C2=r(()=>{E2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
+`});var C2,A2=r(()=>{C2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -3780,7 +3780,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.03573331, 0.032919675, 0.011109369, 0.008329268);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var k2,A2=r(()=>{k2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var U2,G2=r(()=>{U2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf
@@ -3957,7 +3957,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.10795144, -0.09953324, -0.055413827, -0.03875493);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var U2,G2=r(()=>{U2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var I2,P2=r(()=>{I2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf1
@@ -4134,7 +4134,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.06026231, 0.040204916, 0.037672628, 0.023496555);
   textureStore(conv2d_last_tf1_tex, pixel.xy, result);
 }
-`});var I2,P2=r(()=>{I2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
+`});var D2,z2=r(()=>{D2=`// Layer: Anime4K-v3.2-Upscale-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf2
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf2
@@ -4311,7 +4311,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.069033325, 0.040207114, 0.027286075, 0.0065334598);
   textureStore(conv2d_last_tf2_tex, pixel.xy, result);
 }
-`});var X,D2=r(()=>{b();V();I();O();x2();r2();s2();f2();p2();v2();m2();g2();M2();L2();V2();N2();S2();C2();A2();G2();P2();X=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[o2,i2,l2,u2,a2,c2,d2,y2,h2,b2,w2,O2,T2,E2,k2,U2,I2];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=_.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,_[o-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var z2,B2=r(()=>{z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
+`});var q,B2=r(()=>{b();V();I();O();r2();s2();f2();p2();v2();m2();g2();M2();L2();V2();N2();S2();k2();A2();G2();P2();z2();q=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[i2,l2,u2,a2,c2,d2,y2,h2,b2,w2,O2,T2,E2,C2,U2,I2,D2];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=_.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,_[o-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var F2,R2=r(()=>{F2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf
 // Inputs: ['MAIN']
 // Output: conv2d_tf
@@ -4344,7 +4344,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.007907974, -0.035503313, 0.057224784, -0.19763541);
   textureStore(conv2d_tf_tex, pixel.xy, result);
 }
-`});var F2,R2=r(()=>{F2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
+`});var $2,H2=r(()=>{$2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x3
 // Name: conv2dtf1
 // Inputs: ['MAIN']
 // Output: conv2d_tf1
@@ -4377,7 +4377,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.019286277, -0.033644073, 0.08196311, 0.0054393094);
   textureStore(conv2d_tf1_tex, pixel.xy, result);
 }
-`});var $2,H2=r(()=>{$2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var K2,W2=r(()=>{K2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf
@@ -4454,7 +4454,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.044073943, 0.12072677, -0.0022342638, -0.24414532);
   textureStore(conv2d_1_tf_tex, pixel.xy, result);
 }
-`});var K2,W2=r(()=>{K2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var X2,j2=r(()=>{X2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d1tf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1']
 // Output: conv2d_1_tf1
@@ -4531,7 +4531,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.07235962, -0.019149294, 0.05072898, 0.03962245);
   textureStore(conv2d_1_tf1_tex, pixel.xy, result);
 }
-`});var X2,j2=r(()=>{X2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var q2,Y2=r(()=>{q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf
@@ -4608,7 +4608,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.079253934, 0.001511763, 0.100159355, 0.01585197);
   textureStore(conv2d_2_tf_tex, pixel.xy, result);
 }
-`});var Y2,q2=r(()=>{Y2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var Z2,J2=r(()=>{Z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d2tf1
 // Inputs: ['conv2d_1_tf', 'conv2d_1_tf1']
 // Output: conv2d_2_tf1
@@ -4685,7 +4685,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.019374544, -0.050425697, -0.005817216, -0.0059976326);
   textureStore(conv2d_2_tf1_tex, pixel.xy, result);
 }
-`});var Z2,J2=r(()=>{Z2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var Q2,e4=r(()=>{Q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf
@@ -4762,7 +4762,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.052450567, 0.10404023, -0.059578225, 0.009724121);
   textureStore(conv2d_3_tf_tex, pixel.xy, result);
 }
-`});var Q2,e4=r(()=>{Q2=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var t4,n4=r(()=>{t4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d3tf1
 // Inputs: ['conv2d_2_tf', 'conv2d_2_tf1']
 // Output: conv2d_3_tf1
@@ -4839,7 +4839,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.022815697, 0.012251767, 0.045309987, -0.0879881);
   textureStore(conv2d_3_tf1_tex, pixel.xy, result);
 }
-`});var t4,n4=r(()=>{t4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var _4,o4=r(()=>{_4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf
@@ -4916,7 +4916,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.08911729, -0.027969634, -0.010653148, -0.08001697);
   textureStore(conv2d_4_tf_tex, pixel.xy, result);
 }
-`});var _4,o4=r(()=>{_4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var x4,i4=r(()=>{x4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d4tf1
 // Inputs: ['conv2d_3_tf', 'conv2d_3_tf1']
 // Output: conv2d_4_tf1
@@ -4993,7 +4993,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.04928105, -0.003357327, -0.03886671, 0.076106146);
   textureStore(conv2d_4_tf1_tex, pixel.xy, result);
 }
-`});var x4,i4=r(()=>{x4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var r4,l4=r(()=>{r4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf
@@ -5070,7 +5070,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.0095873345, 0.04959374, -0.15246227, 0.0044831373);
   textureStore(conv2d_5_tf_tex, pixel.xy, result);
 }
-`});var r4,l4=r(()=>{r4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var s4,u4=r(()=>{s4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d5tf1
 // Inputs: ['conv2d_4_tf', 'conv2d_4_tf1']
 // Output: conv2d_5_tf1
@@ -5147,7 +5147,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.001935585, 0.05018077, -0.0154469935, -0.034524206);
   textureStore(conv2d_5_tf1_tex, pixel.xy, result);
 }
-`});var s4,u4=r(()=>{s4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var f4,a4=r(()=>{f4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf
@@ -5224,7 +5224,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.036374483, 0.029420665, 0.04437756, -0.04474691);
   textureStore(conv2d_6_tf_tex, pixel.xy, result);
 }
-`});var f4,a4=r(()=>{f4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
+`});var p4,c4=r(()=>{p4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x3x3x16
 // Name: conv2d6tf1
 // Inputs: ['conv2d_5_tf', 'conv2d_5_tf1']
 // Output: conv2d_6_tf1
@@ -5301,7 +5301,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.010602045, 0.053976092, 0.008913503, 0.0011945717);
   textureStore(conv2d_6_tf1_tex, pixel.xy, result);
 }
-`});var p4,c4=r(()=>{p4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+`});var v4,d4=r(()=>{v4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf
@@ -5478,7 +5478,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(-0.11952045, -0.10779418, -0.0626279, -0.042614873);
   textureStore(conv2d_last_tf_tex, pixel.xy, result);
 }
-`});var v4,d4=r(()=>{v4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+`});var m4,y4=r(()=>{m4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf1
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf1
@@ -5655,7 +5655,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.05825913, 0.051491056, 0.038389463, 0.03321517);
   textureStore(conv2d_last_tf1_tex, pixel.xy, result);
 }
-`});var m4,y4=r(()=>{m4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
+`});var g4,h4=r(()=>{g4=`// Layer: Anime4K-v3.2-Upscale-Denoise-CNN-x2-(VL)-Conv-4x1x1x112
 // Name: conv2dlasttf2
 // Inputs: ['conv2d_tf', 'conv2d_tf1', 'conv2d_1_tf', 'conv2d_1_tf1', 'conv2d_2_tf', 'conv2d_2_tf1', 'conv2d_3_tf', 'conv2d_3_tf1', 'conv2d_4_tf', 'conv2d_4_tf1', 'conv2d_5_tf', 'conv2d_5_tf1', 'conv2d_6_tf', 'conv2d_6_tf1']
 // Output: conv2d_last_tf2
@@ -5832,7 +5832,7 @@ fn computeMain(@builtin(global_invocation_id) pixel: vec3u) {
   result += vec4f(0.06614842, 0.045779686, 0.032838725, 0.017085627);
   textureStore(conv2d_last_tf2_tex, pixel.xy, result);
 }
-`});var j,g4=r(()=>{b();V();I();O();B2();R2();H2();W2();j2();q2();J2();e4();n4();o4();i4();l4();u4();a4();c4();d4();y4();j=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[z2,F2,$2,K2,X2,Y2,Z2,Q2,t4,_4,x4,r4,s4,f4,p4,v4,m4];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=_.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,_[o-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var g=Object.freeze({auto:{title:"\u041F\u043E\u0434\u043E\u0431\u0440\u0430\u0442\u044C \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438",hint:"\u0421\u043D\u0438\u0437\u0438\u0442 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443, \u0435\u0441\u043B\u0438 \u043A\u0430\u0434\u0440\u044B \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u044E\u0442\u0441\u044F",scale:2,engine:"\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0432\u044B\u0431\u043E\u0440"},fast:{title:"\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0440\u0438\u0441\u0443\u043D\u043E\u043A",hint:"\u0414\u043B\u044F \u0447\u0451\u0442\u043A\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E \u0431\u0435\u0437 \u0448\u0443\u043C\u0430",scale:2,engine:"Anime4K CNNx2M",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},anime:{title:"\u0421\u0434\u0435\u043B\u0430\u0442\u044C \u043B\u0438\u043D\u0438\u0438 \u0447\u0451\u0442\u0447\u0435",hint:"\u041F\u043E\u0434\u0447\u0435\u0440\u043A\u043D\u0451\u0442 \u0440\u0430\u0437\u043C\u044B\u0442\u044B\u0435 \u043A\u043E\u043D\u0442\u0443\u0440\u044B",scale:2,engine:"Anime4K CNNM + CNNx2M",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},cu:{title:"\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C \u0448\u0443\u043C",hint:"\u0421\u0433\u043B\u0430\u0434\u0438\u0442 \u0437\u0435\u0440\u043D\u043E \u0438 \u0432\u044B\u0434\u0435\u043B\u0438\u0442 \u043A\u0440\u0430\u044F",scale:2,engine:"CuNNy-fast-DS",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},light:{title:"\u0421\u043D\u0438\u0437\u0438\u0442\u044C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443",hint:"\u0415\u0441\u043B\u0438 \u0432\u0438\u0434\u0435\u043E \u0438\u0434\u0451\u0442 \u0440\u044B\u0432\u043A\u0430\u043C\u0438",scale:2,engine:"\u041A\u0443\u0431\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0444\u0438\u043B\u044C\u0442\u0440",cost:"\u043D\u0438\u0437\u043A\u0430\u044F"},art:{title:"\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u0442\u043E\u043D\u043A\u0438\u0435 \u043B\u0438\u043D\u0438\u0438",hint:"\u0414\u043B\u044F \u043C\u0435\u043B\u043A\u0438\u0445 \u0434\u0435\u0442\u0430\u043B\u0435\u0439 \u0432 480p \u0438 720p",scale:2,engine:"ArtCNN C4F16",cost:"\u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},clean:{title:"\u0421\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0441\u043B\u0435\u0434\u044B \u0441\u0436\u0430\u0442\u0438\u044F",hint:"\u0415\u0441\u043B\u0438 \u0432\u0438\u0434\u043D\u044B \u043A\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u043A\u0438",scale:2,engine:"Anime4K DenoiseCNNx2VL",cost:"\u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},hq:{title:"\u0423\u0441\u0438\u043B\u0438\u0442\u044C \u043C\u0435\u043B\u043A\u0438\u0435 \u0434\u0435\u0442\u0430\u043B\u0438",hint:"\u0414\u043B\u044F \u043C\u043E\u0449\u043D\u044B\u0445 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442",scale:2,engine:"Anime4K CNNVL + CNNx2VL",cost:"\u043E\u0447\u0435\u043D\u044C \u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},soft:{title:"\u0421\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0440\u0435\u0437\u043A\u0438\u0435 \u043A\u0440\u0430\u044F",hint:"\u041E\u0441\u0442\u0430\u0432\u0438\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u0430\u0434\u0440\u0430",scale:1,engine:"Anime4K CNNSoftM",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F",extra:!0}});function S(t,e,_){return t*e>=3840*2160?"original":!_||t*e>1920*1080||t>2730?"light":"cu"}var M=Object.freeze({enabled:!1,mode:"auto",strength:100,compare:!1,comparison:"wipe",split:50,precision:"f32"});function J(t={}){(!t||typeof t!="object")&&(t={});let e=(_,n)=>Number.isFinite(Number(_))?Math.min(100,Math.max(0,Number(_))):n;return{enabled:typeof t.enabled=="boolean"?t.enabled:M.enabled,mode:t.mode==="sharp"?"soft":Object.hasOwn(g,t.mode)?t.mode:M.mode,strength:e(t.strength,M.strength),compare:typeof t.compare=="boolean"?t.compare:M.compare,comparison:t.comparison==="side"?"side":"wipe",split:e(t.split,M.split),precision:t.precision==="f16"?"f16":"f32"}}function Q({hostname:t,topFrame:e,ancestors:_=[],referrer:n=""}){return t==="animelib.org"?!0:t!=="kodikplayer.com"&&!t.endsWith(".kodikplayer.com")||e?!1:[..._,n].some(o=>{try{return new URL(o).hostname==="animelib.org"}catch{return!1}})}function B(t,e,_,n){let o=g[_]?.scale??1,x=[t*o,e*o];if(!t||!e)throw new Error("VIDEO_NOT_READY");if(Math.max(...x)>n)throw new Error("RESOLUTION_LIMIT");return x}var e0=`// CuNNy fast DS
+`});var Y,M4=r(()=>{b();V();I();O();R2();H2();W2();j2();Y2();J2();e4();n4();o4();i4();l4();u4();a4();c4();d4();y4();h4();Y=class{constructor({device:t,inputTexture:e}){this.pipelines=[];let _=[F2,$2,K2,X2,q2,Z2,Q2,t4,_4,x4,r4,s4,f4,p4,v4,m4,g4];this.pushPipeline(t,[e],_[0],"conv2d_tf"),this.pushPipeline(t,[e],_[1],"conv2d_tf_1");let n=[];for(let x=1;x<7;x+=1)n.length=0,this.fillOutputTextures(n,2*(x-1),2),this.pushPipeline(t,n,_[2*x],`conv2d_${x}_tf`),this.pushPipeline(t,n,_[2*x+1],`conv2d_${x}_tf_1`);n.length=0,this.fillOutputTextures(n,0,this.pipelines.length);let o=_.length;for(let x=0;x<3;x+=1)this.pushPipeline(t,n,_[o-3+x],`conv2d_last_tf_${x}`);n.length=0,this.fillOutputTextures(n,this.pipelines.length-3,3),this.pipelines.push(new N({device:t,inputTextures:n,name:"DepthToSpace"})),this.pipelines.push(new h({device:t,inputTextures:[e,this.getOutputTexture()],outputTextureSize:[2*e.width,2*e.height]}))}updateParam(t,e){throw new Error("Method not implemented.")}getExecutionOrder(){return this.pipelines}async pass(t){await m(t,this.pipelines)}getOutputTexture(){return this.pipelines[this.pipelines.length-1].getOutputTexture()}pushPipeline(t,e,_,n){this.pipelines.push(new y({device:t,inputTextures:e,shaderWGSL:_,name:n}))}fillOutputTextures(t,e,_){for(let n=e;n<e+_;n+=1)t.push(this.pipelines[n].getOutputTexture())}}});var F=".fp-player video.fp-engine",T4=".creative-player, .vast-player, .preload-html";function Q(t){let e=new WeakMap;function _(x){if(!x.matches(F)||x.closest(T4)||x.hasAttribute("crossorigin")||x.srcObject||x.currentSrc&&x.networkState!==x.NETWORK_NO_SOURCE||x.readyState!==0||!x.canPlayType("application/vnd.apple.mpegurl"))return;let l=x.getAttribute("src")||x.querySelector("source[src]")?.getAttribute("src");if(!l)return;let i;try{i=new URL(l,t.baseURI)}catch{return}if(i.protocol!=="https:"||i.origin===t.location.origin||!/(^|\.)solodcdn\.com$/.test(i.hostname)&&!/\.m3u8$/i.test(i.pathname)||e.get(x)===i.href)return;x.crossOrigin="anonymous";let s=()=>{x.removeEventListener("error",u),x.removeEventListener("loadedmetadata",s)};function u(){s(),!(x.readyState!==0||x.crossOrigin!=="anonymous"||x.currentSrc&&x.currentSrc!==i.href||x.srcObject)&&(x.src||x.querySelector("source[src]")?.src)===i.href&&(e.set(x,i.href),x.removeAttribute("crossorigin"),x.load())}x.addEventListener("error",u),x.addEventListener("loadedmetadata",s)}let n=x=>{x.nodeType===1&&(x.localName==="video"?_(x):x.localName==="source"&&x.parentElement?.localName==="video"?_(x.parentElement):x.querySelectorAll(F).forEach(_))},o=new t.defaultView.MutationObserver(x=>{for(let l of x)if(l.type==="attributes")n(l.target);else for(let i of l.addedNodes)n(i)});return o.observe(t,{subtree:!0,childList:!0,attributes:!0,attributeFilter:["src"]}),t.querySelectorAll(F).forEach(_),o}var g=Object.freeze({auto:{title:"\u041F\u043E\u0434\u043E\u0431\u0440\u0430\u0442\u044C \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438",hint:"\u0421\u043D\u0438\u0437\u0438\u0442 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443, \u0435\u0441\u043B\u0438 \u043A\u0430\u0434\u0440\u044B \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u044E\u0442\u0441\u044F",scale:2,engine:"\u0410\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0432\u044B\u0431\u043E\u0440"},fast:{title:"\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0440\u0438\u0441\u0443\u043D\u043E\u043A",hint:"\u0414\u043B\u044F \u0447\u0451\u0442\u043A\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E \u0431\u0435\u0437 \u0448\u0443\u043C\u0430",scale:2,engine:"Anime4K CNNx2M",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},anime:{title:"\u0421\u0434\u0435\u043B\u0430\u0442\u044C \u043B\u0438\u043D\u0438\u0438 \u0447\u0451\u0442\u0447\u0435",hint:"\u041F\u043E\u0434\u0447\u0435\u0440\u043A\u043D\u0451\u0442 \u0440\u0430\u0437\u043C\u044B\u0442\u044B\u0435 \u043A\u043E\u043D\u0442\u0443\u0440\u044B",scale:2,engine:"Anime4K CNNM + CNNx2M",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},cu:{title:"\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C \u0448\u0443\u043C",hint:"\u0421\u0433\u043B\u0430\u0434\u0438\u0442 \u0437\u0435\u0440\u043D\u043E \u0438 \u0432\u044B\u0434\u0435\u043B\u0438\u0442 \u043A\u0440\u0430\u044F",scale:2,engine:"CuNNy-fast-DS",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F"},light:{title:"\u0421\u043D\u0438\u0437\u0438\u0442\u044C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443",hint:"\u0415\u0441\u043B\u0438 \u0432\u0438\u0434\u0435\u043E \u0438\u0434\u0451\u0442 \u0440\u044B\u0432\u043A\u0430\u043C\u0438",scale:2,engine:"\u041A\u0443\u0431\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0444\u0438\u043B\u044C\u0442\u0440",cost:"\u043D\u0438\u0437\u043A\u0430\u044F"},art:{title:"\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u0442\u043E\u043D\u043A\u0438\u0435 \u043B\u0438\u043D\u0438\u0438",hint:"\u0414\u043B\u044F \u043C\u0435\u043B\u043A\u0438\u0445 \u0434\u0435\u0442\u0430\u043B\u0435\u0439 \u0432 480p \u0438 720p",scale:2,engine:"ArtCNN C4F16",cost:"\u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},clean:{title:"\u0421\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0441\u043B\u0435\u0434\u044B \u0441\u0436\u0430\u0442\u0438\u044F",hint:"\u0415\u0441\u043B\u0438 \u0432\u0438\u0434\u043D\u044B \u043A\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u043A\u0438",scale:2,engine:"Anime4K DenoiseCNNx2VL",cost:"\u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},hq:{title:"\u0423\u0441\u0438\u043B\u0438\u0442\u044C \u043C\u0435\u043B\u043A\u0438\u0435 \u0434\u0435\u0442\u0430\u043B\u0438",hint:"\u0414\u043B\u044F \u043C\u043E\u0449\u043D\u044B\u0445 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442",scale:2,engine:"Anime4K CNNVL + CNNx2VL",cost:"\u043E\u0447\u0435\u043D\u044C \u0432\u044B\u0441\u043E\u043A\u0430\u044F",extra:!0},soft:{title:"\u0421\u043C\u044F\u0433\u0447\u0438\u0442\u044C \u0440\u0435\u0437\u043A\u0438\u0435 \u043A\u0440\u0430\u044F",hint:"\u041E\u0441\u0442\u0430\u0432\u0438\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440 \u043A\u0430\u0434\u0440\u0430",scale:1,engine:"Anime4K CNNSoftM",cost:"\u0441\u0440\u0435\u0434\u043D\u044F\u044F",extra:!0}});function S(t,e,_){return t*e>=3840*2160?"original":!_||t*e>1920*1080||t>2730?"light":"cu"}var M=Object.freeze({enabled:!1,mode:"auto",strength:100,compare:!1,comparison:"wipe",split:50,precision:"f32"});function e0(t={}){(!t||typeof t!="object")&&(t={});let e=(_,n)=>Number.isFinite(Number(_))?Math.min(100,Math.max(0,Number(_))):n;return{enabled:typeof t.enabled=="boolean"?t.enabled:M.enabled,mode:t.mode==="sharp"?"soft":Object.hasOwn(g,t.mode)?t.mode:M.mode,strength:e(t.strength,M.strength),compare:typeof t.compare=="boolean"?t.compare:M.compare,comparison:t.comparison==="side"?"side":"wipe",split:e(t.split,M.split),precision:t.precision==="f16"?"f16":"f32"}}function t0({hostname:t,topFrame:e,ancestors:_=[],referrer:n=""}){return t==="animelib.org"?!0:t!=="kodikplayer.com"&&!t.endsWith(".kodikplayer.com")||e?!1:[..._,n].some(o=>{try{return new URL(o).hostname==="animelib.org"}catch{return!1}})}function R(t,e,_,n){let o=g[_]?.scale??1,x=[t*o,e*o];if(!t||!e)throw new Error("VIDEO_NOT_READY");if(Math.max(...x)>n)throw new Error("RESOLUTION_LIMIT");return x}var n0=`// CuNNy fast DS
 // Copyright (c) 2024 funnyplanter
 
 // This program is free software; you can redistribute it and/or
@@ -6279,15 +6279,15 @@ void hook() {
 	imageStore(out_image, opos + ivec2(0, 1), vec4(r0.z + LUMA_tex(fpos + vec2(0.0, 1.0) * opt).r, 0.0, 0.0, 1.0));
 	imageStore(out_image, opos + ivec2(1, 1), vec4(r0.w + LUMA_tex(fpos + vec2(1.0, 1.0) * opt).r, 0.0, 0.0, 1.0));
 }
-`;async function t0(t,e,_){let n=e.width,o=e.height;if(n*3>t.limits.maxTextureDimension2D)throw Error("RESOLUTION_LIMIT");let x=[e,...[3,3,2,1].map(s=>t.createTexture({size:[n*s,o],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}))],l=e0.split("//!DESC").slice(1);if(l.length!==4)throw Error("CuNNy layers");let i=await Promise.all(l.map(async(s,u)=>{let f=[1,3,3,2][u],p=[3,3,2,1][u],c=_?"vec4h":"vec4f",a=_?"mat4x4<f16>":"mat4x4<f32>",d=(_?"enable f16;":"")+`
+`;async function _0(t,e,_){let n=e.width,o=e.height;if(n*3>t.limits.maxTextureDimension2D)throw Error("RESOLUTION_LIMIT");let x=[e,...[3,3,2,1].map(s=>t.createTexture({size:[n*s,o],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}))],l=n0.split("//!DESC").slice(1);if(l.length!==4)throw Error("CuNNy layers");let i=await Promise.all(l.map(async(s,u)=>{let f=[1,3,3,2][u],p=[3,3,2,1][u],c=_?"vec4h":"vec4f",a=_?"mat4x4<f16>":"mat4x4<f32>",d=(_?"enable f16;":"")+`
  @group(0) @binding(0) var src:texture_2d<f32>;
  @group(0) @binding(1) var dst:texture_storage_2d<rgba16float,write>;
  @compute @workgroup_size(8,8) fn main(@builtin(global_invocation_id) id:vec3u){
  let p=vec2i(id.xy); let size=vec2i(textureDimensions(src))/vec2i(${f},1); if(any(p>=size)){return;}
  `;for(let v=0;v<p;v++)d+="var r"+v+"="+c+`(0);
-`;let w={},T=0,k=0;for(let v of s.matchAll(/(s\d_\d_\d) = G\[(\d)\]\[xy.y\+(\d)\]\[xy.x\+(\d)\]|(r\d) \+= ([MV])4\(([^)]+)\)(?: \* (s\d_\d_\d))?;/g))if(v[1]){let U=`clamp(p+vec2i(${v[4]-1},${v[3]-1}),vec2i(0),size-vec2i(1))`;w[v[1]]="a"+T++;let V4=u?`${c}(textureLoad(src,${U}*vec2i(${f},1)+vec2i(${v[2]},0),0))`:`${_?"f16":"f32"}(dot(textureLoad(src,${U},0).rgb,vec3f(.2126,.7152,.0722)))`;d+="let "+w[v[1]]+"="+V4+`;
-`}else k++,d+=v[5]+"+="+(v[6]==="M"?a:c)+"("+v[7]+")"+(v[8]?"*"+w[v[8]]:"")+`;
-`;if(k!==p*(9*f+1)||T!==9*f||d.includes("undefined"))throw Error("bad layout");for(let v=0;v<p;v++)d+=`textureStore(dst,p*vec2i(${p},1)+vec2i(${v},0),${u<3?"max(vec4f(r"+v+"),vec4f(0))":"vec4f(r0)"});`;d+="}";let A=await t.createComputePipelineAsync({layout:"auto",compute:{module:t.createShaderModule({code:d}),entryPoint:"main"}}),z=t.createBindGroup({layout:A.getBindGroupLayout(0),entries:x.slice(u,u+2).map((v,U)=>({binding:U,resource:v.createView()}))});return{pipeline:A,group:z}}));return{getOutputTexture:()=>x.at(-1),record(s){let u=s.beginComputePass();for(let{pipeline:f,group:p}of i)u.setPipeline(f),u.setBindGroup(0,p),u.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(o/8));u.end()}}}var n0=`// MIT License
+`;let w={},T=0,C=0;for(let v of s.matchAll(/(s\d_\d_\d) = G\[(\d)\]\[xy.y\+(\d)\]\[xy.x\+(\d)\]|(r\d) \+= ([MV])4\(([^)]+)\)(?: \* (s\d_\d_\d))?;/g))if(v[1]){let U=`clamp(p+vec2i(${v[4]-1},${v[3]-1}),vec2i(0),size-vec2i(1))`;w[v[1]]="a"+T++;let N4=u?`${c}(textureLoad(src,${U}*vec2i(${f},1)+vec2i(${v[2]},0),0))`:`${_?"f16":"f32"}(dot(textureLoad(src,${U},0).rgb,vec3f(.2126,.7152,.0722)))`;d+="let "+w[v[1]]+"="+N4+`;
+`}else C++,d+=v[5]+"+="+(v[6]==="M"?a:c)+"("+v[7]+")"+(v[8]?"*"+w[v[8]]:"")+`;
+`;if(C!==p*(9*f+1)||T!==9*f||d.includes("undefined"))throw Error("bad layout");for(let v=0;v<p;v++)d+=`textureStore(dst,p*vec2i(${p},1)+vec2i(${v},0),${u<3?"max(vec4f(r"+v+"),vec4f(0))":"vec4f(r0)"});`;d+="}";let A=await t.createComputePipelineAsync({layout:"auto",compute:{module:t.createShaderModule({code:d}),entryPoint:"main"}}),B=t.createBindGroup({layout:A.getBindGroupLayout(0),entries:x.slice(u,u+2).map((v,U)=>({binding:U,resource:v.createView()}))});return{pipeline:A,group:B}}));return{getOutputTexture:()=>x.at(-1),record(s){let u=s.beginComputePass();for(let{pipeline:f,group:p}of i)u.setPipeline(f),u.setBindGroup(0,p),u.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(o/8));u.end()}}}var o0=`// MIT License
 
 // Copyright (c) 2024 Joao Chrisostomo, Kacper Michaj\u0142ow
 
@@ -7694,7 +7694,7 @@ void hook() {
     result.x = conv2d_6_tex((vec2(0.5) - f0) * conv2d_6_pt + conv2d_6_pos)[i0.y * 2 + i0.x];
     imageStore(out_image, ivec2(gl_GlobalInvocationID), clamp(result, 0.0, 1.0));
 }
-`;function O4(t,e,_){let n=_?"vec4h":"vec4f",o=_?"mat4x4<f16>":"mat4x4<f32>",x=e===6,l=[_?"enable f16;":"",`
+`;function S4(t,e,_){let n=_?"vec4h":"vec4f",o=_?"mat4x4<f16>":"mat4x4<f32>",x=e===6,l=[_?"enable f16;":"",`
  @group(0) @binding(0) var src:texture_2d<f32>;
  @group(0) @binding(1) var dst:texture_storage_2d<rgba16float,write>;
  ${e===5?"@group(0) @binding(2) var residual:texture_2d<f32>;":""}
@@ -7704,15 +7704,15 @@ void hook() {
  let size=vec2i(textureDimensions(src))/${e?2:1};
  if(any(p>=size)){return;}
  `],i=new Map;for(let[,s,u]of t.matchAll(/V4 result(\d) = V4\(([^)]+)\)/g))l.push(`var r${s}=${n}(${u});`);for(let[,s,u,f,p,c]of t.matchAll(/result(\d) \+= [VM]4\(([^)]+)\) \* inp_(\d)_(\d)_(\d);/g)){let a=f+p+c;i.has(a)||i.set(a,[]),i.get(a).push(`r${s}+=${e?o:n}(${u})*a;`)}if(i.size!==(e?36:9))throw Error("ArtCNN weights");for(let[s,u]of i){let[f,p,c]=s.split("").map(Number),a=`clamp(p+vec2i(${p-1},${c-1}),vec2i(0),size-vec2i(1))`,d=e?`${n}(textureLoad(src,${a}*2+vec2i(${f%2},${f>>1}),0))`:`${_?"f16":"f32"}(dot(textureLoad(src,${a},0).rgb,vec3f(.2126,.7152,.0722)))`;l.push(`{let a=${d};${u.join("")}}`)}for(let s=0;s<(x?1:4);s++){let u=x?"p":`p*2+vec2i(${s%2},${s>>1})`,f=`vec4f(r${s})`;e>0&&e<5&&(f=`max(${f},vec4f(0))`),e===5&&(f+=`+textureLoad(residual,${u},0)`),l.push(`textureStore(dst,${u},${f});`)}return l.join(`
-`)+"}"}async function _0(t,e,_){let{width:n,height:o}=e,x=c=>t.createTexture({size:[n*c,o*c],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}),l=x(2),i=x(2),s=x(2),u=x(1),f=[e,l,i,s,i,s,i,u],p=await Promise.all(n0.split("//!DESC").slice(1,8).map(async(c,a)=>{let d=t.createShaderModule({code:O4(c,a,_),label:"ArtCNN "+a}),w=await t.createComputePipelineAsync({layout:"auto",compute:{module:d,entryPoint:"main"}}),T=f.slice(a,a+2);a===5&&T.push(l);let k=t.createBindGroup({layout:w.getBindGroupLayout(0),entries:T.map((A,z)=>({binding:z,resource:A.createView()}))});return{pipeline:w,group:k}}));return{getOutputTexture:()=>u,record(c){let a=c.beginComputePass();for(let{pipeline:d,group:w}of p)a.setPipeline(d),a.setBindGroup(0,w),a.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(o/8));a.end()}}}var o0=`
+`)+"}"}async function x0(t,e,_){let{width:n,height:o}=e,x=c=>t.createTexture({size:[n*c,o*c],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.STORAGE_BINDING}),l=x(2),i=x(2),s=x(2),u=x(1),f=[e,l,i,s,i,s,i,u],p=await Promise.all(o0.split("//!DESC").slice(1,8).map(async(c,a)=>{let d=t.createShaderModule({code:S4(c,a,_),label:"ArtCNN "+a}),w=await t.createComputePipelineAsync({layout:"auto",compute:{module:d,entryPoint:"main"}}),T=f.slice(a,a+2);a===5&&T.push(l);let C=t.createBindGroup({layout:w.getBindGroupLayout(0),entries:T.map((A,B)=>({binding:B,resource:A.createView()}))});return{pipeline:w,group:C}}));return{getOutputTexture:()=>u,record(c){let a=c.beginComputePass();for(let{pipeline:d,group:w}of p)a.setPipeline(d),a.setBindGroup(0,w),a.dispatchWorkgroups(Math.ceil(n/8),Math.ceil(o/8));a.end()}}}var i0=`
  let xy = min(vec2u(sampleUV * vec2f(textureDimensions(original)) * 2.0), textureDimensions(original)*2u-vec2u(1));
- let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];`,x0=o0+"let processed = source + vec3f(y);",i0=o0+"let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));";var N4=`#version 300 es
+ let y = textureLoad(enhanced,vec2i(xy/2u),0)[(xy.y%2u)*2u+(xy.x%2u)];`,r0=i0+"let processed = source + vec3f(y);",l0=i0+"let processed = source + vec3f(clamp(y,0.,1.)-dot(source,vec3f(.2126,.7152,.0722)));";var E4=`#version 300 es
 out vec2 uv;
 void main(){
  vec2 p=vec2(gl_VertexID==1?2.:0.,gl_VertexID==2?2.:0.);
  uv=vec2(p.x,1.-p.y);
  gl_Position=vec4(p*2.-1.,0.,1.);
-}`,T4=`#version 300 es
+}`,k4=`#version 300 es
 precision highp float;
 uniform sampler2D frame;
 uniform vec2 size;
@@ -7749,7 +7749,7 @@ void main(){
  float contrast=dot(hi-lo,vec3(.2126,.7152,.0722));
  vec3 sharp=v+(v-base)*(.85*smoothstep(.03,.25,contrast));
  color=vec4(mix(base,clamp(sharp,lo,hi),params.x),1.);
-}`,G=class{constructor(e,_){let n=this.gl=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1});if(!n)throw Error("WEBGL_UNAVAILABLE");e.addEventListener("webglcontextlost",()=>_(Error("GPU_LOST")),{once:!0});let o=n.createProgram();for(let[x,l]of[[n.VERTEX_SHADER,N4],[n.FRAGMENT_SHADER,T4]]){let i=n.createShader(x);if(n.shaderSource(i,l),n.compileShader(i),!n.getShaderParameter(i,n.COMPILE_STATUS))throw Error(n.getShaderInfoLog(i));n.attachShader(o,i),n.deleteShader(i)}if(n.linkProgram(o),!n.getProgramParameter(o,n.LINK_STATUS))throw Error(n.getProgramInfoLog(o));n.useProgram(o),n.bindTexture(n.TEXTURE_2D,n.createTexture());for(let x of[n.TEXTURE_WRAP_S,n.TEXTURE_WRAP_T])n.texParameteri(n.TEXTURE_2D,x,n.CLAMP_TO_EDGE);for(let x of[n.TEXTURE_MAG_FILTER,n.TEXTURE_MIN_FILTER])n.texParameteri(n.TEXTURE_2D,x,n.LINEAR);n.uniform2f(n.getUniformLocation(o,"size"),e.width/2,e.height/2),this.params=n.getUniformLocation(o,"params"),n.viewport(0,0,e.width,e.height)}render(e,_,n){let o=this.gl;if(n&&o.texImage2D(o.TEXTURE_2D,0,o.RGBA,o.RGBA,o.UNSIGNED_BYTE,e),o.uniform4fv(this.params,_),o.drawArrays(o.TRIANGLES,0,3),!this.ready&&o.getError()!==o.NO_ERROR)throw Error("WEBGL_FRAME");this.ready=!0;let x=o.fenceSync(o.SYNC_GPU_COMMANDS_COMPLETE,0);return o.flush(),new Promise((l,i)=>{let s=()=>{if(!this.gl)return l();let u=o.clientWaitSync(x,0,0);if(u===o.TIMEOUT_EXPIRED)return setTimeout(s,2);o.deleteSync(x),u===o.WAIT_FAILED?i(Error("GPU_LOST")):l()};setTimeout(s,1)})}dispose(){this.gl?.getExtension("WEBGL_lose_context")?.loseContext(),this.gl=null}},r0=`
+}`,G=class{constructor(e,_){let n=this.gl=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1});if(!n)throw Error("WEBGL_UNAVAILABLE");e.addEventListener("webglcontextlost",()=>_(Error("GPU_LOST")),{once:!0});let o=n.createProgram();for(let[x,l]of[[n.VERTEX_SHADER,E4],[n.FRAGMENT_SHADER,k4]]){let i=n.createShader(x);if(n.shaderSource(i,l),n.compileShader(i),!n.getShaderParameter(i,n.COMPILE_STATUS))throw Error(n.getShaderInfoLog(i));n.attachShader(o,i),n.deleteShader(i)}if(n.linkProgram(o),!n.getProgramParameter(o,n.LINK_STATUS))throw Error(n.getProgramInfoLog(o));n.useProgram(o),n.bindTexture(n.TEXTURE_2D,n.createTexture());for(let x of[n.TEXTURE_WRAP_S,n.TEXTURE_WRAP_T])n.texParameteri(n.TEXTURE_2D,x,n.CLAMP_TO_EDGE);for(let x of[n.TEXTURE_MAG_FILTER,n.TEXTURE_MIN_FILTER])n.texParameteri(n.TEXTURE_2D,x,n.LINEAR);n.uniform2f(n.getUniformLocation(o,"size"),e.width/2,e.height/2),this.params=n.getUniformLocation(o,"params"),n.viewport(0,0,e.width,e.height)}render(e,_,n){let o=this.gl;if(n&&o.texImage2D(o.TEXTURE_2D,0,o.RGBA,o.RGBA,o.UNSIGNED_BYTE,e),o.uniform4fv(this.params,_),o.drawArrays(o.TRIANGLES,0,3),!this.ready&&o.getError()!==o.NO_ERROR)throw Error("WEBGL_FRAME");this.ready=!0;let x=o.fenceSync(o.SYNC_GPU_COMMANDS_COMPLETE,0);return o.flush(),new Promise((l,i)=>{let s=()=>{if(!this.gl)return l();let u=o.clientWaitSync(x,0,0);if(u===o.TIMEOUT_EXPIRED)return setTimeout(s,2);o.deleteSync(x),u===o.WAIT_FAILED?i(Error("GPU_LOST")):l()};setTimeout(s,1)})}dispose(){this.gl?.getExtension("WEBGL_lose_context")?.loseContext(),this.gl=null}},s0=`
  let dim=vec2f(textureDimensions(enhanced));
  let px=sampleUV*dim-.5;
  let t=fract(px);
@@ -7769,10 +7769,10 @@ void main(){
    v+=row*wy[j];
  }
  let contrast=dot(hi-lo,vec3f(.2126,.7152,.0722));
- let processed=clamp(v+(v-source)*(.85*smoothstep(.03,.25,contrast)),lo,hi);`,l0=`fn cubic(t:f32)->vec4f{
+ let processed=clamp(v+(v-source)*(.85*smoothstep(.03,.25,contrast)),lo,hi);`,u0=`fn cubic(t:f32)->vec4f{
  return vec4f(0,1,0,0)+t*(vec4f(-.5,0,.5,0)+t*(vec4f(1,-2.5,2,-.5)+t*vec4f(-.5,1.5,-1.5,.5)));
-}`;b();b();var F=class{constructor({device:t,inputTexture:e}){this.deferredFactories=[],this.resolvedDeferred=null,this.resolvedDeferredTail=null,this.device=t,this.pipelines=[],this.currentTexture=e}add(t,e){let _=new t({device:this.device,inputTexture:this.currentTexture,...e??{}});return this.append(_),_}append(t){if(t==null)return null;if(this.pipelines.push(t),this.currentTexture=t.getOutputTexture(),typeof t.getDeferredPipeline=="function"){let e=t.getDeferredPipeline.bind(t);this.deferredFactories.push(_=>e(_)),this.resolvedDeferred=null,this.resolvedDeferredTail=null}return t}getTailTexture(){return this.currentTexture}resolveDeferred(){if(this.deferredFactories.length===0)return Object.freeze([]);if(this.resolvedDeferred&&this.resolvedDeferredTail===this.currentTexture)return this.resolvedDeferred;let t=[],e=this.currentTexture;for(let _=0;_<this.deferredFactories.length;_+=1){let n=this.deferredFactories[_](e);n!=null&&(t.push(n),e=n.getOutputTexture())}return this.resolvedDeferred=Object.freeze(t),this.resolvedDeferredTail=this.currentTexture,this.resolvedDeferred}getOutputTexture(){let t=this.resolveDeferred();return t.length>0?t[t.length-1].getOutputTexture():this.currentTexture}get outputTexture(){return this.getOutputTexture()}getExecutionOrder(){return[...this.pipelines,...this.resolveDeferred()]}async pass(t){await m(t,this.getExecutionOrder())}updateParam(t,e){let _=this.getExecutionOrder();for(let n=0;n<_.length;n+=1)try{_[n].updateParam(t,e)}catch{}}};V0();R0();x1();B1();_2();D2();g4();async function h4(t){let e=[],_=()=>Object.fromEntries(["setPipeline","setBindGroup","dispatchWorkgroups","draw","end"].map(n=>[n,(...o)=>e.push([n,o])]));return await m({beginComputePass:n=>(e.push(["beginComputePass",[n]]),_()),beginRenderPass:n=>(e.push(["beginRenderPass",[n]]),_())},[t]),n=>{let o;for(let[x,l]of e)x==="beginComputePass"||x==="beginRenderPass"?o=n[x](...l):o[x](...l)}}function S4(t,e,_){let n="",o=0,x=new RegExp(`\\b${e}\\(`,"g");for(let l;l=x.exec(t);){let i=x.lastIndex,s=1;for(;s&&i<t.length;)t[i]==="("&&s++,t[i]===")"&&s--,i++;n+=t.slice(o,l.index)+_(t.slice(l.index,i)),o=x.lastIndex=i}return n+t.slice(o)}function E4(t){return!t.includes("// Layer: Anime4K")||!t.includes("var result: vec4f")?t:(t=t.replace(/\bvec4f\b/g,"vec4h").replace(/mat4x4<f32>/g,"mat4x4<f16>").replace(/value: f32/g,"value: f16"),t=S4(t,"textureLoad",e=>`vec4h(${e})`),t=t.replace(/textureStore\(([^;]+), result\);/g,"textureStore($1, vec4f(result));"),`enable f16;
-${t}`)}function M4(t,e){return e?new Proxy(t,{get(_,n){if(n==="createShaderModule")return x=>_.createShaderModule({...x,code:E4(x.code)});let o=Reflect.get(_,n,_);return typeof o=="function"?o.bind(_):o}}):t}var Y=`
+}`;b();b();var $=class{constructor({device:t,inputTexture:e}){this.deferredFactories=[],this.resolvedDeferred=null,this.resolvedDeferredTail=null,this.device=t,this.pipelines=[],this.currentTexture=e}add(t,e){let _=new t({device:this.device,inputTexture:this.currentTexture,...e??{}});return this.append(_),_}append(t){if(t==null)return null;if(this.pipelines.push(t),this.currentTexture=t.getOutputTexture(),typeof t.getDeferredPipeline=="function"){let e=t.getDeferredPipeline.bind(t);this.deferredFactories.push(_=>e(_)),this.resolvedDeferred=null,this.resolvedDeferredTail=null}return t}getTailTexture(){return this.currentTexture}resolveDeferred(){if(this.deferredFactories.length===0)return Object.freeze([]);if(this.resolvedDeferred&&this.resolvedDeferredTail===this.currentTexture)return this.resolvedDeferred;let t=[],e=this.currentTexture;for(let _=0;_<this.deferredFactories.length;_+=1){let n=this.deferredFactories[_](e);n!=null&&(t.push(n),e=n.getOutputTexture())}return this.resolvedDeferred=Object.freeze(t),this.resolvedDeferredTail=this.currentTexture,this.resolvedDeferred}getOutputTexture(){let t=this.resolveDeferred();return t.length>0?t[t.length-1].getOutputTexture():this.currentTexture}get outputTexture(){return this.getOutputTexture()}getExecutionOrder(){return[...this.pipelines,...this.resolveDeferred()]}async pass(t){await m(t,this.getExecutionOrder())}updateParam(t,e){let _=this.getExecutionOrder();for(let n=0;n<_.length;n+=1)try{_[n].updateParam(t,e)}catch{}}};N0();H0();r1();R1();x2();B2();M4();async function b4(t){let e=[],_=()=>Object.fromEntries(["setPipeline","setBindGroup","dispatchWorkgroups","draw","end"].map(n=>[n,(...o)=>e.push([n,o])]));return await m({beginComputePass:n=>(e.push(["beginComputePass",[n]]),_()),beginRenderPass:n=>(e.push(["beginRenderPass",[n]]),_())},[t]),n=>{let o;for(let[x,l]of e)x==="beginComputePass"||x==="beginRenderPass"?o=n[x](...l):o[x](...l)}}function C4(t,e,_){let n="",o=0,x=new RegExp(`\\b${e}\\(`,"g");for(let l;l=x.exec(t);){let i=x.lastIndex,s=1;for(;s&&i<t.length;)t[i]==="("&&s++,t[i]===")"&&s--,i++;n+=t.slice(o,l.index)+_(t.slice(l.index,i)),o=x.lastIndex=i}return n+t.slice(o)}function A4(t){return!t.includes("// Layer: Anime4K")||!t.includes("var result: vec4f")?t:(t=t.replace(/\bvec4f\b/g,"vec4h").replace(/mat4x4<f32>/g,"mat4x4<f16>").replace(/value: f32/g,"value: f16"),t=C4(t,"textureLoad",e=>`vec4h(${e})`),t=t.replace(/textureStore\(([^;]+), result\);/g,"textureStore($1, vec4f(result));"),`enable f16;
+${t}`)}function L4(t,e){return e?new Proxy(t,{get(_,n){if(n==="createShaderModule")return x=>_.createShaderModule({...x,code:A4(x.code)});let o=Reflect.get(_,n,_);return typeof o=="function"?o.bind(_):o}}):t}var Z=`
 struct VertexOutput { @builtin(position) position: vec4f, @location(0) uv: vec2f }
 @vertex fn vertexMain(@builtin(vertex_index) index: u32) -> VertexOutput {
   let p = array(vec2f(-1, -1), vec2f(3, -1), vec2f(-1, 3));
@@ -7801,7 +7801,7 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
   let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;
   if (divider >= 0.0 && abs(uv.x - divider) < 1.0 / params.width) { return vec4f(0.81, 0.75, 1.0, 1); }
   return vec4f(clamp(mix(source, processed, params.strength), vec3f(0), vec3f(1)), 1);
-}`,P=class{constructor(e,_,n,{onStats:o,onError:x,onFirstFrame:l}){Object.assign(this,{video:e,canvas:_,settings:n,onStats:o,onError:x,onFirstFrame:l}),this.disposed=!1,this.busy=!1,this.active=!1,this.firstFrame=!1,this.frames=0,this.skipped=0,this.pendingFrame=!1,this.totalMs=0,this.paramData=new Float32Array(4),this.needsComposite=!1,this.sourceVersion=0,this.statsStart=performance.now(),this.refresh=()=>{!this.active||document.hidden||(this.video.paused&&this.lastStats&&this.onStats({...this.lastStats,paused:!0}),this.draw().catch(i=>this.fail(i)))},this.seek=()=>{this.sourceVersion++,this.refresh()},this.resume=()=>{this.frames=this.totalMs=this.skipped=0,this.statsStart=performance.now(),this.refresh()},this.visibility=()=>{document.hidden||(this.sourceVersion++,this.resume())}}async initialize(e=!1){if(this.settings.mode!=="light"&&!navigator.gpu)throw new Error("WEBGPU_UNAVAILABLE");if(this.video.readyState<2||!this.video.videoWidth)throw new Error("VIDEO_NOT_READY");let _=document.createElement("canvas");_.width=_.height=1;let n=_.getContext("2d",{willReadFrequently:!0});n.drawImage(this.video,0,0,1,1),n.getImageData(0,0,1,1),this.width=this.video.videoWidth,this.height=this.video.videoHeight;let o=this.settings.mode==="light",x=o&&e?null:await navigator.gpu?.requestAdapter({powerPreference:"high-performance"}).catch(()=>null);if(this.disposed)return;if(o&&!x)return[this.canvas.width,this.canvas.height]=B(this.width,this.height,"light",8192),this.light=new G(this.canvas,d=>this.fail(d)),this.begin();if(!x)throw new Error("GPU_UNAVAILABLE");if(this.disposed)return;if(!o&&this.settings.precision==="f16"&&!x.features.has("shader-f16"))throw new Error("FP16_UNAVAILABLE");if(this.device=await x.requestDevice({requiredFeatures:!o&&this.settings.precision==="f16"?["shader-f16"]:[]}),this.disposed){this.device.destroy();return}this.device.lost.then(d=>{this.disposed||this.fail(new Error(`GPU_LOST: ${d.message}`))}),this.device.addEventListener("uncapturederror",d=>{this.disposed||this.fail(d.error)});let l=this.device;this.width=this.video.videoWidth,this.height=this.video.videoHeight;let[i,s]=B(this.width,this.height,this.settings.mode,l.limits.maxTextureDimension2D);if(this.canvas.width=i,this.canvas.height=s,this.context=this.canvas.getContext("webgpu"),!this.context)throw new Error("GPU_CONTEXT_UNAVAILABLE");let u=navigator.gpu.getPreferredCanvasFormat();this.context.configure({device:l,format:u,alphaMode:"opaque",colorSpace:"srgb"}),l.pushErrorScope("validation"),this.input=l.createTexture({label:"Anime Enhance: decoded frame",size:[this.width,this.height],format:o?"rgba8unorm":"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT}),this.sampler=l.createSampler({magFilter:"linear",minFilter:"linear"});let f=this.settings.mode==="cu",p=this.settings.mode==="art"||f;if(o)this.chain={getOutputTexture:()=>this.input,record:()=>{}};else if(p){if(this.chain=await(f?t0:_0)(l,this.input,this.settings.precision==="f16"),this.disposed)return}else this.chain=new F({device:M4(l,this.settings.precision==="f16"),inputTexture:this.input}),this.chain.add(R),this.settings.mode==="clean"?this.chain.add(j):this.settings.mode!=="fast"&&this.chain.add(this.settings.mode==="soft"?H:this.settings.mode==="hq"?K:$),["clean","soft"].includes(this.settings.mode)||this.chain.add(this.settings.mode==="hq"?X:W);let c=l.createShaderModule({label:"Anime Enhance: compare and blend",code:p||o?(o?l0+Y:Y).replace("let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;",o?r0:f?x0:i0):Y});if(this.pipeline=await l.createRenderPipelineAsync({layout:"auto",vertex:{module:c,entryPoint:"vertexMain"},fragment:{module:c,entryPoint:"fragmentMain",targets:[{format:u}]},primitive:{topology:"triangle-list"}}),this.disposed)return;this.params=l.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.bindGroup=l.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.input.createView()},{binding:2,resource:this.chain.getOutputTexture().createView()},{binding:3,resource:{buffer:this.params}}]}),this.record=p||o?this.chain.record:await h4(this.chain);let a=await l.popErrorScope();if(a)throw a;if(!this.disposed)return this.begin()}async begin(){this.active=!0,this.statsStart=performance.now();for(let e of["seeked","loadeddata"])this.video.addEventListener(e,this.seek);this.video.addEventListener("pause",this.refresh),this.video.addEventListener("play",this.resume),document.addEventListener("visibilitychange",this.visibility),await this.draw(),this.schedule()}update(e){this.settings=e,this.needsComposite=!0,this.refresh()}schedule(){!this.active||this.disposed||(this.video.requestVideoFrameCallback?this.callback=this.video.requestVideoFrameCallback(()=>{this.sourceVersion++,this.schedule(),!document.hidden&&this.draw().catch(e=>this.fail(e))}):this.callback=requestAnimationFrame(()=>{this.schedule(),!document.hidden&&!this.video.paused&&this.lastTime!==this.video.currentTime&&(this.lastTime=this.video.currentTime,this.sourceVersion++,this.draw().catch(e=>this.fail(e)))}))}async draw(){if(this.disposed||!this.active||this.video.readyState<2)return;if(this.busy){this.pendingFrame&&this.skipped++,this.pendingFrame=!0;return}if(this.width!==this.video.videoWidth||this.height!==this.video.videoHeight)return;let e=!this.firstFrame||this.renderedVersion!==this.sourceVersion;if(!e&&!this.needsComposite)return;this.busy=!0,this.pendingFrame=!1,this.needsComposite=!1,this.renderedVersion=this.sourceVersion;let _=performance.now();try{let{device:n,settings:o}=this;if(this.paramData.set([o.strength/100,o.compare?o.split/100:-1,o.compare&&o.comparison==="side"?1:0,this.canvas.width]),this.light)await this.light.render(this.video,this.paramData,e);else{n.queue.writeBuffer(this.params,0,this.paramData);let l=n.createCommandEncoder();if(e&&(n.queue.copyExternalImageToTexture({source:this.video},{texture:this.input},[this.width,this.height]),this.record(l)),this.disposed)return;let i=l.beginRenderPass({colorAttachments:[{view:this.context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});i.setPipeline(this.pipeline),i.setBindGroup(0,this.bindGroup),i.draw(3),i.end(),n.queue.submit([l.finish()]),await n.queue.onSubmittedWorkDone()}if(this.disposed)return;this.firstFrame?e&&(this.frames++,this.totalMs+=performance.now()-_):(this.firstFrame=!0,this.onFirstFrame(),this.statsStart=performance.now());let x=performance.now()-this.statsStart;x>=1e3&&this.frames&&(this.lastStats={fps:Math.round(this.frames*1e3/x),ms:Math.round(this.totalMs/this.frames),precision:this.light?"gl":this.settings.mode==="light"?"gpu":this.settings.precision,paused:this.video.paused,skipped:this.skipped,input:[this.width,this.height],output:[this.canvas.width,this.canvas.height]},this.onStats(this.lastStats),this.frames=this.skipped=this.totalMs=0,this.statsStart=performance.now())}finally{this.busy=!1,this.pendingFrame&&!this.disposed&&!document.hidden&&(this.pendingFrame=!1,queueMicrotask(()=>this.refresh()))}}fail(e){this.disposed||(this.dispose(),this.onError(e))}dispose(){if(this.disposed)return;this.disposed=!0,this.active=!1,this.callback!==void 0&&(this.video.cancelVideoFrameCallback?this.video.cancelVideoFrameCallback(this.callback):cancelAnimationFrame(this.callback));for(let n of["seeked","loadeddata"])this.video.removeEventListener(n,this.seek);this.video.removeEventListener("pause",this.refresh),this.video.removeEventListener("play",this.resume),document.removeEventListener("visibilitychange",this.visibility),this.canvas.hidden=!0,this.canvas.style.visibility="hidden",this.light?.dispose();let{device:e,context:_}=this;if(e){let n=()=>{_?.unconfigure(),e.destroy()};e.queue.onSubmittedWorkDone().then(n,n)}}};var b4=`
+}`,P=class{constructor(e,_,n,{onStats:o,onError:x,onFirstFrame:l}){Object.assign(this,{video:e,canvas:_,settings:n,onStats:o,onError:x,onFirstFrame:l}),this.disposed=!1,this.busy=!1,this.active=!1,this.firstFrame=!1,this.frames=0,this.skipped=0,this.pendingFrame=!1,this.totalMs=0,this.paramData=new Float32Array(4),this.needsComposite=!1,this.sourceVersion=0,this.statsStart=performance.now(),this.refresh=()=>{!this.active||document.hidden||(this.video.paused&&this.lastStats&&this.onStats({...this.lastStats,paused:!0}),this.draw().catch(i=>this.fail(i)))},this.seek=()=>{this.sourceVersion++,this.refresh()},this.resume=()=>{this.frames=this.totalMs=this.skipped=0,this.statsStart=performance.now(),this.refresh()},this.visibility=()=>{document.hidden||(this.sourceVersion++,this.resume())}}async initialize(e=!1){if(this.settings.mode!=="light"&&!navigator.gpu)throw new Error("WEBGPU_UNAVAILABLE");if(this.video.readyState<2||!this.video.videoWidth)throw new Error("VIDEO_NOT_READY");let _=document.createElement("canvas");_.width=_.height=1;let n=_.getContext("2d",{willReadFrequently:!0});n.drawImage(this.video,0,0,1,1),n.getImageData(0,0,1,1),this.width=this.video.videoWidth,this.height=this.video.videoHeight;let o=this.settings.mode==="light",x=o&&e?null:await navigator.gpu?.requestAdapter({powerPreference:"high-performance"}).catch(()=>null);if(this.disposed)return;if(o&&!x)return[this.canvas.width,this.canvas.height]=R(this.width,this.height,"light",8192),this.light=new G(this.canvas,d=>this.fail(d)),this.begin();if(!x)throw new Error("GPU_UNAVAILABLE");if(this.disposed)return;if(!o&&this.settings.precision==="f16"&&!x.features.has("shader-f16"))throw new Error("FP16_UNAVAILABLE");if(this.device=await x.requestDevice({requiredFeatures:!o&&this.settings.precision==="f16"?["shader-f16"]:[]}),this.disposed){this.device.destroy();return}this.device.lost.then(d=>{this.disposed||this.fail(new Error(`GPU_LOST: ${d.message}`))}),this.device.addEventListener("uncapturederror",d=>{this.disposed||this.fail(d.error)});let l=this.device;this.width=this.video.videoWidth,this.height=this.video.videoHeight;let[i,s]=R(this.width,this.height,this.settings.mode,l.limits.maxTextureDimension2D);if(this.canvas.width=i,this.canvas.height=s,this.context=this.canvas.getContext("webgpu"),!this.context)throw new Error("GPU_CONTEXT_UNAVAILABLE");let u=navigator.gpu.getPreferredCanvasFormat();this.context.configure({device:l,format:u,alphaMode:"opaque",colorSpace:"srgb"}),l.pushErrorScope("validation"),this.input=l.createTexture({label:"Anime Enhance: decoded frame",size:[this.width,this.height],format:o?"rgba8unorm":"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST|GPUTextureUsage.RENDER_ATTACHMENT}),this.sampler=l.createSampler({magFilter:"linear",minFilter:"linear"});let f=this.settings.mode==="cu",p=this.settings.mode==="art"||f;if(o)this.chain={getOutputTexture:()=>this.input,record:()=>{}};else if(p){if(this.chain=await(f?_0:x0)(l,this.input,this.settings.precision==="f16"),this.disposed)return}else this.chain=new $({device:L4(l,this.settings.precision==="f16"),inputTexture:this.input}),this.chain.add(H),this.settings.mode==="clean"?this.chain.add(Y):this.settings.mode!=="fast"&&this.chain.add(this.settings.mode==="soft"?W:this.settings.mode==="hq"?X:K),["clean","soft"].includes(this.settings.mode)||this.chain.add(this.settings.mode==="hq"?q:j);let c=l.createShaderModule({label:"Anime Enhance: compare and blend",code:p||o?(o?u0+Z:Z).replace("let processed = textureSampleLevel(enhanced, imageSampler, sampleUV, 0).rgb;",o?s0:f?r0:l0):Z});if(this.pipeline=await l.createRenderPipelineAsync({layout:"auto",vertex:{module:c,entryPoint:"vertexMain"},fragment:{module:c,entryPoint:"fragmentMain",targets:[{format:u}]},primitive:{topology:"triangle-list"}}),this.disposed)return;this.params=l.createBuffer({size:16,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.bindGroup=l.createBindGroup({layout:this.pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.input.createView()},{binding:2,resource:this.chain.getOutputTexture().createView()},{binding:3,resource:{buffer:this.params}}]}),this.record=p||o?this.chain.record:await b4(this.chain);let a=await l.popErrorScope();if(a)throw a;if(!this.disposed)return this.begin()}async begin(){this.active=!0,this.statsStart=performance.now();for(let e of["seeked","loadeddata"])this.video.addEventListener(e,this.seek);this.video.addEventListener("pause",this.refresh),this.video.addEventListener("play",this.resume),document.addEventListener("visibilitychange",this.visibility),await this.draw(),this.schedule()}update(e){this.settings=e,this.needsComposite=!0,this.refresh()}schedule(){!this.active||this.disposed||(this.video.requestVideoFrameCallback?this.callback=this.video.requestVideoFrameCallback(()=>{this.sourceVersion++,this.schedule(),!document.hidden&&this.draw().catch(e=>this.fail(e))}):this.callback=requestAnimationFrame(()=>{this.schedule(),!document.hidden&&!this.video.paused&&this.lastTime!==this.video.currentTime&&(this.lastTime=this.video.currentTime,this.sourceVersion++,this.draw().catch(e=>this.fail(e)))}))}async draw(){if(this.disposed||!this.active||this.video.readyState<2)return;if(this.busy){this.pendingFrame&&this.skipped++,this.pendingFrame=!0;return}if(this.width!==this.video.videoWidth||this.height!==this.video.videoHeight)return;let e=!this.firstFrame||this.renderedVersion!==this.sourceVersion;if(!e&&!this.needsComposite)return;this.busy=!0,this.pendingFrame=!1,this.needsComposite=!1,this.renderedVersion=this.sourceVersion;let _=performance.now();try{let{device:n,settings:o}=this;if(this.paramData.set([o.strength/100,o.compare?o.split/100:-1,o.compare&&o.comparison==="side"?1:0,this.canvas.width]),this.light)await this.light.render(this.video,this.paramData,e);else{n.queue.writeBuffer(this.params,0,this.paramData);let l=n.createCommandEncoder();if(e&&(n.queue.copyExternalImageToTexture({source:this.video},{texture:this.input},[this.width,this.height]),this.record(l)),this.disposed)return;let i=l.beginRenderPass({colorAttachments:[{view:this.context.getCurrentTexture().createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:"clear",storeOp:"store"}]});i.setPipeline(this.pipeline),i.setBindGroup(0,this.bindGroup),i.draw(3),i.end(),n.queue.submit([l.finish()]),await n.queue.onSubmittedWorkDone()}if(this.disposed)return;this.firstFrame?e&&(this.frames++,this.totalMs+=performance.now()-_):(this.firstFrame=!0,this.onFirstFrame(),this.statsStart=performance.now());let x=performance.now()-this.statsStart;x>=1e3&&this.frames&&(this.lastStats={fps:Math.round(this.frames*1e3/x),ms:Math.round(this.totalMs/this.frames),precision:this.light?"gl":this.settings.mode==="light"?"gpu":this.settings.precision,paused:this.video.paused,skipped:this.skipped,input:[this.width,this.height],output:[this.canvas.width,this.canvas.height]},this.onStats(this.lastStats),this.frames=this.skipped=this.totalMs=0,this.statsStart=performance.now())}finally{this.busy=!1,this.pendingFrame&&!this.disposed&&!document.hidden&&(this.pendingFrame=!1,queueMicrotask(()=>this.refresh()))}}fail(e){this.disposed||(this.dispose(),this.onError(e))}dispose(){if(this.disposed)return;this.disposed=!0,this.active=!1,this.callback!==void 0&&(this.video.cancelVideoFrameCallback?this.video.cancelVideoFrameCallback(this.callback):cancelAnimationFrame(this.callback));for(let n of["seeked","loadeddata"])this.video.removeEventListener(n,this.seek);this.video.removeEventListener("pause",this.refresh),this.video.removeEventListener("play",this.resume),document.removeEventListener("visibilitychange",this.visibility),this.canvas.hidden=!0,this.canvas.style.visibility="hidden",this.light?.dispose();let{device:e,context:_}=this;if(e){let n=()=>{_?.unconfigure(),e.destroy()};e.queue.onSubmittedWorkDone().then(n,n)}}};var w4=`
 :host{all:initial;position:absolute;top:12px;right:12px;z-index:2147483600;pointer-events:none;color-scheme:dark;--ink:#f6f5ff;--fade:#b2afc6;--lilac:#c4acff;--hair:#ffffff16;--base:#171620;font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);cursor:default;letter-spacing:normal;text-align:left;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}button,input,select{font:inherit;color:inherit;cursor:pointer;margin:0}button{background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .16s,transform .15s,color .16s,border-color .16s}button:active{transform:scale(.965)}[hidden]{display:none!important}:focus-visible{outline:2px solid #e8dbff;outline-offset:3px}svg{display:block;flex:none}
 .pill{pointer-events:auto;background:#181624e8;box-shadow:0 3px 14px #0003;border:1px solid #ffffff2a;border-radius:20px;padding:0 11px;height:32px;margin-left:auto;transition:opacity .32s,background .2s,transform .18s}.pill:hover{background:#363048}.pill svg{color:var(--lilac)}.badge{font-size:11px;font-weight:650}.pill[data-active=true]{color:#ded0ff;border-color:#c8b3ff66}.pill[aria-expanded=true]{display:none}:host([data-idle]) .pill:not(:focus):not(:hover){opacity:0;pointer-events:none}
@@ -7837,7 +7837,7 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
 :host([data-popup]) .modes button{padding-top:6px;padding-bottom:6px}
 :host([data-popup]) .advanced,:host([data-popup]) .open{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-`,L4=`<svg class="scene" viewBox="0 0 344 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+`,V4=`<svg class="scene" viewBox="0 0 344 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#393066"/><stop offset=".48" stop-color="#ae79b1"/><stop offset=".77" stop-color="#ffac91"/><stop offset="1" stop-color="#ffdb9a"/></linearGradient></defs>
 <path fill="url(#sky)" d="M0 0H344V100H0z"/>
 <g fill="#fae8ff"><circle cx="189" cy="12" r="1"/><circle cx="215" cy="21" r=".8"/><circle cx="152" cy="28" r=".6"/><path d="M168 19l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></g>
@@ -7850,12 +7850,12 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
 <g fill="#211c37"><path d="M255 86l16-7 14-1 9-5 9 1 24-12 17-3v41H0V71l138 11 56 7z"/><path d="M276 50h3l1 34h-4zm18 0h3v29h-4zM271 47q15 4 31-1l-2 5q-14 3-27 0zm2 9h27v2h-27zm12-5h3v6h-3z"/>
 <path d="M318 74V42h2v32zm-7-24h16v1h-16zm2-6h12v1h-12z"/></g>
 <path d="M312 45q-15 3-28-4m39 4q13 1 24-9M312 50q-14 2-26-2m39 2q11 0 21-7" fill="none" stroke="#282141" stroke-width=".8"/>
-<path stroke="#49345d" stroke-linecap="round" fill="none" d="M217 38q3-1 5 2 1-4 5-4m-21 7 3 1 2-2m18-13 3 1 2-2"/></svg>`;var C4={cu:"M3 9v6m4-10v14m5-12v10m5-7v4m4-3v2",check:"m5 12 4 4L19 6",auto:"M12 2a10 10 0 1 1-9 6m5 8 4-10 4 10m-7-3h6M4 1v6M1 4h6",logo:"M12 2 3 12l9 10 9-10zM7 12l5-5 5 5-5 5z",art:"M4 20 16 3l5 4L7 21l-4 1zM14 6l5 4M3 4v5m-2-2.5h5m12 10v5m-2-2.5h5",light:"M4 19Q1 8 20 3q2 18-14 16m-3 3L15 10",fast:"M4 4h16v16H4zM4 16l5-5 3 3 3-4 5 6M9 8h.1",anime:"m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",hq:"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 2v5m-2.5-2.5h5",clean:"M3 12h2m3-4v8m4-12v16m4-11v6m4-5v4",soft:"M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0",close:"M6 6l12 12M6 18 18 6",compare:"M12 3v18M9 5H4v14h5m6-14h5v14h-5",eye:"M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",arrow:"m6 9 6 6 6-6",open:"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"},L=(t,e=18)=>`<svg width="${e}" height="${e}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${C4[t]}"/></svg>`,D=class{constructor(e,_,n,o=!1){this.history=[],this.popup=o,this.host=document.createElement("anime-enhance-ui"),this.host.toggleAttribute("data-popup",o),this.root=this.host.attachShadow({mode:"open"}),this.root.innerHTML=`<style>${b4}
+<path stroke="#49345d" stroke-linecap="round" fill="none" d="M217 38q3-1 5 2 1-4 5-4m-21 7 3 1 2-2m18-13 3 1 2-2"/></svg>`;var U4={cu:"M3 9v6m4-10v14m5-12v10m5-7v4m4-3v2",check:"m5 12 4 4L19 6",auto:"M12 2a10 10 0 1 1-9 6m5 8 4-10 4 10m-7-3h6M4 1v6M1 4h6",logo:"M12 2 3 12l9 10 9-10zM7 12l5-5 5 5-5 5z",art:"M4 20 16 3l5 4L7 21l-4 1zM14 6l5 4M3 4v5m-2-2.5h5m12 10v5m-2-2.5h5",light:"M4 19Q1 8 20 3q2 18-14 16m-3 3L15 10",fast:"M4 4h16v16H4zM4 16l5-5 3 3 3-4 5 6M9 8h.1",anime:"m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",hq:"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 2v5m-2.5-2.5h5",clean:"M3 12h2m3-4v8m4-12v16m4-11v6m4-5v4",soft:"M2 9q5-7 10 0t10 0M2 15q5-7 10 0t10 0",close:"M6 6l12 12M6 18 18 6",compare:"M12 3v18M9 5H4v14h5m6-14h5v14h-5",eye:"M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0",arrow:"m6 9 6 6 6-6",open:"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"},L=(t,e=18)=>`<svg width="${e}" height="${e}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${U4[t]}"/></svg>`,D=class{constructor(e,_,n,o=!1){this.history=[],this.popup=o,this.host=document.createElement("anime-enhance-ui"),this.host.toggleAttribute("data-popup",o),this.root=this.host.attachShadow({mode:"open"}),this.root.innerHTML=`<style>${w4}
 .peek{touch-action:none;user-select:none}.peek[aria-pressed=true]{color:#cebcff;background:#413459}
   </style>
   <button class="pill" aria-expanded="false" aria-label="\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Anime Enhance" title="Anime Enhance">${L("logo")}<span class="badge">AE</span></button>
   <section class="panel" hidden aria-label="Anime Enhance">
-  <header class="hero">${L4}<div class="head"><div class="brand">Anime <span>Enhance</span></div><div class="message" role="status">\u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E</div></div><button class="switch" role="switch" aria-label="\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0432\u0438\u0434\u0435\u043E"></button><button class="close" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C">${L("close",16)}</button></header>
+  <header class="hero">${V4}<div class="head"><div class="brand">Anime <span>Enhance</span></div><div class="message" role="status">\u0412\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u043E</div></div><button class="switch" role="switch" aria-label="\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u0432\u0438\u0434\u0435\u043E"></button><button class="close" aria-label="\u0417\u0430\u043A\u0440\u044B\u0442\u044C">${L("close",16)}</button></header>
   <div class="body">
   <div class="diag" hidden><span></span><details><summary>\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u043E\u0441\u0442\u0438</summary><pre></pre></details></div>
   <div class="row"><span class="kicker">\u0427\u0442\u043E \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u044C?</span><span class="res"></span></div>
@@ -7873,4 +7873,4 @@ struct Params { strength: f32, split: f32, comparison: f32, width: f32 }
   <div class="inside"><div class="engine"></div><div class="row"><label title="\u0412\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u044F \u0441 \u043F\u043E\u043D\u0438\u0436\u0435\u043D\u043D\u043E\u0439 \u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C\u044E \u043D\u0430 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u044B\u0445 GPU"><input type="checkbox" id="fp16">\u0423\u0441\u043A\u043E\u0440\u0435\u043D\u0438\u0435 FP16</label><button class="reset">\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C</button></div>
   <div class="stats"></div><div class="chart" hidden><div class="row">\u0412\u0440\u0435\u043C\u044F \u043A\u0430\u0434\u0440\u0430, \u043C\u0441<span class="chart-scale"></span></div><svg viewBox="0 0 268 42"><path/></svg></div></div></details>
   <button class="open" hidden>${L("open",16)}\u041D\u0430\u0441\u0442\u0440\u043E\u0438\u0442\u044C \u0432 \u043F\u043B\u0435\u0435\u0440\u0435</button><div class="note" role="status"></div>
-  </div></section>`;let x=this.$=i=>this.root.querySelector(i);x(".more").onclick=()=>this.showModes(!this.extra),x(".pill").onclick=()=>this.open(),x(".close").onclick=()=>this.open(!1),x(".switch").onclick=()=>n({enabled:!this.settings.enabled});for(let i of this.root.querySelectorAll("[data-mode]"))i.onclick=()=>n({mode:i.dataset.mode});x("#mode").onchange=i=>n({mode:i.target.value}),x("#strength").oninput=i=>n({strength:+i.target.value}),x("#split").oninput=i=>n({split:+i.target.value}),x("#compare").onchange=i=>n({compare:i.target.checked}),x("#comparison").onchange=i=>n({comparison:i.target.value}),x("#fp16").onchange=i=>n({precision:i.target.checked?"f16":"f32"}),x(".reset").onclick=()=>n({...M,enabled:this.settings.enabled}),x(".open").hidden=!o;let l=x(".peek");this.preview=i=>{l.setAttribute("aria-pressed",String(i)),this.onPeek?.(i)},l.onpointerdown=i=>{l.setPointerCapture(i.pointerId),this.preview(!0)},l.onkeydown=i=>{[" ","Enter"].includes(i.key)&&this.preview(!0)},l.onlostpointercapture=l.onpointerup=l.onpointercancel=l.onblur=l.onkeyup=()=>this.preview(!1);for(let i of["click","dblclick","mousedown","mouseup","pointerdown","pointerup","touchstart","touchend","keydown","keyup","wheel"])this.root.addEventListener(i,s=>{s.stopPropagation(),i==="keydown"&&s.key==="Escape"&&!o&&(this.open(!1),x(".pill").focus())});this.outside=i=>{!o&&!x(".panel").hidden&&!i.composedPath().includes(this.host)&&this.open(!1)},this.wake=()=>{clearTimeout(this.idle),this.host.removeAttribute("data-idle"),!o&&x(".panel").hidden&&e.querySelector("video")?.paused===!1&&(this.idle=setTimeout(()=>this.host.setAttribute("data-idle",""),2200))},o||(e.addEventListener("pointermove",this.wake),e.addEventListener("play",this.wake,!0),e.addEventListener("pause",this.wake,!0),document.addEventListener("pointerdown",this.outside,!0)),this.parent=e,e.append(this.host),this.update(_),this.open(o)}showModes(e){this.extra=e;for(let n of this.root.querySelectorAll("[data-mode]"))n.hidden=!!g[n.dataset.mode].extra!==e;this.$(".kicker").textContent=e?"\u0414\u0440\u0443\u0433\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438":"\u0427\u0442\u043E \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u044C?",this.$(".more span").textContent=e?"\u041A \u043E\u0441\u043D\u043E\u0432\u043D\u044B\u043C \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430\u043C":"\u0414\u0440\u0443\u0433\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438",this.$(".more").classList.toggle("back",e);let _=g[this.settings.mode];!!_.extra!==e&&(this.$(".more span").textContent+=" \xB7 "+_.title)}open(e=!0){e&&(this.showModes(!!g[this.settings.mode].extra),this.$(".panel").scrollTop=0),this.$(".panel").hidden=!e,this.$(".pill").setAttribute("aria-expanded",String(e)),e?this.drawChart():this.preview(!1),this.wake()}layout(e,_){this.host.toggleAttribute("data-compact",e<535),this.host.style.setProperty("--bound",Math.max(145,_-24)+"px"),this.$(".panel").style.maxHeight=Math.max(70,e-26)+"px"}update(e){let _=this.$,n=this.settings?.mode!==e.mode;this.settings=e,n&&this.showModes(!!g[e.mode].extra),_(".switch").setAttribute("aria-checked",String(e.enabled));for(let o of this.root.querySelectorAll("[data-mode]"))o.setAttribute("aria-pressed",String(o.dataset.mode===e.mode));_("#mode").value=e.mode,n&&(this.actualMode=null),this.activeProfile(this.actualMode);for(let o of["strength","split"])_("#"+o).value=e[o],_("#"+o).style.setProperty("--fill",e[o]+"%");_("#strengthValue").textContent=e.strength+"%",_("#compare").checked=e.compare,_("#comparison").value=e.comparison,_("#fp16").checked=e.precision==="f16",_("#fp16").disabled=e.mode==="light",_("#fp16").parentElement.style.opacity=e.mode==="light"?".45":"1",this.resolution()}activeProfile(e){this.actualMode=e;let _=this.settings.mode==="auto"?e:this.settings.mode,n=g[_];this.$(".engine").textContent=n?.cost?n.engine+" \xB7 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 "+n.cost:"\u0410\u0432\u0442\u043E \xB7 \u0432\u044B\u0431\u043E\u0440 \u043F\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0443 \u043A\u0430\u0434\u0440\u0430 \u0438 \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u043C"}resolution(){let e=this.parent.querySelector("video"),_=e?.videoWidth||this.videoInfo?.width,n=e?.videoHeight||this.videoInfo?.height,o=S(_,n,!!navigator.gpu),x=this.settings.mode==="auto"&&o==="original",l=x?1:g[this.settings.mode].scale;this.$(".res").textContent=n?l===1?n+"p \xB7 \u0431\u0435\u0437 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u044F":n+"p \u2192 "+n*l+"p":l===2?"\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 2\xD7":"\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440",this.$("[data-mode=auto] small").textContent=o==="original"?"\u0414\u043B\u044F 4K \u043E\u0441\u0442\u0430\u0432\u0438\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E":o==="light"?"\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442 \u0432\u0434\u0432\u043E\u0435 \u0431\u0435\u0437 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438":"\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442 \u0441 \u0443\u0447\u0451\u0442\u043E\u043C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0438";for(let i of[".strength","#strength",".tools"])this.$(i).hidden=x;this.$(".comparison-controls").hidden=x||!this.settings.compare,this.$(".split").hidden=x||!this.settings.compare||this.settings.comparison==="side"}status(e,_,n=""){let o=this.$;this.host.dataset.state=e,o(".message").textContent=e==="error"?"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430":_,o(".pill").dataset.active=String(e==="active"),o(".badge").textContent=e==="active"?g[this.settings.mode].scale+"\xD7":e==="loading"?"\u2026":e==="error"?"!":"AE",o(".diag").hidden=e!=="error",o(".diag span").textContent=e==="error"?_:"",o(".diag pre").textContent=n,o(".peek").hidden=this.popup||e!=="active",e!=="active"&&(this.activeProfile(null),o(".stats").textContent=o(".brief").textContent="",this.history=[],o(".chart").hidden=!0),this.resolution()}stats({fps:e,ms:_,skipped:n,input:o,output:x,precision:l="f32",paused:i=!1}){let s=i?"\u041F\u0430\u0443\u0437\u0430":e+" \u043A\u0430\u0434\u0440/\u0441";this.$(".brief").textContent=s+" \xB7 "+_+" \u043C\u0441",this.$(".stats").textContent=o.join("\xD7")+" \u2192 "+x.join("\xD7")+" \xB7 "+{gpu:"WebGPU",gl:"WebGL 2",f16:"FP16",f32:"FP32"}[l]+(n>1?" \xB7 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E "+n:""),i||(this.history.push(_),this.history.length>60&&this.history.shift()),this.$(".panel").hidden||this.drawChart()}drawChart(){if(this.$(".chart").hidden=!this.history.length,!this.history.length)return;let e=Math.max(50,...this.history)*1.1,_=this.history.map((n,o)=>`${o?"L":"M"}${(o*268/59).toFixed(1)},${(40-Math.min(n/e,1)*38).toFixed(1)}`).join(" ");this.$(".chart path").setAttribute("d",_),this.$(".chart-scale").textContent=`0\u2013${Math.ceil(e)} \xB7 ${this.history.length}/60`}destroy(){clearTimeout(this.idle),this.parent.removeEventListener("pointermove",this.wake);for(let e of["play","pause"])this.parent.removeEventListener(e,this.wake,!0);this.host.ownerDocument.removeEventListener("pointerdown",this.outside,!0),this.host.remove()}};var E="animeEnhanceSettings",C=globalThis.browser??globalThis.chrome,w4=C?.storage?.local,q=location.hostname==="localhost"&&document.documentElement.hasAttribute("data-ae-demo"),k4=q||Q({hostname:location.hostname,topFrame:window.top===window,ancestors:Array.from(location.ancestorOrigins||[]),referrer:document.referrer});function A4(t){let e=t?.message||String(t);return t?.name==="SecurityError"||/cross.origin|taint|origin.clean/i.test(e)?"\u041F\u043B\u0435\u0435\u0440 \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E":/WEBGL/.test(e)?"WebGL 2 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \u0440\u0435\u0436\u0438\u043C WebGPU":/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(e)?"WebGPU \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \xAB\u0421\u043D\u0438\u0437\u0438\u0442\u044C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443\xBB":/VIDEO_NOT_READY/.test(e)?"\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043A\u0430\u0434\u0440\u0430":/RESOLUTION_LIMIT/.test(e)?"\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B":/GPU_LOST/.test(e)?"\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u043E\u0439 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438 \u0438 \u0432\u043A\u043B\u044E\u0447\u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443":/FP16_UNAVAILABLE/.test(e)?"\u0412\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 FP16. \u0421\u043D\u0438\u043C\u0438 \u0433\u0430\u043B\u043E\u0447\u043A\u0443 \u0432 \xAB\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\xBB":"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430. \u0418\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"}var Z=class{constructor(e,_,n){this.video=e,this.parent=e.parentElement,this.settings=_,this.save=n,this.generation=0,this.changedPosition=getComputedStyle(this.parent).position==="static",this.changedPosition&&(this.oldPosition=this.parent.style.position,this.parent.style.position="relative"),this.ui=new D(this.parent,_,x=>this.save(x)),this.ui.onPeek=x=>{this.canvas&&this.renderer?.firstFrame&&(this.canvas.style.visibility=x?"hidden":"visible",this.comparisonLabels&&(this.comparisonLabels.style.visibility=x?"hidden":"visible"))},this.layout=()=>{let x=location.hostname==="animelib.org",l=x&&this.video.offsetWidth>=480,i=l?106:12,s=x?l?12:62:window!==window.top&&!document.fullscreenElement?Math.min(68,Math.floor(this.video.offsetHeight*.18)):12;if(this.ui.host.style.top=s+"px",this.ui.host.style.right=i+"px",this.ui.layout(this.video.offsetHeight-s+12,this.video.offsetWidth-i+12),!this.canvas)return;let u=getComputedStyle(this.video),f=u.zIndex==="auto"?"0":u.zIndex;this.comparisonLabels.style.zIndex=f,Object.assign(this.canvas.style,{zIndex:f,left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`,objectFit:u.objectFit,objectPosition:u.objectPosition,borderRadius:u.borderRadius}),this.comparisonLabels&&Object.assign(this.comparisonLabels.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`})};let o=this.layout;this.layout=()=>{o(),this.updateComparison()},this.restart=()=>{this.layout(),this.ui.resolution(),this.settings.enabled&&this.scheduleStart()},this.clear=()=>{this.retry=!1,this.forceGL=!1,this.autoMode=null,this.stop(),this.settings.enabled&&this.ui.status("loading","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0432\u0438\u0434\u0435\u043E\u2026")};for(let x of["loadedmetadata","loadeddata","resize"])e.addEventListener(x,this.restart);e.addEventListener("emptied",this.clear),this.resize=new ResizeObserver(this.layout),this.resize.observe(e),this.resize.observe(this.parent),this.visibility=()=>this.layout(),document.addEventListener("fullscreenchange",this.visibility),this.apply(_)}apply(e){(e.mode!==this.settings.mode||e.precision!==this.settings.precision||!e.enabled)&&(this.autoMode=null,this.retry=!1,this.forceGL=!1);let _=!this.renderer||this.renderer.settings.mode!==(e.mode==="auto"?this.autoMode||S(this.video.videoWidth,this.video.videoHeight,!!navigator.gpu):e.mode)||e.precision!==this.settings.precision,n=this.settings.mode!==e.mode;if(this.settings=e,this.ui.update(e),this.updateComparison(),!e.enabled){this.stop(),this.ui.status("off","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430");return}_?this.scheduleStart():(this.renderer.update(this.actual()),n&&this.renderer.firstFrame&&(this.ui.activeProfile(this.actual().mode),this.ui.status("active",e.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[this.actual().mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430")))}actual(){return this.settings.mode!=="auto"?this.settings:{...this.settings,mode:this.autoMode||S(this.video.videoWidth,this.video.videoHeight,!!navigator.gpu)}}scheduleStart(e=120){clearTimeout(this.timer),this.timer=setTimeout(()=>this.start(),e)}async start(){if(!this.settings.enabled||!this.video.isConnected)return;this.renderer&&(this.renderer.width!==this.video.videoWidth||this.renderer.height!==this.video.videoHeight)&&(this.autoMode=null);let e=this.actual();if(e.mode==="original"){this.stop(),this.ui.status("original","\u0410\u0432\u0442\u043E \xB7 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E 4K");return}if(this.renderer?.active&&this.renderer.width===this.video.videoWidth&&this.renderer.height===this.video.videoHeight&&this.renderer.settings.mode===e.mode&&this.renderer.settings.precision===this.settings.precision)return;if(this.stop(),this.video.readyState<2||!this.video.videoWidth){this.ui.status("loading","\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0436\u0438\u0434\u0430\u044E \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0430\u0434\u0440");return}let _=++this.generation;this.canvas=document.createElement("canvas"),this.canvas.setAttribute("aria-hidden","true"),this.canvas.dataset.animeEnhance="",this.canvas.hidden=!0,Object.assign(this.canvas.style,{position:"absolute",zIndex:"0",pointerEvents:"none",background:"#000",visibility:"hidden"}),this.video.after(this.canvas),this.comparisonLabels=document.createElement("div"),this.comparisonLabels.setAttribute("aria-hidden","true"),Object.assign(this.comparisonLabels.style,{position:"absolute",pointerEvents:"none",zIndex:"1",display:"none"});for(let o of["\u0414\u043E","\u041F\u043E\u0441\u043B\u0435"]){let x=document.createElement("span");x.textContent=o,Object.assign(x.style,{position:"absolute",top:"12px",padding:"4px 8px",borderRadius:"5px",background:"#171620dd",color:"#eaf7f4",font:"11px system-ui"}),this.comparisonLabels.append(x)}this.canvas.after(this.comparisonLabels),this.layout(),this.ui.status("loading","\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0448\u0435\u0439\u0434\u0435\u0440\u043E\u0432\u2026");let n=()=>_===this.generation&&this.settings.enabled;this.renderer=new P(this.video,this.canvas,e,{onFirstFrame:()=>{n()&&(this.canvas.hidden=!1,this.canvas.style.visibility="visible",this.updateComparison(),this.ui.status("active",this.settings.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[e.mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"),this.overload=0,this.ui.activeProfile(e.mode))},onStats:o=>{n()&&(this.ui.stats(o),!(this.settings.mode!=="auto"||o.paused||e.mode==="light")&&(this.overload=o.skipped>1?this.overload+1:0,this.overload>=2&&(this.autoMode="light",this.scheduleStart())))},onError:o=>{n()&&this.showError(o)}});try{await this.renderer.initialize(this.forceGL)}catch(o){n()&&this.showError(o)}}showError(e){let _=e?.message||"";if(!this.retry&&/external Instance reference|GPU_LOST|Invalid Texture/i.test(_)){this.retry=!0,this.stop(),this.ui.status("loading","\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u044E \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443\u2026"),this.scheduleStart(450);return}if(this.actual().mode==="light"&&!this.forceGL&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(_)&&e?.name!=="SecurityError"){this.forceGL=!0,this.stop(),this.scheduleStart();return}if(this.settings.mode==="auto"&&this.actual().mode!=="light"&&e?.name!=="SecurityError"&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(e?.message)){this.autoMode="light",this.stop(),this.scheduleStart();return}this.stop(),this.ui.status("error",A4(e),`${e?.name||"Error"}: ${e?.message||String(e)}`),console.info("[Anime Enhance]",e)}updateComparison(){if(!this.comparisonLabels)return;let e=this.comparisonLabels.style;if(this.video.videoWidth&&this.video.offsetWidth&&getComputedStyle(this.video).objectFit==="contain"){let o=Math.min(this.video.offsetWidth/this.video.videoWidth,this.video.offsetHeight/this.video.videoHeight),x=o*this.video.videoWidth,l=o*this.video.videoHeight;Object.assign(e,{left:this.video.offsetLeft+(this.video.offsetWidth-x)/2+"px",top:this.video.offsetTop+(this.video.offsetHeight-l)/2+"px",width:x+"px",height:l+"px"})}this.comparisonLabels.style.display=this.settings.compare&&this.renderer?.firstFrame?"block":"none";let[_,n]=this.comparisonLabels.children;_.style.left="12px",_.style.top=n.style.top=this.settings.comparison==="side"?"calc(25% + 10px)":"12px",n.style.left=`calc(${this.settings.comparison==="side"?50:this.settings.split}% + 12px)`,_.hidden=this.settings.comparison!=="side"&&this.settings.split<10,n.hidden=this.settings.comparison!=="side"&&this.settings.split>90}stop(){clearTimeout(this.timer),this.generation++,this.renderer?.dispose(),this.renderer=null,this.canvas?.remove(),this.canvas=null,this.comparisonLabels?.remove(),this.comparisonLabels=null}destroy(){this.stop();for(let e of["loadedmetadata","loadeddata","resize"])this.video.removeEventListener(e,this.restart);this.video.removeEventListener("emptied",this.clear),document.removeEventListener("fullscreenchange",this.visibility),this.resize.disconnect(),this.ui.destroy(),this.changedPosition&&this.parent.style.position==="relative"&&(this.parent.style.position=this.oldPosition)}};if(k4){let t={...M},e,_,n,o=u=>{t=J(u),e?.apply(t)},x=u=>{o({...t,...u}),clearTimeout(n),n=setTimeout(()=>{w4?.set({[E]:t}).catch(()=>{})},150)},l=()=>{let u=[...document.querySelectorAll("video")].filter(f=>{let p=f.getBoundingClientRect();return p.width>=160&&p.height>=90&&getComputedStyle(f).visibility!=="hidden"&&!f.closest(".creative-player, .vast-player, .preload-html")});return u.find(f=>f.classList.contains("zk_ar"))||u.sort((f,p)=>p.getBoundingClientRect().width*p.getBoundingClientRect().height-f.getBoundingClientRect().width*f.getBoundingClientRect().height)[0]},i=()=>{_=null;let u=/\/anime\/[^/]+\/watch\/?$/.test(location.pathname),f=q||location.hostname!=="animelib.org"||u?l():void 0;e?.video===f&&f?.isConnected&&e.parent===f.parentElement&&e.ui.host.isConnected||(e?.destroy(),e=f?new Z(f,t,x):null)},s=()=>{_||(_=setTimeout(i,250))};w4?.get(E).then(u=>{o(u[E]),s()}).catch(()=>{}),C?.storage?.onChanged&&C.storage.onChanged.addListener((u,f)=>{f==="local"&&u[E]&&o(u[E].newValue)}),C?.runtime?.onMessage&&C.runtime.onMessage.addListener((u,f,p)=>{if(u?.type==="ANIME_ENHANCE_INFO"&&e){p({width:e.video.videoWidth,height:e.video.videoHeight});return}if(u?.type==="ANIME_ENHANCE_OPEN"){if(!e)return!1;e?.ui.open(),p({found:!!e,state:e?.ui.host.dataset.state})}}),new MutationObserver(s).observe(document,{childList:!0,subtree:!0}),window.addEventListener("resize",s),window.addEventListener("pagehide",()=>{clearTimeout(_),_=null,e?.destroy(),e=null}),window.addEventListener("pageshow",s),q&&document.addEventListener("anime-enhance-demo-settings",u=>x(u.detail)),s()}})();
+  </div></section>`;let x=this.$=i=>this.root.querySelector(i);x(".more").onclick=()=>this.showModes(!this.extra),x(".pill").onclick=()=>this.open(),x(".close").onclick=()=>this.open(!1),x(".switch").onclick=()=>n({enabled:!this.settings.enabled});for(let i of this.root.querySelectorAll("[data-mode]"))i.onclick=()=>n({mode:i.dataset.mode});x("#mode").onchange=i=>n({mode:i.target.value}),x("#strength").oninput=i=>n({strength:+i.target.value}),x("#split").oninput=i=>n({split:+i.target.value}),x("#compare").onchange=i=>n({compare:i.target.checked}),x("#comparison").onchange=i=>n({comparison:i.target.value}),x("#fp16").onchange=i=>n({precision:i.target.checked?"f16":"f32"}),x(".reset").onclick=()=>n({...M,enabled:this.settings.enabled}),x(".open").hidden=!o;let l=x(".peek");this.preview=i=>{l.setAttribute("aria-pressed",String(i)),this.onPeek?.(i)},l.onpointerdown=i=>{l.setPointerCapture(i.pointerId),this.preview(!0)},l.onkeydown=i=>{[" ","Enter"].includes(i.key)&&this.preview(!0)},l.onlostpointercapture=l.onpointerup=l.onpointercancel=l.onblur=l.onkeyup=()=>this.preview(!1);for(let i of["click","dblclick","mousedown","mouseup","pointerdown","pointerup","touchstart","touchend","keydown","keyup","wheel"])this.root.addEventListener(i,s=>{s.stopPropagation(),i==="keydown"&&s.key==="Escape"&&!o&&(this.open(!1),x(".pill").focus())});this.outside=i=>{!o&&!x(".panel").hidden&&!i.composedPath().includes(this.host)&&this.open(!1)},this.wake=()=>{clearTimeout(this.idle),this.host.removeAttribute("data-idle"),!o&&x(".panel").hidden&&e.querySelector("video")?.paused===!1&&(this.idle=setTimeout(()=>this.host.setAttribute("data-idle",""),2200))},o||(e.addEventListener("pointermove",this.wake),e.addEventListener("play",this.wake,!0),e.addEventListener("pause",this.wake,!0),document.addEventListener("pointerdown",this.outside,!0)),this.parent=e,e.append(this.host),this.update(_),this.open(o)}showModes(e){this.extra=e;for(let n of this.root.querySelectorAll("[data-mode]"))n.hidden=!!g[n.dataset.mode].extra!==e;this.$(".kicker").textContent=e?"\u0414\u0440\u0443\u0433\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438":"\u0427\u0442\u043E \u0443\u043B\u0443\u0447\u0448\u0438\u0442\u044C?",this.$(".more span").textContent=e?"\u041A \u043E\u0441\u043D\u043E\u0432\u043D\u044B\u043C \u0432\u0430\u0440\u0438\u0430\u043D\u0442\u0430\u043C":"\u0414\u0440\u0443\u0433\u0438\u0435 \u0437\u0430\u0434\u0430\u0447\u0438",this.$(".more").classList.toggle("back",e);let _=g[this.settings.mode];!!_.extra!==e&&(this.$(".more span").textContent+=" \xB7 "+_.title)}open(e=!0){e&&(this.showModes(!!g[this.settings.mode].extra),this.$(".panel").scrollTop=0),this.$(".panel").hidden=!e,this.$(".pill").setAttribute("aria-expanded",String(e)),e?this.drawChart():this.preview(!1),this.wake()}layout(e,_){this.host.toggleAttribute("data-compact",e<535),this.host.style.setProperty("--bound",Math.max(145,_-24)+"px"),this.$(".panel").style.maxHeight=Math.max(70,e-26)+"px"}update(e){let _=this.$,n=this.settings?.mode!==e.mode;this.settings=e,n&&this.showModes(!!g[e.mode].extra),_(".switch").setAttribute("aria-checked",String(e.enabled));for(let o of this.root.querySelectorAll("[data-mode]"))o.setAttribute("aria-pressed",String(o.dataset.mode===e.mode));_("#mode").value=e.mode,n&&(this.actualMode=null),this.activeProfile(this.actualMode);for(let o of["strength","split"])_("#"+o).value=e[o],_("#"+o).style.setProperty("--fill",e[o]+"%");_("#strengthValue").textContent=e.strength+"%",_("#compare").checked=e.compare,_("#comparison").value=e.comparison,_("#fp16").checked=e.precision==="f16",_("#fp16").disabled=e.mode==="light",_("#fp16").parentElement.style.opacity=e.mode==="light"?".45":"1",this.resolution()}activeProfile(e){this.actualMode=e;let _=this.settings.mode==="auto"?e:this.settings.mode,n=g[_];this.$(".engine").textContent=n?.cost?n.engine+" \xB7 \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0430 "+n.cost:"\u0410\u0432\u0442\u043E \xB7 \u0432\u044B\u0431\u043E\u0440 \u043F\u043E \u0440\u0430\u0437\u043C\u0435\u0440\u0443 \u043A\u0430\u0434\u0440\u0430 \u0438 \u043F\u0440\u043E\u043F\u0443\u0441\u043A\u0430\u043C"}resolution(){let e=this.parent.querySelector("video"),_=e?.videoWidth||this.videoInfo?.width,n=e?.videoHeight||this.videoInfo?.height,o=S(_,n,!!navigator.gpu),x=this.settings.mode==="auto"&&o==="original",l=x?1:g[this.settings.mode].scale;this.$(".res").textContent=n?l===1?n+"p \xB7 \u0431\u0435\u0437 \u0443\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u044F":n+"p \u2192 "+n*l+"p":l===2?"\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435 2\xD7":"\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0440\u0430\u0437\u043C\u0435\u0440",this.$("[data-mode=auto] small").textContent=o==="original"?"\u0414\u043B\u044F 4K \u043E\u0441\u0442\u0430\u0432\u0438\u0442 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E":o==="light"?"\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442 \u0432\u0434\u0432\u043E\u0435 \u0431\u0435\u0437 \u043D\u0435\u0439\u0440\u043E\u0441\u0435\u0442\u0438":"\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442 \u0441 \u0443\u0447\u0451\u0442\u043E\u043C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0438";for(let i of[".strength","#strength",".tools"])this.$(i).hidden=x;this.$(".comparison-controls").hidden=x||!this.settings.compare,this.$(".split").hidden=x||!this.settings.compare||this.settings.comparison==="side"}status(e,_,n=""){let o=this.$;this.host.dataset.state=e,o(".message").textContent=e==="error"?"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430":_,o(".pill").dataset.active=String(e==="active"),o(".badge").textContent=e==="active"?g[this.settings.mode].scale+"\xD7":e==="loading"?"\u2026":e==="error"?"!":"AE",o(".diag").hidden=e!=="error",o(".diag span").textContent=e==="error"?_:"",o(".diag pre").textContent=n,o(".peek").hidden=this.popup||e!=="active",e!=="active"&&(this.activeProfile(null),o(".stats").textContent=o(".brief").textContent="",this.history=[],o(".chart").hidden=!0),this.resolution()}stats({fps:e,ms:_,skipped:n,input:o,output:x,precision:l="f32",paused:i=!1}){let s=i?"\u041F\u0430\u0443\u0437\u0430":e+" \u043A\u0430\u0434\u0440/\u0441";this.$(".brief").textContent=s+" \xB7 "+_+" \u043C\u0441",this.$(".stats").textContent=o.join("\xD7")+" \u2192 "+x.join("\xD7")+" \xB7 "+{gpu:"WebGPU",gl:"WebGL 2",f16:"FP16",f32:"FP32"}[l]+(n>1?" \xB7 \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E "+n:""),i||(this.history.push(_),this.history.length>60&&this.history.shift()),this.$(".panel").hidden||this.drawChart()}drawChart(){if(this.$(".chart").hidden=!this.history.length,!this.history.length)return;let e=Math.max(50,...this.history)*1.1,_=this.history.map((n,o)=>`${o?"L":"M"}${(o*268/59).toFixed(1)},${(40-Math.min(n/e,1)*38).toFixed(1)}`).join(" ");this.$(".chart path").setAttribute("d",_),this.$(".chart-scale").textContent=`0\u2013${Math.ceil(e)} \xB7 ${this.history.length}/60`}destroy(){clearTimeout(this.idle),this.parent.removeEventListener("pointermove",this.wake);for(let e of["play","pause"])this.parent.removeEventListener(e,this.wake,!0);this.host.ownerDocument.removeEventListener("pointerdown",this.outside,!0),this.host.remove()}};var E="animeEnhanceSettings",k=globalThis.browser??globalThis.chrome,O4=k?.storage?.local,z=location.hostname==="localhost"&&document.documentElement?.hasAttribute("data-ae-demo"),G4=z||t0({hostname:location.hostname,topFrame:window.top===window,ancestors:Array.from(location.ancestorOrigins||[]),referrer:document.referrer});function I4(t){let e=t?.message||String(t);return t?.name==="SecurityError"||/cross.origin|taint|origin.clean/i.test(e)?location.hostname.endsWith("kodikplayer.com")?"\u041D\u0435\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u043A\u0430\u0434\u0440\u0430\u043C Kodik. \u041E\u0431\u043D\u043E\u0432\u0438 \u0432\u043A\u043B\u0430\u0434\u043A\u0443 \u0438 \u0437\u0430\u043F\u0443\u0441\u0442\u0438 \u0441\u0435\u0440\u0438\u044E \u0437\u0430\u043D\u043E\u0432\u043E. \u0415\u0441\u043B\u0438 \u043E\u0448\u0438\u0431\u043A\u0430 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0441\u044F, \u0432\u044B\u0431\u0435\u0440\u0438 \u0434\u0440\u0443\u0433\u0443\u044E \u043E\u0437\u0432\u0443\u0447\u043A\u0443.":"\u041F\u043B\u0435\u0435\u0440 \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0430\u0435\u0442 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043A\u0430\u0434\u0440\u043E\u0432 \u044D\u0442\u043E\u0433\u043E \u0432\u0438\u0434\u0435\u043E":/WEBGL/.test(e)?"WebGL 2 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \u0440\u0435\u0436\u0438\u043C WebGPU":/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(e)?"WebGPU \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u0412\u044B\u0431\u0435\u0440\u0438 \xAB\u0421\u043D\u0438\u0437\u0438\u0442\u044C \u043D\u0430\u0433\u0440\u0443\u0437\u043A\u0443\xBB":/VIDEO_NOT_READY/.test(e)?"\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0441\u044F \u043F\u043E\u0441\u043B\u0435 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u043A\u0430\u0434\u0440\u0430":/RESOLUTION_LIMIT/.test(e)?"\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0432\u044B\u0448\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u0435\u043B \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u044B":/GPU_LOST/.test(e)?"\u0421\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0432\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u043E\u0439 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043E. \u0412\u044B\u043A\u043B\u044E\u0447\u0438 \u0438 \u0432\u043A\u043B\u044E\u0447\u0438 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443":/FP16_UNAVAILABLE/.test(e)?"\u0412\u0438\u0434\u0435\u043E\u043A\u0430\u0440\u0442\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 FP16. \u0421\u043D\u0438\u043C\u0438 \u0433\u0430\u043B\u043E\u0447\u043A\u0443 \u0432 \xAB\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E\xBB":"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430. \u0418\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0430\u0435\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C"}var J=class{constructor(e,_,n){this.video=e,this.parent=e.parentElement,this.settings=_,this.save=n,this.generation=0,this.changedPosition=getComputedStyle(this.parent).position==="static",this.changedPosition&&(this.oldPosition=this.parent.style.position,this.parent.style.position="relative"),this.ui=new D(this.parent,_,x=>this.save(x)),this.ui.onPeek=x=>{this.canvas&&this.renderer?.firstFrame&&(this.canvas.style.visibility=x?"hidden":"visible",this.comparisonLabels&&(this.comparisonLabels.style.visibility=x?"hidden":"visible"))},this.layout=()=>{let x=location.hostname==="animelib.org",l=x&&this.video.offsetWidth>=480,i=l?106:12,s=x?l?12:62:window!==window.top&&!document.fullscreenElement?Math.min(68,Math.floor(this.video.offsetHeight*.18)):12;if(this.ui.host.style.top=s+"px",this.ui.host.style.right=i+"px",this.ui.layout(this.video.offsetHeight-s+12,this.video.offsetWidth-i+12),!this.canvas)return;let u=getComputedStyle(this.video),f=u.zIndex==="auto"?"0":u.zIndex;this.comparisonLabels.style.zIndex=f,Object.assign(this.canvas.style,{zIndex:f,left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`,objectFit:u.objectFit,objectPosition:u.objectPosition,borderRadius:u.borderRadius}),this.comparisonLabels&&Object.assign(this.comparisonLabels.style,{left:`${this.video.offsetLeft}px`,top:`${this.video.offsetTop}px`,width:`${this.video.offsetWidth}px`,height:`${this.video.offsetHeight}px`})};let o=this.layout;this.layout=()=>{o(),this.updateComparison()},this.restart=()=>{this.layout(),this.ui.resolution(),this.settings.enabled&&this.scheduleStart()},this.clear=()=>{this.retry=!1,this.forceGL=!1,this.autoMode=null,this.stop(),this.settings.enabled&&this.ui.status("loading","\u0417\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0432\u0438\u0434\u0435\u043E\u2026")};for(let x of["loadedmetadata","loadeddata","resize"])e.addEventListener(x,this.restart);e.addEventListener("emptied",this.clear),this.resize=new ResizeObserver(this.layout),this.resize.observe(e),this.resize.observe(this.parent),this.visibility=()=>this.layout(),document.addEventListener("fullscreenchange",this.visibility),this.apply(_)}apply(e){(e.mode!==this.settings.mode||e.precision!==this.settings.precision||!e.enabled)&&(this.autoMode=null,this.retry=!1,this.forceGL=!1);let _=!this.renderer||this.renderer.settings.mode!==(e.mode==="auto"?this.autoMode||S(this.video.videoWidth,this.video.videoHeight,!!navigator.gpu):e.mode)||e.precision!==this.settings.precision,n=this.settings.mode!==e.mode;if(this.settings=e,this.ui.update(e),this.updateComparison(),!e.enabled){this.stop(),this.ui.status("off","\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u0430");return}_?this.scheduleStart():(this.renderer.update(this.actual()),n&&this.renderer.firstFrame&&(this.ui.activeProfile(this.actual().mode),this.ui.status("active",e.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[this.actual().mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430")))}actual(){return this.settings.mode!=="auto"?this.settings:{...this.settings,mode:this.autoMode||S(this.video.videoWidth,this.video.videoHeight,!!navigator.gpu)}}scheduleStart(e=120){clearTimeout(this.timer),this.timer=setTimeout(()=>this.start(),e)}async start(){if(!this.settings.enabled||!this.video.isConnected)return;this.renderer&&(this.renderer.width!==this.video.videoWidth||this.renderer.height!==this.video.videoHeight)&&(this.autoMode=null);let e=this.actual();if(e.mode==="original"){this.stop(),this.ui.status("original","\u0410\u0432\u0442\u043E \xB7 \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u0435 \u0432\u0438\u0434\u0435\u043E 4K");return}if(this.renderer?.active&&this.renderer.width===this.video.videoWidth&&this.renderer.height===this.video.videoHeight&&this.renderer.settings.mode===e.mode&&this.renderer.settings.precision===this.settings.precision)return;if(this.stop(),this.video.readyState<2||!this.video.videoWidth){this.ui.status("loading","\u0417\u0430\u043F\u0443\u0441\u0442\u0438 \u0432\u0438\u0434\u0435\u043E \u2014 \u043E\u0436\u0438\u0434\u0430\u044E \u043F\u0435\u0440\u0432\u044B\u0439 \u043A\u0430\u0434\u0440");return}let _=++this.generation;this.canvas=document.createElement("canvas"),this.canvas.setAttribute("aria-hidden","true"),this.canvas.dataset.animeEnhance="",this.canvas.hidden=!0,Object.assign(this.canvas.style,{position:"absolute",zIndex:"0",pointerEvents:"none",background:"#000",visibility:"hidden"}),this.video.after(this.canvas),this.comparisonLabels=document.createElement("div"),this.comparisonLabels.setAttribute("aria-hidden","true"),Object.assign(this.comparisonLabels.style,{position:"absolute",pointerEvents:"none",zIndex:"1",display:"none"});for(let o of["\u0414\u043E","\u041F\u043E\u0441\u043B\u0435"]){let x=document.createElement("span");x.textContent=o,Object.assign(x.style,{position:"absolute",top:"12px",padding:"4px 8px",borderRadius:"5px",background:"#171620dd",color:"#eaf7f4",font:"11px system-ui"}),this.comparisonLabels.append(x)}this.canvas.after(this.comparisonLabels),this.layout(),this.ui.status("loading","\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0448\u0435\u0439\u0434\u0435\u0440\u043E\u0432\u2026");let n=()=>_===this.generation&&this.settings.enabled;this.renderer=new P(this.video,this.canvas,e,{onFirstFrame:()=>{n()&&(this.canvas.hidden=!1,this.canvas.style.visibility="visible",this.updateComparison(),this.ui.status("active",this.settings.mode==="auto"?"\u0410\u0432\u0442\u043E \xB7 "+g[e.mode].title:"\u041E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0430"),this.overload=0,this.ui.activeProfile(e.mode))},onStats:o=>{n()&&(this.ui.stats(o),!(this.settings.mode!=="auto"||o.paused||e.mode==="light")&&(this.overload=o.skipped>1?this.overload+1:0,this.overload>=2&&(this.autoMode="light",this.scheduleStart())))},onError:o=>{n()&&this.showError(o)}});try{await this.renderer.initialize(this.forceGL)}catch(o){n()&&this.showError(o)}}showError(e){let _=e?.message||"";if(!this.retry&&/external Instance reference|GPU_LOST|Invalid Texture/i.test(_)){this.retry=!0,this.stop(),this.ui.status("loading","\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u044E \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443\u2026"),this.scheduleStart(450);return}if(this.actual().mode==="light"&&!this.forceGL&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(_)&&e?.name!=="SecurityError"){this.forceGL=!0,this.stop(),this.scheduleStart();return}if(this.settings.mode==="auto"&&this.actual().mode!=="light"&&e?.name!=="SecurityError"&&!/VIDEO_NOT_READY|RESOLUTION_LIMIT/.test(e?.message)){this.autoMode="light",this.stop(),this.scheduleStart();return}this.stop(),this.ui.status("error",I4(e),`${e?.name||"Error"}: ${e?.message||String(e)}`),console.info("[Anime Enhance]",e)}updateComparison(){if(!this.comparisonLabels)return;let e=this.comparisonLabels.style;if(this.video.videoWidth&&this.video.offsetWidth&&getComputedStyle(this.video).objectFit==="contain"){let o=Math.min(this.video.offsetWidth/this.video.videoWidth,this.video.offsetHeight/this.video.videoHeight),x=o*this.video.videoWidth,l=o*this.video.videoHeight;Object.assign(e,{left:this.video.offsetLeft+(this.video.offsetWidth-x)/2+"px",top:this.video.offsetTop+(this.video.offsetHeight-l)/2+"px",width:x+"px",height:l+"px"})}this.comparisonLabels.style.display=this.settings.compare&&this.renderer?.firstFrame?"block":"none";let[_,n]=this.comparisonLabels.children;_.style.left="12px",_.style.top=n.style.top=this.settings.comparison==="side"?"calc(25% + 10px)":"12px",n.style.left=`calc(${this.settings.comparison==="side"?50:this.settings.split}% + 12px)`,_.hidden=this.settings.comparison!=="side"&&this.settings.split<10,n.hidden=this.settings.comparison!=="side"&&this.settings.split>90}stop(){clearTimeout(this.timer),this.generation++,this.renderer?.dispose(),this.renderer=null,this.canvas?.remove(),this.canvas=null,this.comparisonLabels?.remove(),this.comparisonLabels=null}destroy(){this.stop();for(let e of["loadedmetadata","loadeddata","resize"])this.video.removeEventListener(e,this.restart);this.video.removeEventListener("emptied",this.clear),document.removeEventListener("fullscreenchange",this.visibility),this.resize.disconnect(),this.ui.destroy(),this.changedPosition&&this.parent.style.position==="relative"&&(this.parent.style.position=this.oldPosition)}};if(G4){!z&&location.hostname!=="animelib.org"&&Q(document);let t={...M},e,_,n,o=u=>{t=e0(u),e?.apply(t)},x=u=>{o({...t,...u}),clearTimeout(n),n=setTimeout(()=>{O4?.set({[E]:t}).catch(()=>{})},150)},l=()=>{let u=[...document.querySelectorAll("video")].filter(f=>{let p=f.getBoundingClientRect();return p.width>=160&&p.height>=90&&getComputedStyle(f).visibility!=="hidden"&&!f.closest(".creative-player, .vast-player, .preload-html")});return u.find(f=>f.classList.contains("zk_ar"))||u.sort((f,p)=>p.getBoundingClientRect().width*p.getBoundingClientRect().height-f.getBoundingClientRect().width*f.getBoundingClientRect().height)[0]},i=()=>{_=null;let u=/\/anime\/[^/]+\/watch\/?$/.test(location.pathname),f=z||location.hostname!=="animelib.org"||u?l():void 0;e?.video===f&&f?.isConnected&&e.parent===f.parentElement&&e.ui.host.isConnected||(e?.destroy(),e=f?new J(f,t,x):null)},s=()=>{_||(_=setTimeout(i,250))};O4?.get(E).then(u=>{o(u[E]),s()}).catch(()=>{}),k?.storage?.onChanged&&k.storage.onChanged.addListener((u,f)=>{f==="local"&&u[E]&&o(u[E].newValue)}),k?.runtime?.onMessage&&k.runtime.onMessage.addListener((u,f,p)=>{if(u?.type==="ANIME_ENHANCE_INFO"&&e){p({width:e.video.videoWidth,height:e.video.videoHeight});return}if(u?.type==="ANIME_ENHANCE_OPEN"){if(!e)return!1;e?.ui.open(),p({found:!!e,state:e?.ui.host.dataset.state})}}),new MutationObserver(s).observe(document,{childList:!0,subtree:!0}),window.addEventListener("resize",s),window.addEventListener("pagehide",()=>{clearTimeout(_),_=null,e?.destroy(),e=null}),window.addEventListener("pageshow",s),z&&document.addEventListener("anime-enhance-demo-settings",u=>x(u.detail)),s()}})();

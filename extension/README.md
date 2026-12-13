@@ -2,7 +2,7 @@
 
 Локальный апскейл в **Safari на macOS и Google Chrome** для [AnimeLib](https://animelib.org/). Работает в собственном плеере сайта и во встроенном Kodik. Обработка идёт на видеокарте, кадры остаются в браузере.
 
-[Скачать для Chrome · 1.1.0](https://github.com/MixNot/anime-enhance/raw/main/downloads/anime-enhance-1.1.0.zip) · [Установить в Safari](#safari) · [Тесты моделей](docs/benchmarks.md) · [Изменения](CHANGELOG.md)
+[Скачать для Chrome · 1.1.1](https://github.com/MixNot/anime-enhance/raw/main/downloads/anime-enhance-1.1.1.zip) · [Установить в Safari](#safari) · [Тесты моделей](docs/benchmarks.md) · [Изменения](CHANGELOG.md)
 
 ![Панель Anime Enhance со сравнением 360p и 720p](https://raw.githubusercontent.com/MixNot/anime-enhance/main/docs/preview.png)
 
@@ -38,7 +38,7 @@
 
 ### Chrome
 
-1. Распакуйте [ZIP](https://github.com/MixNot/anime-enhance/raw/main/downloads/anime-enhance-1.1.0.zip) в постоянную папку.
+1. Распакуйте [ZIP](https://github.com/MixNot/anime-enhance/raw/main/downloads/anime-enhance-1.1.1.zip) в постоянную папку.
 2. Откройте `chrome://extensions` и включите режим разработчика.
 3. Нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
 
@@ -54,7 +54,9 @@ bash safari/build.sh
 
 В Xcode выберите свою команду в Signing & Capabilities для приложения и расширения, затем запустите приложение. Включите Anime Enhance в **Safari → Настройки → Расширения**. Разрешите доступ к animelib.org и для Kodik к kodikplayer.com.
 
-После установки обновите вкладку с серией. Обработка выключена при первом запуске.
+Если в Kodik нет кнопки **AE**, откройте **Safari → Настройки → Сайты → Anime Enhance**. Выберите «Разрешить» для animelib.org и kodikplayer.com. Кнопка появляется после загрузки видео.
+
+После установки или обновления расширения перезагрузите вкладку с серией. Обработка выключена при первом запуске.
 
 ## Совместимость
 

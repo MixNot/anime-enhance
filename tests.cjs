@@ -544,3 +544,127 @@ test("CuNNy compiles four passes with all learned terms in both precisions", asy
     global.GPUTextureUsage = previous;
   }
 });
+
+async function kodikPlayer() {
+  const { prepareKodik } = await import("./src/kodik.js");
+  const dom = new JSDOM('<div class="fp-player"></div>', {
+    url: "https://kodikplayer.com/seria/example",
+  });
+  const { document } = dom.window;
+  const root = document.querySelector(".fp-player");
+  const video = document.createElement("video");
+  video.className = "fp-engine";
+  video.canPlayType = () => "maybe";
+  video.src = "https://cloud2.solodcdn.com/episode/720.m3u8";
+  const observer = prepareKodik(document);
+  return {
+    dom,
+    root,
+    video,
+    done() {
+      observer.disconnect();
+      dom.window.close();
+    },
+  };
+}
+
+test("Kodik uses CORS for native HLS before the delayed player scan", async () => {
+  const { root, video, done } = await kodikPlayer();
+  try {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(output, "manifest.json")),
+    );
+    assert.equal(manifest.content_scripts[0].run_at, "document_start");
+    const src = video.src;
+    root.append(video);
+    await Promise.resolve();
+    assert.equal(video.crossOrigin, "anonymous");
+    assert.equal(video.src, src);
+    assert.equal(video.paused, true);
+    video.dispatchEvent(
+      new video.ownerDocument.defaultView.Event("loadedmetadata"),
+    );
+    video.dispatchEvent(new video.ownerDocument.defaultView.Event("error"));
+    assert.equal(video.crossOrigin, "anonymous");
+  } finally {
+    done();
+  }
+});
+
+test("Kodik leaves existing policies, MSE, playing streams and ad players alone", async () => {
+  for (const item of [
+    "policy",
+    "blob",
+    "playing",
+    "ad",
+    "unsupported",
+    "differentPlayer",
+    "nonHls",
+  ]) {
+    const { root, video, done } = await kodikPlayer();
+    try {
+      if (item === "policy") video.crossOrigin = "use-credentials";
+      if (item === "blob") video.src = "blob:https://kodikplayer.com/example";
+      if (item === "playing")
+        Object.defineProperty(video, "readyState", { value: 4 });
+      if (item === "ad") root.classList.add("vast-player");
+      if (item === "unsupported") video.canPlayType = () => "";
+      if (item === "differentPlayer") video.className = "preview";
+      if (item === "nonHls") video.src = "https://example.com/preview.mp4";
+      root.append(video);
+      await Promise.resolve();
+      assert.equal(
+        video.getAttribute("crossorigin"),
+        item === "policy" ? "use-credentials" : null,
+        item,
+      );
+    } finally {
+      done();
+    }
+  }
+});
+
+test("Kodik retries a failed initial request once without changing position or source", async () => {
+  const { dom, root, video, done } = await kodikPlayer();
+  try {
+    let loads = 0;
+    video.load = () => loads++;
+    const src = video.src;
+    video.removeAttribute("src");
+    root.append(video);
+    await Promise.resolve();
+    video.src = src;
+    await Promise.resolve();
+    assert.equal(video.crossOrigin, "anonymous");
+    video.dispatchEvent(new dom.window.Event("error"));
+    video.src = src;
+    await Promise.resolve();
+    video.dispatchEvent(new dom.window.Event("error"));
+    assert.equal(loads, 1);
+    assert.equal(video.hasAttribute("crossorigin"), false);
+    assert.equal(video.src, src);
+    assert.equal(video.currentTime, 0);
+  } finally {
+    done();
+  }
+});
+
+test("Kodik quality switch clears crossorigin but retains the previous currentSrc until loadstart", async () => {
+  const { dom, root, video, done } = await kodikPlayer();
+  try {
+    root.append(video);
+    await Promise.resolve();
+    assert.equal(video.crossOrigin, "anonymous");
+    video.dispatchEvent(new dom.window.Event("loadedmetadata"));
+    Object.defineProperties(video, {
+      currentSrc: { value: video.src },
+      networkState: { value: video.NETWORK_NO_SOURCE },
+    });
+    video.removeAttribute("crossorigin");
+    video.src = "https://cloud2.solodcdn.com/episode/1080.m3u8";
+    await Promise.resolve();
+    assert.equal(video.crossOrigin, "anonymous");
+  } finally {
+    done();
+  }
+});

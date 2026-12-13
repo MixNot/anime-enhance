@@ -1,3 +1,4 @@
+import { prepareKodik } from "./kodik.js";
 import {
   MODES,
   autoProfile,
@@ -13,7 +14,7 @@ const api = globalThis.browser ?? globalThis.chrome;
 const storage = api?.storage?.local;
 const demo =
   location.hostname === "localhost" &&
-  document.documentElement.hasAttribute("data-ae-demo");
+  document.documentElement?.hasAttribute("data-ae-demo");
 const allowed =
   demo ||
   allowedFrame({
@@ -29,7 +30,9 @@ function messageFor(error) {
     error?.name === "SecurityError" ||
     /cross.origin|taint|origin.clean/i.test(text)
   )
-    return "Плеер не разрешает обработку кадров этого видео";
+    return location.hostname.endsWith("kodikplayer.com")
+      ? "Нет доступа к кадрам Kodik. Обнови вкладку и запусти серию заново. Если ошибка повторится, выбери другую озвучку."
+      : "Плеер не разрешает обработку кадров этого видео";
   if (/WEBGL/.test(text)) return "WebGL 2 недоступен. Выбери режим WebGPU";
   if (/WEBGPU|GPU_UNAVAILABLE|GPU_CONTEXT/.test(text))
     return "WebGPU недоступен. Выбери «Снизить нагрузку»";
@@ -418,6 +421,7 @@ class VideoEnhancement {
 }
 
 if (allowed) {
+  if (!demo && location.hostname !== "animelib.org") prepareKodik(document);
   let settings = { ...DEFAULTS };
   let controller;
   let pending;
